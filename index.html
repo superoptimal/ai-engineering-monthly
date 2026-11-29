@@ -6,6 +6,14 @@
 <title>AI Engineering Monthly: the best 55 minutes of the month</title>
 <meta name="description" content="AI Engineering Monthly by Superoptimal. Once a month, online, 55 minutes of hands-on, practical AI engineering.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23A6192E%27/%3E%3Ctext x=%2732%27 y=%2748%27 text-anchor=%27middle%27 font-family=%27Georgia,serif%27 font-size=%2746%27 fill=%27%23fff%27%3ES%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI Engineering Monthly: the best 55 minutes of the month">
+<meta property="og:description" content="Once a month, online: 55 minutes of hands-on, practical AI engineering with Superoptimal. Join the list for each month's invite.">
+<meta property="og:image" content="https://superoptimal.github.io/ai-engineering-monthly/og.png">
+<meta property="og:url" content="https://superoptimal.github.io/ai-engineering-monthly/">
+<link rel="canonical" href="https://superoptimal.github.io/ai-engineering-monthly/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://superoptimal.github.io/ai-engineering-monthly/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Tinos&display=swap">
@@ -144,7 +152,26 @@ p{margin:0}
 .t-tour p{color:var(--body);font-size:15px;margin-top:8px}
 .t-tour .pill{align-self:flex-start}
 
+/* FAQ and footer */
+.faq{grid-template-columns:repeat(12,minmax(0,1fr))}
+.t-faq-h{grid-column:span 4;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.t-faq-h h2{font-size:clamp(30px,3.4vw,44px);line-height:1;letter-spacing:-.045em}
+.t-faq-h p{color:var(--body);font-size:15px;margin-top:10px}
+.t-faq-h .pill{align-self:flex-start}
+.t-faq{grid-column:span 8;padding-block:8px}
+.t-faq details{border-top:1.5px dashed var(--line-2)}
+.t-faq details:first-child{border-top:0}
+.t-faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;cursor:pointer;padding:18px 0;font-size:18px;font-weight:600;letter-spacing:-.02em}
+.t-faq summary::-webkit-details-marker{display:none}
+.t-faq summary::after{content:"+";flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--page);font-size:20px;font-weight:500;transition:transform .2s ease}
+.t-faq details[open] summary::after{transform:rotate(45deg);background:var(--ink);color:#fff}
+.t-faq details p{color:var(--body);padding:0 46px 18px 0;max-width:44em}
+.foot{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding-block:36px 40px;color:var(--soft);font-size:13.5px}
+.foot a{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.foot a:hover{color:var(--ink)}
+
 @media (max-width:1020px){
+.t-faq-h,.t-faq{grid-column:1/-1}
 .t-host,.t-tour{grid-column:1/-1}
 .topics{grid-template-columns:repeat(2,minmax(0,1fr))}
 .t-intro,.t-join{grid-column:1/-1}
@@ -259,7 +286,27 @@ p{margin:0}
 </div>
 </div>
 </section>
+
+<section class="frame" id="faq" aria-labelledby="f-h">
+<div class="bento faq">
+<div class="tile c-lilac t-faq-h">
+<div><span class="label">FAQ</span><h2 id="f-h" style="margin-top:14px">Good questions.</h2><p>Anything else, write to us.</p></div>
+<a class="pill dark" href="mailto:adam@superoptimal.io">adam@superoptimal.io</a>
+</div>
+<!-- PLACEHOLDER: price, time and recording policy -->
+<div class="tile t-faq">
+<details><summary>How much does it cost?</summary><p>Nothing. The sessions are free.</p></details>
+<details><summary>Who is it for?</summary><p>Engineers building with AI: software engineers adding AI features, ML engineers, and the people who keep agents running in production. We assume you can read code; you don't need a background in machine learning.</p></details>
+<details><summary>What do I need?</summary><p>A laptop and a browser. Before each session we send a starter repo and the setup steps, so you can build along. Watching without coding is fine too.</p></details>
+<details><summary>What time is it, and what if I'm in another time zone?</summary><p>The first Thursday of each month at 12:00 PT. The invite has a calendar link, so it lands at the right local time wherever you are.</p></details>
+<details><summary>Is it recorded?</summary><p>Yes. Everyone on the list gets the recording and the code afterwards, whether or not they made it live.</p></details>
+<details><summary>Can I suggest a topic or present?</summary><p>Please do. Email <a href="mailto:adam@superoptimal.io">adam@superoptimal.io</a> with the problem you'd like us to work through.</p></details>
+</div>
+</div>
+</section>
 </main>
+
+<footer class="wrap"><p class="foot"><span>© 2026 The Superoptimal</span><a href="#join">Join the list</a><a href="https://superoptimal.github.io/workshops-pages/ai-product-analytics-tour/">In-person workshops</a><a href="mailto:adam@superoptimal.io">Contact</a></p></footer>
 
 <script>
 const ADAM="https://images.lumacdn.com/uploads/am/433879a9-bb0b-47c5-adbb-208e086266fc.jpg";
