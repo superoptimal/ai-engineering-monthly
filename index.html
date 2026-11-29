@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AI Engineering Monthly: the best 55 minutes of the month</title>
+<meta name="description" content="AI Engineering Monthly by Superoptimal. Once a month, online, 55 minutes of hands-on, practical AI engineering.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23A6192E%27/%3E%3Ctext x=%2732%27 y=%2748%27 text-anchor=%27middle%27 font-family=%27Georgia,serif%27 font-size=%2746%27 fill=%27%23fff%27%3ES%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Tinos&display=swap">
+<style>
+/* Same brand as the Superoptimal Workshops tour page (workshops-pages/ai-product-analytics-tour). */
+:root{
+--page:#F5F5EE; --sand:#EBE6DC; --card:#FFFFFF; --ink:#111114; --body:#2F2B31; --muted:#5F5A62; --soft:#8B858E;
+--line:rgba(17,17,20,.09); --line-2:rgba(17,17,20,.16);
+--brand:#A6192E; --brand-dark:#7E1223; --navy:#16274D;
+--f-sans:"Figtree",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+--f-serif:"Tinos","Times New Roman",Times,serif;
+--r-lg:28px; --r-md:20px; --r-sm:14px;
+--shadow:0 1px 0 rgba(17,17,20,.04),0 10px 30px -12px rgba(60,30,45,.18);
+color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--page);color:var(--ink);font-family:var(--f-sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--brand);outline-offset:3px;border-radius:10px}
+h1,h2,h3,h4{margin:0;font-weight:500;letter-spacing:-.04em;text-wrap:balance}
+p{margin:0}
+.wrap{max-width:1160px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.label{display:inline-flex;align-items:center;font-size:13.5px;font-weight:600;letter-spacing:-.005em;color:var(--ink);background:#fff;border-radius:999px;padding:6px 14px;box-shadow:0 1px 0 rgba(17,17,20,.05)}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:12px 20px;font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;transition:transform .15s ease,background .15s ease;white-space:nowrap}
+.pill.dark{background:var(--ink);color:#fff}
+.pill.dark:hover{background:#2A2A30;transform:translateY(-1px)}
+.pill.ghost{background:rgba(255,255,255,.65);color:var(--ink);border:1px solid var(--line-2)}
+.pill.ghost:hover{background:#fff}
+
+/* topbar */
+.topbar{padding-top:14px}
+.tb-card{display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap;background:#FAF7F1;border:1px solid rgba(17,17,20,.07);border-radius:24px;padding:14px 14px 14px 26px;min-height:76px}
+.tb-l{margin:0;font-size:clamp(24px,2.3vw,32px);font-weight:500;letter-spacing:-.035em;line-height:1.1}
+.tb-l em{font-family:var(--f-serif);font-style:normal;font-weight:400;letter-spacing:-.01em;color:var(--brand)}
+.tb-l span{color:var(--muted)}
+.tb-r{display:flex;align-items:center;gap:18px}
+.tb-next{display:flex;align-items:center;gap:10px;line-height:1.2}
+.tb-next .t{display:flex;flex-direction:column}
+.tb-next .t small{font-size:12.5px;font-weight:600;color:var(--muted)}
+.tb-next b{font-size:16.5px;font-weight:700;letter-spacing:-.02em}
+.tb-cal{flex:none;width:42px;height:42px;border-radius:11px;overflow:hidden;background:var(--page);display:flex;flex-direction:column;align-items:center}
+.tb-cal small{display:block;width:100%;text-align:center;font-size:10.5px;font-weight:700;line-height:1.4;color:#fff;background:var(--brand);padding:1px 0}
+.tb-cal strong{font-size:17px;font-weight:800;line-height:1.5;letter-spacing:-.02em}
+
+/* bento */
+.frame{background:var(--sand);border-radius:32px;padding:clamp(12px,1.6vw,20px);margin-top:20px}
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}
+.tile{position:relative;border-radius:24px;background:#fff;padding:clamp(18px,2vw,26px);min-width:0}
+.tile.c-butter,.tile.c-blush,.tile.c-sky,.tile.c-lilac,.tile.c-aqua{background:var(--bg)}
+.c-butter{--bg:#FEF3D5;--dp:#D9961A}
+.c-blush{--bg:#FFE1DE;--dp:#E0604E}
+.c-sky{--bg:#DDEEFC;--dp:#4677D9}
+.c-lilac{--bg:#EDE6F9;--dp:#7E5CDB}
+.c-aqua{--bg:#DCF4F6;--dp:#1F9AA6}
+
+/* hero */
+.t-intro{grid-column:span 7;display:flex;flex-direction:column;justify-content:center;gap:0}
+.t-intro .label{background:var(--page);box-shadow:none;align-self:flex-start;margin-bottom:18px}
+.t-intro h1{font-size:clamp(42px,5vw,68px);line-height:.98;letter-spacing:-.05em}
+.t-intro .q{display:flex;align-items:flex-start;line-height:1.25;gap:12px;font-size:clamp(19px,1.8vw,24px);font-weight:500;letter-spacing:-.02em;margin-top:14px}
+.t-intro .q::before{content:"";flex:none;width:4px;height:.95em;margin-top:.15em;background:var(--brand)}
+.t-intro .lead{color:var(--body);font-size:16.5px;margin-top:14px;max-width:34em}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding:0;list-style:none}
+.facts li{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:7px 14px;font-size:13.5px;font-weight:600;background:var(--page)}
+.facts li:first-child{background:var(--ink);color:#fff}
+.facts li:first-child i{width:8px;height:8px;border-radius:50%;background:var(--brand)}
+
+.t-join{grid-column:span 5;display:flex;flex-direction:column;gap:16px}
+.clock{display:flex;align-items:baseline;gap:10px}
+.clock strong{font-size:clamp(84px,9vw,128px);font-weight:600;line-height:.85;letter-spacing:-.06em;color:var(--brand)}
+.clock span{font-size:18px;font-weight:600;letter-spacing:-.02em;line-height:1.15}
+.run{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.run li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;padding:9px 0;border-top:1.5px dashed color-mix(in srgb,var(--dp) 38%,transparent);color:var(--body);font-size:15px}
+.run b{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+.join h2{font-size:22px;letter-spacing:-.03em}
+.join p{color:var(--body);font-size:14.5px;margin-top:4px}
+.join-row{display:flex;gap:8px;margin-top:12px}
+.join input{flex:1;min-width:0;border:1px solid var(--line-2);background:#fff;border-radius:999px;padding:12px 18px;font-size:15px}
+.join input:focus{outline:3px solid var(--brand);outline-offset:1px}
+.join input[aria-invalid="true"]{border-color:var(--brand)}
+.join-msg{font-size:14px;font-weight:600;margin-top:10px;min-height:1.4em}
+.join-msg.err{color:var(--brand)}
+.join.done .join-row,.join.done .join-msg{display:none}
+.done-card{display:flex;align-items:center;gap:12px;background:#fff;border-radius:18px;padding:14px 16px;margin-top:12px}
+.done-card i{flex:none;width:34px;height:34px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:800}
+
+@media (max-width:1020px){
+.t-intro,.t-join{grid-column:1/-1}
+}
+@media (max-width:640px){
+.frame{border-radius:24px;margin-top:14px}
+.tile{border-radius:18px}
+.tb-card{padding:14px 16px 14px 20px}
+.join-row{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar wrap"><div class="tb-card">
+<p class="tb-l"><em>Superoptimal</em> AI Engineering Monthly <span>online</span></p>
+<div class="tb-r">
+<!-- PLACEHOLDER: next session date -->
+<div class="tb-next"><span class="tb-cal"><small>JAN</small><strong>8</strong></span><span class="t"><small>Next session</small><b>Thu, 12:00 PT</b></span></div>
+<a class="pill dark" href="#join">Join the list</a>
+</div>
+</div></header>
+
+<main class="wrap">
+<section class="frame" aria-labelledby="h-title">
+<div class="bento">
+
+<div class="tile t-intro">
+<span class="label">A monthly online session for AI engineers</span>
+<h1 id="h-title">AI Engineering Monthly</h1>
+<p class="q">The best 55 minutes of the month.</p>
+<p class="lead">Once a month we meet online for one hands-on, practical session on building with AI. No slides about the future: we open an editor, build something real, and you leave with code and techniques you can use the next morning.</p>
+<!-- PLACEHOLDER: schedule and price -->
+<ul class="facts" aria-label="Session details">
+<li><i></i>Monthly</li>
+<li>First Thursday</li>
+<li>12:00 PT</li>
+<li>55 minutes</li>
+<li>Online</li>
+<li>Free</li>
+</ul>
+</div>
+
+<div class="tile c-blush t-join">
+<div class="clock"><strong>55</strong><span>minutes,<br>start to finish</span></div>
+<ol class="run" aria-label="How a session runs">
+<li><b>0–5</b><span>The problem, and why it's hard</span></li>
+<li><b>5–40</b><span>Build it live, hands-on, together</span></li>
+<li><b>40–55</b><span>Your questions, your codebases</span></li>
+</ol>
+<form class="join" id="join" novalidate>
+<h2>Get each month's invite</h2>
+<p>One email a month with the topic and the link. Nothing else.</p>
+<div class="join-row">
+<input id="email" name="email" type="email" autocomplete="email" placeholder="you@company.com" aria-label="Email address" aria-describedby="join-msg" required>
+<button class="pill dark" type="submit">Join the list</button>
+</div>
+<p class="join-msg" id="join-msg" role="status" aria-live="polite"></p>
+</form>
+</div>
+
+</div>
+</section>
+</main>
+
+<script>
+// PLACEHOLDER: set this to the mailing-list provider's endpoint. While it's empty, signups are only acknowledged on the page.
+const SIGNUP_ENDPOINT = "";
+
+const form = document.getElementById("join");
+const input = document.getElementById("email");
+const msg = document.getElementById("join-msg");
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const email = input.value.trim();
+  if (!EMAIL.test(email)) {
+    input.setAttribute("aria-invalid", "true");
+    msg.className = "join-msg err";
+    msg.textContent = "That doesn't look like an email address.";
+    input.focus();
+    return;
+  }
+  input.removeAttribute("aria-invalid");
+  if (SIGNUP_ENDPOINT) {
+    try {
+      const r = await fetch(SIGNUP_ENDPOINT, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({email})});
+      if (!r.ok) throw new Error(r.status);
+    } catch {
+      msg.className = "join-msg err";
+      msg.textContent = "Something went wrong. Please try again.";
+      return;
+    }
+  }
+  form.classList.add("done");
+  msg.className = "join-msg";
+  msg.textContent = "";
+  const card = document.createElement("div");
+  card.className = "done-card";
+  card.innerHTML = '<i aria-hidden="true">✓</i><span><b>You\'re on the list.</b><br>Next month\'s invite goes to <span class="em"></span>.</span>';
+  card.querySelector(".em").textContent = email;
+  form.append(card);
+});
+</script>
+</body>
+</html>
