@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AI Engineering Monthly: the best 55 minutes of the month</title>
-<meta name="description" content="AI Engineering Monthly by Superoptimal. Once a month, online, 55 minutes of hands-on, practical AI engineering.">
+<meta name="description" content="AI Engineering Monthly by Superoptimal. Once a month on Zoom, 55 minutes of hands-on, practical AI engineering.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23A6192E%27/%3E%3Ctext x=%2732%27 y=%2748%27 text-anchor=%27middle%27 font-family=%27Georgia,serif%27 font-size=%2746%27 fill=%27%23fff%27%3ES%3C/text%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:title" content="AI Engineering Monthly: the best 55 minutes of the month">
-<meta property="og:description" content="Once a month, online: 55 minutes of hands-on, practical AI engineering with Superoptimal. Join the list for each month's invite.">
+<meta property="og:description" content="Once a month on Zoom: 55 minutes of hands-on, practical AI engineering with Superoptimal. Join the list for each month's invite.">
 <meta property="og:image" content="https://superoptimal.github.io/ai-engineering-monthly/og.png">
 <meta property="og:url" content="https://superoptimal.github.io/ai-engineering-monthly/">
 <link rel="canonical" href="https://superoptimal.github.io/ai-engineering-monthly/">
@@ -108,7 +108,7 @@ p{margin:0}
 .t-next:hover{transform:translateY(-3px)}
 .t-next .mo{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .t-next .mo b{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--dp)}
-.t-next .mo span{font-size:12.5px;font-weight:600;background:rgba(255,255,255,.75);border-radius:999px;padding:4px 10px}
+.t-next .mo>span{font-size:12.5px;font-weight:600;background:rgba(255,255,255,.75);border-radius:999px;padding:4px 10px}
 .t-next h2{font-size:clamp(24px,2.5vw,32px);line-height:1.05;letter-spacing:-.04em}
 .t-next>p{color:var(--body);font-size:15px;max-width:36em}
 .t-next .more{margin-top:auto;padding-top:6px;font-weight:700;font-size:14.5px}
@@ -121,6 +121,17 @@ p{margin:0}
 .run li{display:grid;grid-template-columns:50px minmax(0,1fr);gap:8px;padding:7px 0;border-top:1.5px dashed color-mix(in srgb,var(--dp) 38%,transparent);color:var(--body);font-size:14px;line-height:1.3}
 .run li:first-child{border-top:0}
 .run b{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+
+/* Zoom marks */
+.zm{flex:none;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:6px;background:#0B5CFF}
+.zm svg{width:13px;height:13px;fill:#fff}
+.zoom-label{gap:8px;padding-left:7px}
+.facts li.zoom{background:#0B5CFF;color:#fff;padding-left:7px}
+.facts li.zoom .zm{background:#fff}
+.facts li.zoom .zm svg{fill:#0B5CFF}
+.t-next .mo .zchip{display:inline-flex;align-items:center;gap:7px;padding-left:5px}
+.t-next .mo .zchip .zm{width:18px;height:18px;border-radius:5px}
+.t-next .mo .zchip .zm svg{width:12px;height:12px}
 
 /* upcoming topics */
 .sec{padding-block:56px 0}
@@ -220,7 +231,7 @@ p{margin:0}
 <body>
 
 <header class="topbar wrap"><div class="tb-card">
-<p class="tb-l"><em>Superoptimal</em> AI Engineering Monthly <span>online</span></p>
+<p class="tb-l"><em>Superoptimal</em> AI Engineering Monthly <span>on Zoom</span></p>
 <div class="tb-r">
 <!-- PLACEHOLDER: next session date -->
 <div class="tb-next"><span class="tb-cal"><small>JAN</small><strong>8</strong></span><span class="t"><small>Next session</small><b>Thu, 12:00 PT</b></span></div>
@@ -235,7 +246,7 @@ p{margin:0}
 <div class="tile c-aqua t-hero">
 <div class="hero-main">
 <div class="hero-copy">
-<span class="label">Online · for AI engineers</span>
+<span class="label zoom-label"><span class="zm"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6.5" width="13" height="11" rx="3"/><path d="M16 10.2l5-3v9.6l-5-3z"/></svg></span>Live on Zoom · for AI engineers</span>
 <h1 id="h-title">AI Engineering Monthly</h1>
 <p class="q">The best 55 minutes of the month.</p>
 <p class="pitch">Once a month we open an editor and build one real thing with AI, live. You leave with code you can use the next morning.</p>
@@ -244,13 +255,13 @@ p{margin:0}
 <li><i></i>First Thursday</li>
 <li>12:00 PT</li>
 <li>55 minutes</li>
-<li>Online</li>
+<li class="zoom"><span class="zm"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6.5" width="13" height="11" rx="3"/><path d="M16 10.2l5-3v9.6l-5-3z"/></svg></span>Zoom</li>
 <li>Free</li>
 </ul>
 </div>
 <form class="join" id="join" novalidate>
 <h2>Get each month's invite</h2>
-<p>One email a month: the topic and the link.</p>
+<p>One email a month with the topic and your Zoom link.</p>
 <input id="email" name="email" type="email" autocomplete="email" placeholder="you@company.com" aria-label="Email address" aria-describedby="join-msg" required>
 <button class="pill dark" type="submit">Join the list</button>
 <p class="join-msg" id="join-msg" role="status" aria-live="polite"></p>
@@ -265,7 +276,7 @@ p{margin:0}
 
 <!-- PLACEHOLDER: next session date and topic -->
 <a class="tile c-butter t-next" href="#topics">
-<div class="mo"><b>Next up · Thursday, January 8</b><span>12:00 PT</span></div>
+<div class="mo"><b>Next up · Thursday, January 8</b><span class="zchip"><span class="zm"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6.5" width="13" height="11" rx="3"/><path d="M16 10.2l5-3v9.6l-5-3z"/></svg></span>12:00 PT on Zoom</span></div>
 <h2>Evals that catch regressions before your users do</h2>
 <p>Turn production traces into a test suite, score answers automatically, and gate every prompt change on it.</p>
 <span class="more">All upcoming topics →</span>
@@ -308,7 +319,7 @@ p{margin:0}
 <div class="tile c-sky t-proof">
 <span class="label">From our workshops</span>
 <h2 id="p-h">Over 1,000 engineers have registered for our rooms.</h2>
-<p class="proof-sub">Engineers from the teams in the strip above have come to our in-person workshops. AI Engineering Monthly brings the same hands-on format online, once a month.</p>
+<p class="proof-sub">Engineers from the teams in the strip above have come to our in-person workshops. AI Engineering Monthly brings the same hands-on format to Zoom, once a month.</p>
 </div>
 <div class="tile t-host">
 <img data-img="adam" alt="Adam Boaz Becker">
@@ -335,7 +346,7 @@ p{margin:0}
 <div class="tile t-faq">
 <details><summary>How much does it cost?</summary><p>Nothing. The sessions are free.</p></details>
 <details><summary>Who is it for?</summary><p>Engineers building with AI: software engineers adding AI features, ML engineers, and the people who keep agents running in production. We assume you can read code; you don't need a background in machine learning.</p></details>
-<details><summary>What do I need?</summary><p>A laptop and a browser. Before each session we send a starter repo and the setup steps, so you can build along. Watching without coding is fine too.</p></details>
+<details><summary>What do I need?</summary><p>A laptop with Zoom (the browser version works too). Your Zoom link comes with each month's invite. Before each session we send a starter repo and the setup steps, so you can build along. Watching without coding is fine too.</p></details>
 <details><summary>What time is it, and what if I'm in another time zone?</summary><p>The first Thursday of each month at 12:00 PT. The invite has a calendar link, so it lands at the right local time wherever you are.</p></details>
 <details><summary>Is it recorded?</summary><p>Yes. Everyone on the list gets the recording and the code afterwards, whether or not they made it live.</p></details>
 <details><summary>Can I suggest a topic or present?</summary><p>Please do. Email <a href="mailto:adam@superoptimal.io">adam@superoptimal.io</a> with the problem you'd like us to work through.</p></details>
