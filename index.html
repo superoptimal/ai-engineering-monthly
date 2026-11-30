@@ -183,7 +183,16 @@ html{scroll-behavior:smooth}
 .filters button:hover{background:#fff}
 .filters button[aria-selected="true"]{background:var(--ink);color:#fff}
 .filters button[aria-selected="true"] span{color:rgba(255,255,255,.6)}
-.more-row{display:flex;justify-content:center;margin-top:14px}
+.rail-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.rail-head .filters{margin:2px}
+.arrows{display:flex;gap:8px}
+.arw{width:42px;height:42px;border-radius:50%;border:0;background:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 1px 0 rgba(17,17,20,.06),0 0 0 1px rgba(17,17,20,.08);transition:background .15s ease,opacity .15s ease}
+.arw svg{width:18px;height:18px;fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.arw:hover{background:var(--ink)}.arw:hover svg{stroke:#fff}
+.arw:disabled{opacity:.35;cursor:default;background:#fff}.arw:disabled svg{stroke:var(--ink)}
+.cards.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:2px;padding:4px 2px 18px;margin:-4px -2px 0;scrollbar-width:thin;scrollbar-color:rgba(17,17,20,.25) transparent;overscroll-behavior-x:contain}
+.cards.rail:focus-visible{outline-offset:6px}
+.cards.rail .s-card{flex:0 0 clamp(260px,calc((100% - 32px)/3.25),340px);scroll-snap-align:start}
 .cv.photo{background:var(--img) center/cover no-repeat,#0F1116}
 .cv.photo::after{background-image:none}
 .cv.photo::before{content:"";position:absolute;inset:0;z-index:0;-webkit-backdrop-filter:blur(2.4cqw) saturate(1.15);backdrop-filter:blur(2.4cqw) saturate(1.15);background:linear-gradient(180deg,rgba(8,10,16,.72) 0%,rgba(8,10,16,.5) 38%,rgba(8,10,16,.86) 62%,rgba(8,10,16,.96) 100%)}
@@ -309,7 +318,7 @@ html{scroll-behavior:smooth}
 .t-next,.t-join{grid-column:1/-1}
 .t-faq-h,.t-faq{grid-column:1/-1}
 .t-host,.t-tour{grid-column:1/-1}
-.cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cards.rail .s-card{flex-basis:clamp(250px,42vw,320px)}
 }
 @media (max-width:640px){
 .rooms-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
@@ -322,7 +331,9 @@ html{scroll-behavior:smooth}
 .t-host{grid-template-columns:88px minmax(0,1fr);gap:14px}
 .t-host img{width:88px;height:88px}
 .blips li{white-space:normal}
-.cards{gap:10px}
+.cards.rail{gap:10px}
+.cards.rail .s-card{flex-basis:78vw}
+.arrows{display:none}
 .s-card h4{font-size:18px}
 .s-card .when,.s-card .blurb{font-size:13px}
 .s-card .blurb{display:none}
@@ -438,13 +449,15 @@ section[id],#next{scroll-margin-top:118px}
 </div>
 <div class="frame">
 <!-- Session cards: rendered from SESSIONS and PAST_TALKS in the script at the bottom -->
+<div class="rail-head">
 <div class="filters" role="tablist" aria-label="Show sessions">
 <button type="button" role="tab" data-f="all" aria-selected="true">All <span id="n-all"></span></button>
 <button type="button" role="tab" data-f="upcoming" aria-selected="false">Upcoming <span id="n-up"></span></button>
 <button type="button" role="tab" data-f="past" aria-selected="false">Past talks <span id="n-past"></span></button>
 </div>
-<div class="cards" id="cards"></div>
-<div class="more-row"><button class="pill ghost" type="button" id="more" hidden>Show more</button></div>
+<div class="arrows"><button type="button" class="arw" id="prev" aria-label="Scroll left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="arw" id="next-arw" aria-label="Scroll right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+</div>
+<div class="cards rail" id="cards" tabindex="0" aria-label="Sessions, scroll sideways"></div>
 <div class="topics-foot"><p>Topics can change as the field moves. Subscribers hear first.</p><a class="pill dark" href="#email">Get each month's invite</a></div>
 </div>
 </section>
@@ -627,7 +640,7 @@ function card(it, nextNo){
   return `<article class="s-card past-talk" aria-label="Past talk: ${t.title}"><div class="pic">${cover(it)}</div><div class="body"><span class="nextchip">Past talk · ${fmtDay(it.at,{timeZone:"UTC",month:"short",day:"numeric",year:"numeric"})}</span><h4>${t.title}</h4><div class="when"><span class="ip"><i></i>In person</span> · ${e.city} · at ${e.name}</div>${spk}<div class="acts"><a class="more-link" href="${e.url}" target="_blank" rel="noopener">See the event on Luma →</a></div></div></article>`;
 }
 
-let filter = "all", limit = 9, lastNext = null;
+let filter = "all", lastNext = null;
 function renderCards(nextNo){
   lastNext = nextNo;
   const now = Date.now();
@@ -637,17 +650,25 @@ function renderCards(nextNo){
   $("n-all").textContent = items.length; $("n-up").textContent = up.length; $("n-past").textContent = past.length;
   // "All": the next session first, then past talks beside it, then the later upcoming sessions.
   const list = filter === "upcoming" ? up : filter === "past" ? past : [...up.slice(0,1), ...past, ...up.slice(1)];
-  $("cards").innerHTML = list.slice(0, limit).map(i => card(i, nextNo)).join("");
-  const more = $("more");
-  more.hidden = list.length <= limit;
-  more.textContent = `Show all ${list.length}`;
+  $("cards").innerHTML = list.map(i => card(i, nextNo)).join("");
+  arrows();
 }
+// Rail arrows: scroll one card at a time; dim at either end.
+const rail = $("cards");
+function arrows(){
+  $("prev").disabled = rail.scrollLeft <= 4;
+  $("next-arw").disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 4;
+}
+const step = dir => { const c = rail.querySelector(".s-card"); rail.scrollBy({left: dir * (c ? c.offsetWidth + 16 : 300), behavior:"smooth"}); };
+$("prev").addEventListener("click", () => step(-1));
+$("next-arw").addEventListener("click", () => step(1));
+rail.addEventListener("scroll", arrows, {passive:true});
+addEventListener("resize", arrows);
 document.querySelectorAll(".filters button").forEach(b => b.addEventListener("click", () => {
-  filter = b.dataset.f; limit = 9;
+  filter = b.dataset.f; rail.scrollLeft = 0;
   document.querySelectorAll(".filters button").forEach(x => x.setAttribute("aria-selected", x === b ? "true" : "false"));
   renderCards(lastNext);
 }));
-$("more").addEventListener("click", () => { limit = Infinity; renderCards(lastNext); });
 renderCards(null);
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-ics]");
