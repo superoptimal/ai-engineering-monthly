@@ -938,8 +938,9 @@ function renderPast(){
   const people = new Set(all.flatMap(t => t.speakers));
   const companies = new Set(all.flatMap(t => t.speakers.map(k => (SPEAKERS[k].role.split(", ").pop()))));
   const cities = new Set(all.map(t => EVENTS[t.ev].city));
-  const registered = Object.values(EVENTS).reduce((n,e) => n + (e.registered || 0), 0);
-  $("past-stats").innerHTML = [[all.length,"sessions"],[people.size,"speakers"],[companies.size,"companies"],[registered,"registered"]].map(([n,l]) => `<div><b>${n}</b><span>${l}</span></div>`).join("");
+  // Across all our in-person events, not just the four listed here (those four alone: 682 on Luma).
+  const TOTAL_REGISTERED = "1,000+";
+  $("past-stats").innerHTML = [[all.length,"sessions"],[people.size,"speakers"],[companies.size,"companies"],[TOTAL_REGISTERED,"registered"]].map(([n,l]) => `<div><b>${n}</b><span>${l}</span></div>`).join("");
   const counts = {}; all.forEach(t => t.tags.forEach(x => counts[x] = (counts[x]||0) + 1));
   const themes = ["All", ...Object.keys(counts).sort((a,b) => counts[b] - counts[a])];
   $("themes").innerHTML = themes.map(x => `<button type="button" role="tab" aria-selected="${x===theme}" data-t="${x}">${x} <span>${x==="All" ? all.length : counts[x]}</span></button>`).join("");
