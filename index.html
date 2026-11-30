@@ -745,7 +745,7 @@ section[id],#next{scroll-margin-top:118px}
 </ol>
 <div class="feat-side">
 <div class="cd" id="cd" aria-live="off"><span class="cd-l">Starts in</span><span class="cd-n"><b id="cd-d">–</b><small>days</small></span><span class="cd-n"><b id="cd-h">–</b><small>hrs</small></span><span class="cd-n"><b id="cd-m">–</b><small>min</small></span></div>
-<div class="nx-foot"><button class="pill wc-cal" type="button" id="ics"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>Add to calendar</button><a class="pill feat-join" href="#email">Get the Zoom link</a></div>
+<div class="nx-foot"><button class="pill wc-cal" type="button" id="ics"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>Add to calendar</button><a class="pill feat-join" id="nx-reg" href="https://luma.com/supero-t7hw" target="_blank" rel="noopener">Register on Luma ↗</a></div>
 <p class="local" id="nx-local"></p>
 </div>
 </div>
@@ -818,7 +818,7 @@ document.querySelectorAll('[data-img="adam"]').forEach(el=>{el.src=ADAM});
 // ---------- sessions: edit dates and topics here ----------
 // start is 1:00 PM Eastern, written with its UTC offset (EST -05:00 until Mar 14 2027, EDT -04:00 after).
 const SESSIONS = [
-  {no:1, start:"2026-12-10T13:00:00-05:00", motif:"vevals", cover:["How to build","voice agents, end to end"], g:["#E0782F","#7E5CDB"], title:"How to build voice agents, end to end", blurb:"One stack, three parts: the data your voice model learns from, the evals that tell you it works, and the agent itself.", speakers:["voicescto","philbert"],
+  {no:1, start:"2026-12-10T13:00:00-05:00", luma:"https://luma.com/supero-t7hw", motif:"vevals", cover:["How to build","voice agents, end to end"], g:["#E0782F","#7E5CDB"], title:"How to build voice agents, end to end", blurb:"One stack, three parts: the data your voice model learns from, the evals that tell you it works, and the agent itself.", speakers:["voicescto","philbert"],
    parts:[{who:"voicescto", t:"a balanced voice dataset", d:"including hard-to-reach data, like whispering"},
           {who:"tba",       t:"proper evals for your voice agents"},
           {who:"philbert",  t:"your first voice agent in 6 minutes"}]},
@@ -849,7 +849,7 @@ const SPEAKERS = {
   lounaci:   {name:"Mouloud Lounaci", role:"Vista", img:"lounaci.jpg", logo:"vista.jpg", li:"https://www.linkedin.com/in/mlounaci/"},
   medeiros:  {name:"José Medeiros", role:"OLX", img:"medeiros.jpg", logo:"olx.jpg", li:"https://www.linkedin.com/in/joseprsm/"},
   voicescto: {name:"Dheeraj Jalali", role:"CTO, Voices.com", img:"dheeraj.jpg", logo:"voices.svg", li:"https://www.linkedin.com/in/dheerajjalali/"},
-  philbert:  {name:"Philbert Christian Sarana", role:"Superoptimal", img:"philbert.jpg"},
+  philbert:  {name:"Philbert Christian Sarana", role:"Superoptimal", img:"philbert.jpg", li:"https://www.linkedin.com/in/philbertchristian/"},
   tba:       {name:"Speaker to be announced", role:"", img:null, tba:true},
   szyszka:   {name:"Ewa Szyszka", role:"Qdrant", img:"szyszka.jpg", logo:"qdrant.jpg"},
   bertelli:  {name:"Clelia Bertelli", role:"Qdrant", img:"bertelli.jpg", logo:"qdrant.jpg", li:"https://www.linkedin.com/in/clelia-astra-bertelli-583904297/"},
@@ -911,6 +911,10 @@ function renderNext(s){
   const et = d.toLocaleTimeString("en-US",{timeZone:"America/New_York",hour:"numeric",minute:"2-digit"});
   const pt = d.toLocaleTimeString("en-US",{timeZone:"America/Los_Angeles",hour:"numeric",minute:"2-digit"});
   $("nx-time").textContent = `${et} ET · ${pt} PT`;
+  // Register button: the session's Luma page, or the mailing list until one exists.
+  const reg = $("nx-reg");
+  if (s.luma){ reg.href = s.luma; reg.target = "_blank"; reg.rel = "noopener"; reg.textContent = "Register on Luma ↗"; }
+  else { reg.href = "#email"; reg.removeAttribute("target"); reg.textContent = "Get notified"; }
   $("hf-date").textContent = d.toLocaleDateString("en-US",{timeZone:"America/New_York",weekday:"short",month:"short",day:"numeric"});
   $("hf-time").textContent = d.toLocaleTimeString("en-US",{timeZone:"America/New_York",hour:"numeric"}) + " ET";
   const run = document.querySelector(".feat-run");
@@ -1115,9 +1119,9 @@ function downloadIcs(s){
     "DTSTART:" + icsStamp(start),
     "DTEND:" + icsStamp(end),
     "SUMMARY:" + esc("AI Engineering Monthly: " + s.title),
-    "DESCRIPTION:" + esc("55 minutes, live on Zoom. Your Zoom link arrives by email: join the list at " + PAGE_URL),
+    "DESCRIPTION:" + esc("55 minutes, live on Zoom. " + (s.luma ? "Register on Luma to get the Zoom link: " + s.luma : "Your Zoom link arrives by email: join the list at " + PAGE_URL)),
     "LOCATION:Zoom",
-    "URL:" + PAGE_URL,
+    "URL:" + (s.luma || PAGE_URL),
     "END:VEVENT","END:VCALENDAR"
   ].join("\r\n");
   const a = document.createElement("a");
