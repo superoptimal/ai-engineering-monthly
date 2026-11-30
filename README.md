@@ -1,6 +1,6 @@
 # AI Engineering Monthly
 
-Landing page for Superoptimal's AI Engineering Monthly: the best 55 minutes of the month.
+Landing page for Superoptimal's AI Engineering Monthly: the most useful 55 minutes of your month.
 One online, hands-on session a month for AI engineers. Live at https://aiengineeringmonthly.com/
 
 Static, no build step: open `index.html`. Pushing to `main` deploys to GitHub Pages
