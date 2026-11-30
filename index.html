@@ -85,6 +85,18 @@ html{scroll-behavior:smooth}
 .facts li:first-child i{width:7px;height:7px;border-radius:50%;background:var(--brand)}
 .t-hero .vanity{margin-top:20px;padding-top:14px;gap:6px}
 
+/* "Now online too!" sticker */
+.hero-copy{position:relative}
+.hero-top{display:flex;align-items:center;flex-wrap:wrap;gap:10px 26px;margin-bottom:14px}
+.hero-top .label{margin-bottom:0}
+.sticker{position:relative;margin:-26px 0;transform:rotate(-5deg);display:flex;flex-direction:column;align-items:flex-start;gap:1px;background:var(--brand);color:#fff;border-radius:16px;padding:10px 16px 11px;box-shadow:0 14px 30px -14px rgba(126,18,35,.7),0 0 0 4px #fff;animation:stick .6s cubic-bezier(.2,1.4,.4,1) .3s both}
+.sticker b{font-size:clamp(19px,1.7vw,23px);font-weight:700;letter-spacing:-.035em;line-height:1.05}
+.sticker small{font-size:12.5px;font-weight:600;opacity:.88}
+.st-k{position:absolute;top:-11px;right:-10px;background:#FFD23F;color:var(--ink);font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:4px 9px;transform:rotate(9deg);box-shadow:0 0 0 3px #fff}
+@keyframes stick{from{opacity:0;transform:rotate(-16deg) scale(1.35)}to{opacity:1;transform:rotate(-5deg) scale(1)}}
+@media (prefers-reduced-motion:reduce){.sticker{animation:none}}
+.rooms-head p b{color:var(--brand)}
+
 /* the big email box */
 .join{background:#fff;border-radius:22px;padding:clamp(18px,2vw,26px);display:flex;flex-direction:column;box-shadow:var(--shadow)}
 .join h2{font-size:clamp(22px,2vw,27px);letter-spacing:-.035em;line-height:1.1}
@@ -247,6 +259,9 @@ html{scroll-behavior:smooth}
 .topics{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:640px){
+.sticker{margin:6px 0 6px 6px;padding:8px 14px 9px}
+.sticker b{font-size:19px}
+.sticker small{font-size:11.5px}
 .t-join{grid-template-columns:1fr}
 .clock{flex-direction:row;align-items:baseline;gap:10px}
 .t-host{grid-template-columns:88px minmax(0,1fr);gap:14px}
@@ -288,7 +303,7 @@ section[id],#next{scroll-margin-top:118px}
 <div class="tile c-aqua t-hero">
 <div class="hero-main">
 <div class="hero-copy">
-<span class="label zoom-label"><span class="zm"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6.5" width="13" height="11" rx="3"/><path d="M16 10.2l5-3v9.6l-5-3z"/></svg></span>Live on Zoom · for AI engineers</span>
+<div class="hero-top"><span class="label zoom-label"><span class="zm"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6.5" width="13" height="11" rx="3"/><path d="M16 10.2l5-3v9.6l-5-3z"/></svg></span>Live on Zoom · for AI engineers</span><p class="sticker"><span class="st-k">New</span><b>Now online too!</b><small>Our in-person workshops, live on Zoom</small></p></div>
 <h1 id="h-title">AI Engineering Monthly</h1>
 <p class="q">The best 55 minutes of the month.</p>
 <p class="pitch">Once a month we open an editor and build one real thing with AI, live. You leave with code you can use the next morning.</p>
@@ -323,7 +338,7 @@ section[id],#next{scroll-margin-top:118px}
 </section>
 
 <section class="frame rooms" id="rooms" aria-label="Photos from our in-person workshops">
-<div class="rooms-head"><span class="label">From our in-person workshops</span><p>Rooms full of engineers, laptops open. Now monthly, on Zoom.</p></div>
+<div class="rooms-head"><span class="label">From our in-person workshops</span><p>We usually meet in rooms like these, laptops open. <b>Now we're online too:</b> once a month, on Zoom.</p></div>
 <div class="rooms-strip"><div class="rooms-track"><div class="rooms-set"><img src="img/rooms/01.jpg" alt="" loading="lazy"><img src="img/rooms/02.jpg" alt="" loading="lazy"><img src="img/rooms/03.jpg" alt="" loading="lazy"><img src="img/rooms/04.jpg" alt="" loading="lazy"><img src="img/rooms/05.jpg" alt="" loading="lazy"><img src="img/rooms/06.jpg" alt="" loading="lazy"><img src="img/rooms/07.jpg" alt="" loading="lazy"><img src="img/rooms/08.jpg" alt="" loading="lazy"><img src="img/rooms/09.jpg" alt="" loading="lazy"><img src="img/rooms/10.jpg" alt="" loading="lazy"><img src="img/rooms/11.jpg" alt="" loading="lazy"><img src="img/rooms/12.jpg" alt="" loading="lazy"><img src="img/rooms/13.jpg" alt="" loading="lazy"><img src="img/rooms/14.jpg" alt="" loading="lazy"><img src="img/rooms/15.jpg" alt="" loading="lazy"><img src="img/rooms/16.jpg" alt="" loading="lazy"><img src="img/rooms/17.jpg" alt="" loading="lazy"><img src="img/rooms/18.jpg" alt="" loading="lazy"><img src="img/rooms/19.jpg" alt="" loading="lazy"><img src="img/rooms/20.jpg" alt="" loading="lazy"><img src="img/rooms/21.jpg" alt="" loading="lazy"><img src="img/rooms/22.jpg" alt="" loading="lazy"><img src="img/rooms/23.jpg" alt="" loading="lazy"><img src="img/rooms/24.jpg" alt="" loading="lazy"></div><div class="rooms-set" aria-hidden="true"><img src="img/rooms/01.jpg" alt="" loading="lazy"><img src="img/rooms/02.jpg" alt="" loading="lazy"><img src="img/rooms/03.jpg" alt="" loading="lazy"><img src="img/rooms/04.jpg" alt="" loading="lazy"><img src="img/rooms/05.jpg" alt="" loading="lazy"><img src="img/rooms/06.jpg" alt="" loading="lazy"><img src="img/rooms/07.jpg" alt="" loading="lazy"><img src="img/rooms/08.jpg" alt="" loading="lazy"><img src="img/rooms/09.jpg" alt="" loading="lazy"><img src="img/rooms/10.jpg" alt="" loading="lazy"><img src="img/rooms/11.jpg" alt="" loading="lazy"><img src="img/rooms/12.jpg" alt="" loading="lazy"><img src="img/rooms/13.jpg" alt="" loading="lazy"><img src="img/rooms/14.jpg" alt="" loading="lazy"><img src="img/rooms/15.jpg" alt="" loading="lazy"><img src="img/rooms/16.jpg" alt="" loading="lazy"><img src="img/rooms/17.jpg" alt="" loading="lazy"><img src="img/rooms/18.jpg" alt="" loading="lazy"><img src="img/rooms/19.jpg" alt="" loading="lazy"><img src="img/rooms/20.jpg" alt="" loading="lazy"><img src="img/rooms/21.jpg" alt="" loading="lazy"><img src="img/rooms/22.jpg" alt="" loading="lazy"><img src="img/rooms/23.jpg" alt="" loading="lazy"><img src="img/rooms/24.jpg" alt="" loading="lazy"></div></div></div>
 </section>
 
