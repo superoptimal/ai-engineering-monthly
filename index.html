@@ -501,6 +501,7 @@ html{scroll-behavior:smooth}
 .feat-run.parts li{grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;padding:10px 0}
 .pt-face{position:relative;flex:none}
 .pt-face>img:first-child,.pt-face>.ini{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.9);display:grid;place-items:center;font-size:14px;font-weight:800;color:#fff;background:var(--c)}
+.pt-face .ini.tba{background:transparent;border:2px dashed rgba(255,255,255,.45);color:rgba(255,255,255,.7);font-size:18px}
 .pt-logo{position:absolute;right:-4px;bottom:-4px;width:20px;height:20px;border-radius:5px;background:#fff;object-fit:contain;border:1.5px solid #fff}
 .pt-main{display:flex;flex-direction:column;gap:2px}
 .pt-t{font-size:15.5px;color:rgba(255,255,255,.82);line-height:1.3}
@@ -817,9 +818,9 @@ document.querySelectorAll('[data-img="adam"]').forEach(el=>{el.src=ADAM});
 // ---------- sessions: edit dates and topics here ----------
 // start is 1:00 PM Eastern, written with its UTC offset (EST -05:00 until Mar 14 2027, EDT -04:00 after).
 const SESSIONS = [
-  {no:1, start:"2026-12-10T13:00:00-05:00", motif:"vevals", cover:["How to build","voice agents, end to end"], g:["#E0782F","#7E5CDB"], title:"How to build voice agents, end to end", blurb:"Three builders, one stack: the data your voice model learns from, the evals that tell you it works, and the agent itself.", speakers:["voicescto","vittorio","philbert"],
+  {no:1, start:"2026-12-10T13:00:00-05:00", motif:"vevals", cover:["How to build","voice agents, end to end"], g:["#E0782F","#7E5CDB"], title:"How to build voice agents, end to end", blurb:"One stack, three parts: the data your voice model learns from, the evals that tell you it works, and the agent itself.", speakers:["voicescto","philbert"],
    parts:[{who:"voicescto", t:"a balanced voice dataset", d:"including hard-to-reach data, like whispering"},
-          {who:"vittorio",  t:"proper evals for your voice agents"},
+          {who:"tba",       t:"proper evals for your voice agents"},
           {who:"philbert",  t:"your first voice agent in 6 minutes"}]},
   {no:2, start:"2027-01-07T13:00:00-05:00", motif:"regress", cover:["How to build","evals that catch regressions"], g:["#E0604E","#6A4FB3"], title:"How to build evals that catch regressions", blurb:"Turn production traces into a test suite, score answers automatically, and gate every prompt change on it."},
   {no:3, start:"2027-02-04T13:00:00-05:00", motif:"memory", cover:["How to build","agent memory that actually helps"], g:["#4677D9","#1F9AA6"], title:"How to build agent memory that actually helps", blurb:"What goes in the context window, what gets stored, and how to measure whether recall actually helps."},
@@ -849,6 +850,7 @@ const SPEAKERS = {
   medeiros:  {name:"José Medeiros", role:"OLX", img:"medeiros.jpg", logo:"olx.jpg", li:"https://www.linkedin.com/in/joseprsm/"},
   voicescto: {name:"Dheeraj Jalali", role:"CTO, Voices.com", img:"dheeraj.jpg", logo:"voices.svg", li:"https://www.linkedin.com/in/dheerajjalali/"},
   philbert:  {name:"Philbert Christian Sarana", role:"Superoptimal", img:"philbert.jpg"},
+  tba:       {name:"Speaker to be announced", role:"", img:null, tba:true},
   szyszka:   {name:"Ewa Szyszka", role:"Qdrant", img:"szyszka.jpg", logo:"qdrant.jpg"},
   bertelli:  {name:"Clelia Bertelli", role:"Qdrant", img:"bertelli.jpg", logo:"qdrant.jpg", li:"https://www.linkedin.com/in/clelia-astra-bertelli-583904297/"},
   vaibhav:   {name:"Vaibhav Gupta", role:"BAML", img:"vaibhav.jpg", logo:"baml.jpg", li:"https://www.linkedin.com/in/vaigup/"},
@@ -914,7 +916,7 @@ function renderNext(s){
   const run = document.querySelector(".feat-run");
   if (!run.dataset.default) run.dataset.default = run.innerHTML;
   run.classList.toggle("parts", !!s.parts);
-  run.innerHTML = s.parts ? s.parts.map((x,i) => { const p = SPEAKERS[x.who]; const face = pic(p.img) ? `<img src="${pic(p.img)}" alt="">` : p.logo ? `<span class="ini" style="--c:#fff"><img src="${logoSrc(p.logo)}" alt="" style="width:26px;height:26px;border-radius:6px"></span>` : `<span class="ini" style="--c:${hue(p.name)}">${initials(p.name)}</span>`; return `<li><span class="pt-face">${face}${p.logo && pic(p.img) ? `<img class="pt-logo" src="${logoSrc(p.logo)}" alt="">` : ""}</span><span class="pt-main"><span class="pt-t">How to build <b>${x.t}</b>${x.d ? `<em>, ${x.d}</em>` : ""}</span><small>${p.name} · ${p.role.split(", ").pop()}</small></span></li>`; }).join("") : run.dataset.default;
+  run.innerHTML = s.parts ? s.parts.map((x,i) => { const p = SPEAKERS[x.who]; const face = p.tba ? `<span class="ini tba" aria-hidden="true">?</span>` : pic(p.img) ? `<img src="${pic(p.img)}" alt="">` : p.logo ? `<span class="ini" style="--c:#fff"><img src="${logoSrc(p.logo)}" alt="" style="width:26px;height:26px;border-radius:6px"></span>` : `<span class="ini" style="--c:${hue(p.name)}">${initials(p.name)}</span>`; return `<li><span class="pt-face">${face}${p.logo && pic(p.img) ? `<img class="pt-logo" src="${logoSrc(p.logo)}" alt="">` : ""}</span><span class="pt-main"><span class="pt-t">How to build <b>${x.t}</b>${x.d ? `<em>, ${x.d}</em>` : ""}</span><small>${p.tba ? p.name : `${p.name} · ${p.role.split(", ").pop()}`}</small></span></li>`; }).join("") : run.dataset.default;
   $("nx-ppl").hidden = !!s.parts;
   $("nx-ppl").innerHTML = people({people:ppl}).replace(/^<div class="wc-ppl">|<\/div>$/g, "");
   const local = d.toLocaleString(undefined,{weekday:"short",hour:"numeric",minute:"2-digit",timeZoneName:"short"});
