@@ -327,6 +327,45 @@ html{scroll-behavior:smooth}
 .foot a{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
 .foot a:hover{color:var(--ink)}
 
+/* ---- speaker cards v2: full-bleed B&W portrait ---- */
+.s-card{border-radius:22px}
+.s-card .pic{aspect-ratio:4/5;background:#111}
+.pc{position:absolute;inset:0;color:#fff;container-type:inline-size}
+.pc-shots{position:absolute;inset:0;display:flex;gap:2px;background:#111}
+.pc-shots img,.pc-ini{flex:1;min-width:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block;filter:grayscale(1) contrast(1.06) brightness(.98);transition:filter .45s ease,transform .6s ease}
+.s-card:hover .pc-shots img{filter:none;transform:scale(1.025)}
+.pc-ini{display:grid;place-items:center;font-size:22cqw;font-weight:700;letter-spacing:-.04em;background:var(--c);filter:none}
+.pc::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.28) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 55%,rgba(0,0,0,.72) 100%)}
+.pc-top{position:absolute;z-index:2;top:14px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pc-tag{display:inline-flex;align-items:center;gap:7px;height:28px;padding:0 11px;border-radius:999px;background:rgba(255,255,255,.94);color:var(--ink);font-size:12.5px;font-weight:700;letter-spacing:-.005em}
+.pc-tag i{width:7px;height:7px;border-radius:50%;background:#2FB36B}
+.pc-tag .zm{width:16px;height:16px;border-radius:5px}
+.pc-tag .zm svg{width:10px;height:10px}
+.pc-logos{display:flex;gap:6px}
+.pc-logos img{width:28px;height:28px;border-radius:8px;background:#fff;object-fit:contain;padding:3px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.pc-who{position:absolute;z-index:2;left:16px;right:16px;bottom:14px;display:flex;flex-direction:column;gap:2px}
+.pc-who b{font-size:22px;font-weight:600;letter-spacing:-.03em;line-height:1.1}
+.pc-who small{font-size:13px;font-weight:500;opacity:.82;line-height:1.3}
+.s-card .body{padding:16px 16px 14px;gap:8px}
+.pc-meta{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);font-weight:500}
+.pc-state{font-size:12px;font-weight:700;color:var(--muted);background:var(--page);border-radius:999px;padding:3px 9px}
+.pc-state.next{color:#fff;background:var(--brand)}
+.pc-state.up{color:var(--ink);background:#EFEAF8}
+.s-card h4{font-size:19px;font-weight:600;letter-spacing:-.025em;line-height:1.2;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.s-card .ev{font-size:13.5px;color:var(--muted)}
+.s-card .ev a{color:var(--ink);font-weight:600;text-decoration:none}
+.s-card .ev a:hover{text-decoration:underline;text-underline-offset:3px}
+.s-card .blurb{font-size:14px;margin-top:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.s-card .acts{margin-top:auto;padding-top:6px;display:flex;align-items:center;gap:8px}
+.s-card .acts:empty{display:none}
+.pc-li{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--page);transition:background .15s ease}
+.pc-li svg{width:15px;height:15px;fill:#0A66C2}
+.pc-li:hover{background:#0A66C2}.pc-li:hover svg{fill:#fff}
+.s-card.next{box-shadow:0 0 0 2px var(--brand),var(--shadow)}
+.s-card.done{opacity:.55}
+.s-card:hover{transform:translateY(-3px)}
+.cards.rail .s-card{flex-basis:clamp(240px,calc((100% - 48px)/4.2),290px)}
+
 @media (max-width:1020px){
 .tb-nav a{padding:8px 10px;font-size:14px}
 .hero-main{grid-template-columns:1fr}
@@ -347,7 +386,9 @@ html{scroll-behavior:smooth}
 .t-host img{width:88px;height:88px}
 .blips li{white-space:normal}
 .cards.rail{gap:10px}
-.cards.rail .s-card{flex-basis:78vw}
+.cards.rail .s-card{flex-basis:72vw}
+.pc-who b{font-size:20px}
+.s-card h4{font-size:17px}
 .arrows{display:none}
 .s-card h4{font-size:18px}
 .s-card .when,.s-card .blurb{font-size:13px}
@@ -631,29 +672,33 @@ function allItems(){
   return [...online, ...irl];
 }
 
+// Speaker card: full-bleed black-and-white portrait, name over it, talk title below.
+const dateShort = (it) => it.kind === "online"
+  ? fmtDay(it.at,{...PT,month:"short",day:"numeric"})
+  : fmtDay(it.at,{timeZone:"UTC",month:"short",day:"numeric",year:"numeric"});
 function cover(it){
-  const n = Math.min(it.people.length, 3);
-  const faces = `<div class="cv-hero n${n}">${it.people.map(face).join("")}</div>`;
-  if (it.kind === "online"){
-    const s = it.s;
-    const meta = "ZOOM<i></i>" + fmtDay(it.at,{...PT,weekday:"short",month:"short",day:"numeric"}).toUpperCase() + "<i></i>12:00 PT";
-    return `<div class="cv" style="--g1:${s.g[0]};--g2:${s.g[1]}"><div class="cv-top"><span class="cv-mk">S</span><span class="cv-logo">The Superoptimal</span><span class="cv-zoom">${CAM}ONLINE</span></div>${faces}<div class="cv-bot"><div class="cv-kick">AI Engineering Monthly · No. ${pad(s.no)}</div><div class="cv-title">${s.cover[0]}<br><span class="grad">${s.cover[1]}</span></div><div class="cv-meta">${meta}</div></div></div>`;
-  }
-  const {t, e} = it;
-  const meta = e.city.toUpperCase() + "<i></i>" + fmtDay(it.at,{timeZone:"UTC",month:"short",day:"numeric",year:"numeric"}).toUpperCase();
-  return `<div class="cv photo" style="--img:url('${e.img}')"><div class="cv-top"><span class="cv-mk">S</span><span class="cv-logo">The Superoptimal</span><span class="cv-zoom irl"><i></i>IN PERSON</span></div>${faces}<div class="cv-bot"><div class="cv-kick">${it.people.map(p => p.name).join(" & ")}</div><div class="cv-title">${t.cover[0]}<br><span class="grad">${t.cover[1]}</span></div><div class="cv-meta">${meta}</div></div></div>`;
+  const ppl = it.people;
+  const shots = ppl.map(p => pic(p.img) ? `<img src="${pic(p.img)}" alt="" loading="lazy">` : `<span class="pc-ini" style="--c:${hue(p.name)}">${initials(p.name)}</span>`).join("");
+  const logos = [...new Set(ppl.map(p => p.logo).filter(Boolean))].map(l => `<img src="${logoSrc(l)}" alt="">`).join("");
+  const tag = it.kind === "online"
+    ? `<span class="pc-tag on">${CAM}No. ${pad(it.s.no)} · Zoom</span>`
+    : `<span class="pc-tag"><i></i>${it.e.city}</span>`;
+  const who = ppl.length === 1
+    ? `<b>${ppl[0].name}</b><small>${ppl[0].role}</small>`
+    : `<b>${ppl.map(p => p.name.split(" ")[0]).join(" & ")}</b><small>${[...new Set(ppl.map(p => p.role))].join(" · ")}</small>`;
+  return `<div class="pc n${Math.min(ppl.length,2)}"><div class="pc-shots">${shots}</div><div class="pc-top">${tag}${logos ? `<span class="pc-logos">${logos}</span>` : ""}</div><div class="pc-who">${who}</div></div>`;
 }
 
 function card(it, nextNo){
-  const spk = `<div class="spk">${it.people.map(spkRow).join("")}</div>`;
+  const links = it.people.filter(p => p.li).map(p => `<a class="pc-li" href="${p.li}" target="_blank" rel="noopener" aria-label="${p.name} on LinkedIn">${LI}</a>`).join("");
   if (it.kind === "online"){
     const s = it.s;
     const state = nextNo == null || s.no < nextNo ? "done" : s.no === nextNo ? "next" : "";
-    const chip = state === "next" ? '<span class="nextchip">Next up</span>' : state === "done" ? '<span class="nextchip done">Done</span>' : '<span class="nextchip">Upcoming</span>';
-    return `<article class="s-card ${state}" aria-label="Session ${s.no}: ${s.title}"><div class="pic">${cover(it)}</div><div class="body">${chip}<h4>${s.title}</h4><div class="when">${fmtDay(it.at,{...PT,weekday:"short",month:"short",day:"numeric"})} · 12:00 PT · 55 min on Zoom</div><p class="blurb">${s.blurb}</p>${spk}<div class="acts"><button class="pill ghost" type="button" data-ics="${s.no}">${CAL}Add to calendar</button></div></div></article>`;
+    const label = state === "next" ? `<span class="pc-state next">Next up</span>` : state === "done" ? `<span class="pc-state">Done</span>` : `<span class="pc-state up">Upcoming</span>`;
+    return `<article class="s-card ${state}" aria-label="Session ${s.no}: ${s.title}"><div class="pic">${cover(it)}</div><div class="body"><div class="pc-meta">${label}<span>${fmtDay(it.at,{...PT,weekday:"short",month:"short",day:"numeric"})} · 12:00 PT</span></div><h4>${s.title}</h4><p class="blurb">${s.blurb}</p><div class="acts"><button class="pill ghost" type="button" data-ics="${s.no}">${CAL}Add to calendar</button>${links}</div></div></article>`;
   }
   const {t, e} = it;
-  return `<article class="s-card past-talk" aria-label="Past talk: ${t.title}"><div class="pic">${cover(it)}</div><div class="body"><span class="nextchip">Past talk · ${fmtDay(it.at,{timeZone:"UTC",month:"short",day:"numeric",year:"numeric"})}</span><h4>${t.title}</h4><div class="when"><span class="ip"><i></i>In person</span> · ${e.city} · at ${e.name}</div>${spk}<div class="acts"><a class="more-link" href="${e.url}" target="_blank" rel="noopener">See the event on Luma →</a></div></div></article>`;
+  return `<article class="s-card past-talk" aria-label="Past talk: ${t.title}"><div class="pic">${cover(it)}</div><div class="body"><div class="pc-meta"><span class="pc-state">In person</span><span>${dateShort(it)}</span></div><h4>${t.title}</h4><p class="ev">at <a href="${e.url}" target="_blank" rel="noopener">${e.name}</a></p><div class="acts">${links}</div></div></article>`;
 }
 
 let filter = "all", lastNext = null;
