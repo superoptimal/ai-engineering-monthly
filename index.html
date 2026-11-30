@@ -394,12 +394,35 @@ html{scroll-behavior:smooth}
 .s-card.wc.done{opacity:.55}
 .s-card.wc:hover .pc-shots img{filter:none;transform:scale(1.03)}
 @media (max-width:640px){
-.cards.rail .s-card.wc{flex-basis:82vw}
+.cards.rail .s-card.wc{flex-basis:84vw}
+.filters{flex-wrap:nowrap;gap:5px}
+.filters button{padding:8px 11px;font-size:13.5px;white-space:nowrap}
+.s-card.wc h4.wc-head{font-size:28px}
 .s-card.wc{flex-direction:column;min-height:0}
 .wc-photo{flex:none;aspect-ratio:4/3}
 .wc-photo .pc-shots{flex-direction:row}
 .wc-body{padding:16px}
 }
+
+/* ---- wide speaker cards: dark panel, colour glow, gradient headline ---- */
+.cards.rail .s-card.wc{flex:0 0 clamp(330px,calc((100% - 16px)/1.6),660px)}
+.s-card.wc{background:#0F1116;color:#fff;min-height:360px}
+.s-card.wc .wc-body{position:relative;isolation:isolate;background:radial-gradient(110% 85% at 100% 0%,color-mix(in srgb,var(--g1) 75%,transparent),transparent 62%),radial-gradient(90% 80% at 0% 100%,color-mix(in srgb,var(--g2) 70%,transparent),transparent 65%),#0F1116;padding:24px 24px 20px}
+.s-card.wc .wc-body::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:28px 28px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 80%);mask-image:linear-gradient(180deg,#000,transparent 80%)}
+.s-card.wc .wc-kick{color:rgba(255,255,255,.78)}
+.wc-past{letter-spacing:0;text-transform:none;font-size:12.5px;color:#fff;background:rgba(255,255,255,.14);border-radius:999px;padding:3px 10px}
+.s-card.wc .wc-flag.done{background:rgba(255,255,255,.14);color:rgba(255,255,255,.8)}
+.s-card.wc h4.wc-head{font-size:clamp(28px,2.7vw,38px);font-weight:800;letter-spacing:-.045em;line-height:.98;color:#fff;-webkit-line-clamp:3}
+.wc-head .grad{background:linear-gradient(90deg,#FF8A3D,#FFC857 42%,#9EE0CC 74%,#8EC5FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.s-card.wc .blurb{color:rgba(255,255,255,.78);font-size:14.5px}
+.s-card.wc .wc-ppl{border-top:1.5px dashed rgba(255,255,255,.2)}
+.s-card.wc .wc-p small{color:rgba(255,255,255,.62)}
+.wc-cal{background:#fff;color:var(--ink)}
+.wc-cal:hover{background:#F1EDE4}
+.s-card.wc .wc-ev{background:rgba(255,255,255,.12);color:#fff}
+.s-card.wc .wc-ev:hover{background:rgba(255,255,255,.2)}
+.wc-photo{flex-basis:40%}
+.s-card.wc.next{box-shadow:0 0 0 3px var(--brand),var(--shadow)}
 
 @media (max-width:1020px){
 .tb-nav a{padding:8px 10px;font-size:14px}
@@ -536,7 +559,7 @@ section[id],#next{scroll-margin-top:118px}
 <div class="sec-head">
 <span class="label">Sessions</span>
 <h2 id="t-h">One problem a month, built end to end.</h2>
-<p>Each session takes one thing teams struggle with in production AI and works through it live. Upcoming sessions are on Zoom; past talks are from our in-person evenings in Seattle, San Francisco and Barcelona.</p>
+<p>Each session takes one thing teams struggle with in production AI and works through it live. Upcoming sessions are on Zoom; past sessions are from our in-person evenings in Seattle, San Francisco and Barcelona.</p>
 </div>
 <div class="frame">
 <!-- Session cards: rendered from SESSIONS and PAST_TALKS in the script at the bottom -->
@@ -544,7 +567,7 @@ section[id],#next{scroll-margin-top:118px}
 <div class="filters" role="tablist" aria-label="Show sessions">
 <button type="button" role="tab" data-f="all" aria-selected="true">All <span id="n-all"></span></button>
 <button type="button" role="tab" data-f="upcoming" aria-selected="false">Upcoming <span id="n-up"></span></button>
-<button type="button" role="tab" data-f="past" aria-selected="false">Past talks <span id="n-past"></span></button>
+<button type="button" role="tab" data-f="past" aria-selected="false">Past sessions <span id="n-past"></span></button>
 </div>
 <div class="arrows"><button type="button" class="arw" id="prev" aria-label="Scroll left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="arw" id="next-arw" aria-label="Scroll right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
 </div>
@@ -712,6 +735,7 @@ const dateShort = (it) => it.kind === "online"
   : fmtDay(it.at,{timeZone:"UTC",month:"short",day:"numeric",year:"numeric"});
 // Speaker card, wide: black-and-white portrait on the left, a colour panel with the talk on the right.
 const EV_TONE = {media:"c-butter", mm:"c-sky", bcn:"c-blush", ecom:"c-aqua"};
+const EV_GLOW = {media:["#E0782F","#D9961A"], mm:["#4677D9","#7E5CDB"], bcn:["#E0604E","#A6192E"], ecom:["#1F9AA6","#2F6FDB"]};
 function photo(it){
   const ppl = it.people;
   const shots = ppl.map(p => pic(p.img) ? `<img src="${pic(p.img)}" alt="" loading="lazy">` : `<span class="pc-ini" style="--c:${hue(p.name)}">${initials(p.name)}</span>`).join("");
@@ -728,10 +752,11 @@ function card(it, nextNo){
     const state = nextNo == null || s.no < nextNo ? "done" : s.no === nextNo ? "next" : "";
     const kick = `No. ${pad(s.no)} · ${fmtDay(it.at,{...PT,weekday:"short",month:"short",day:"numeric"})} · 12:00 PT`;
     const flag = state === "next" ? `<span class="wc-flag">Next up</span>` : state === "done" ? `<span class="wc-flag done">Done</span>` : "";
-    return `<article class="s-card wc c-lilac ${state}" aria-label="Session ${s.no}: ${s.title}">${photo(it)}<div class="wc-body"><div class="wc-kick">${flag}<span>${kick}</span></div><h4>${s.title}</h4><p class="blurb">${s.blurb}</p>${people(it)}<div class="acts"><button class="pill dark" type="button" data-ics="${s.no}">${CAL}Add to calendar</button></div></div></article>`;
+    return `<article class="s-card wc ${state}" style="--g1:${s.g[0]};--g2:${s.g[1]}" aria-label="Session ${s.no}: ${s.title}">${photo(it)}<div class="wc-body"><div class="wc-kick">${flag}<span>${kick}</span></div><h4 class="wc-head">${s.cover[0]} <span class="grad">${s.cover[1]}</span></h4><p class="blurb">${s.blurb}</p>${people(it)}<div class="acts"><button class="pill wc-cal" type="button" data-ics="${s.no}">${CAL}Add to calendar</button></div></div></article>`;
   }
   const {t, e} = it;
-  return `<article class="s-card wc ${EV_TONE[t.ev] || "c-butter"} past-talk" aria-label="Past talk: ${t.title}">${photo(it)}<div class="wc-body"><div class="wc-kick"><span>${e.city} · ${dateShort(it)}</span></div><h4>${t.title}</h4>${t.d ? `<p class="blurb">${t.d}</p>` : ""}${people(it)}<div class="acts"><a class="wc-ev" href="${e.url}" target="_blank" rel="noopener">${e.name} <span aria-hidden="true">↗</span></a></div></div></article>`;
+  const gl = EV_GLOW[t.ev] || ["#A6192E","#6A4FB3"];
+  return `<article class="s-card wc past-talk" style="--g1:${gl[0]};--g2:${gl[1]}" aria-label="Past session: ${t.title}">${photo(it)}<div class="wc-body"><div class="wc-kick"><span class="wc-past">Past session</span><span>${e.city} · ${dateShort(it)}</span></div><h4 class="wc-head">${t.cover[0]} <span class="grad">${t.cover[1]}</span></h4>${t.d ? `<p class="blurb">${t.d}</p>` : ""}${people(it)}<div class="acts"><a class="wc-ev" href="${e.url}" target="_blank" rel="noopener">${e.name} <span aria-hidden="true">↗</span></a></div></div></article>`;
 }
 
 let filter = "all", lastNext = null;
