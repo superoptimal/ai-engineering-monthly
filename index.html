@@ -206,6 +206,16 @@ html{scroll-behavior:smooth}
 .s-card .more-link:hover{text-decoration:underline;text-underline-offset:3px}
 .when .ip{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--ink)}
 .when .ip i{width:7px;height:7px;border-radius:50%;background:#2FB36B}
+.cv-face{position:relative;display:block;margin-left:-11cqw}
+.cv-face:first-child{margin-left:0}
+.cv-faces .cv-face>img:first-child,.cv-faces .cv-face>.cv-ini{margin-left:0}
+.cv-logo-badge{position:absolute;left:-1cqw;bottom:-.5cqw;width:calc(var(--fs,42cqw)*.34)!important;height:calc(var(--fs,42cqw)*.34)!important;border-radius:22%!important;border:1.1cqw solid #fff!important;background:#fff;object-fit:contain;box-shadow:0 1.5cqw 4cqw rgba(0,0,0,.4)!important;margin:0!important}
+.sp b{display:flex!important;align-items:center;gap:6px}
+.sp-li{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:4px;background:#0A66C2}
+.sp-li svg{width:11px;height:11px;fill:#fff}
+.sp-li:hover{background:#004182}
+.sp small{display:flex!important;align-items:center;gap:5px}
+.sp .sp-logo{width:15px!important;height:15px!important;border-radius:4px!important;object-fit:contain;flex:none}
 
 /* upcoming topics */
 .sec{padding-block:56px 0}
@@ -445,7 +455,7 @@ section[id],#next{scroll-margin-top:118px}
 <div class="sec-head">
 <span class="label">Sessions</span>
 <h2 id="t-h">One problem a month, built end to end.</h2>
-<p>Each session takes one thing teams struggle with in production AI and works through it live. Upcoming sessions are on Zoom; past talks are from our in-person evenings in Seattle, San Francisco, Barcelona and Chicago.</p>
+<p>Each session takes one thing teams struggle with in production AI and works through it live. Upcoming sessions are on Zoom; past talks are from our in-person evenings in Seattle, San Francisco and Barcelona.</p>
 </div>
 <div class="frame">
 <!-- Session cards: rendered from SESSIONS and PAST_TALKS in the script at the bottom -->
@@ -523,28 +533,29 @@ const SESSIONS = [
 const LENGTH_MIN = 55;
 
 // Speakers: add guests here, then list them on a session as speakers:["adam","guest-key"].
-// img:null shows initials until a photo is added.
+// img:null shows initials until a photo is added. logo is the company they spoke for; li is their LinkedIn.
 const SPEAKERS = {
-  adam:      {name:"Adam Boaz Becker", role:"Founder, CEO of Superoptimal", img:"https://images.lumacdn.com/uploads/am/433879a9-bb0b-47c5-adbb-208e086266fc.jpg"},
-  newcomb:   {name:"Danny Newcomb", role:"Incantio", img:null},
-  kanungo:   {name:"Neil Kanungo", role:"Qdrant", img:null},
-  bwang:     {name:"Bryan Wang", role:"Adobe Research", img:null},
-  dorr:      {name:"Benjamin Dorr", role:"WellSaid", img:null},
-  gauntt:    {name:"John Gauntt", role:"Seattle AI Film Festival", img:null},
-  wma:       {name:"Wenchi Ma", role:"Staff Scientist, Walmart Global Tech", img:null},
-  tam:       {name:"Joe Tam", role:"Cofounder & CTO, Upriver", img:null},
-  kupchanko: {name:"John Kupchanko", role:"Qdrant", img:null},
-  wajjala:   {name:"Harish Wajjala", role:"Principal ML Engineer, Roblox", img:null},
-  vittorio:  {name:"Caroline di Vittorio", role:"LangChain", img:null},
-  meyer:     {name:"Joe Meyer", role:"Senior AI/ML Applied Scientist, SAP", img:null},
-  lounaci:   {name:"Mouloud Lounaci", role:"Vista", img:null},
-  medeiros:  {name:"Jose Medeiros", role:"OLX", img:null},
-  szyszka:   {name:"Ewa Szyszka", role:"Qdrant", img:"https://images.lumacdn.com/avatars/yp/95bd88cd-79b6-48dc-9ecb-88d0e3207468"},
-  bertelli:  {name:"Clelia Bertelli", role:"Qdrant", img:null},
-  vaibhav:   {name:"Vaibhav Gupta", role:"BAML", img:null},
-  arize:     {name:"Arize", role:"Speakers from the Arize team", img:null},
-  qdrant:    {name:"Qdrant", role:"Engineers from Qdrant", img:null},
+  adam:      {name:"Adam Boaz Becker", role:"Founder, CEO of Superoptimal", img:"https://images.lumacdn.com/uploads/am/433879a9-bb0b-47c5-adbb-208e086266fc.jpg", li:"https://www.linkedin.com/in/adamissimo/"},
+  newcomb:   {name:"Danny Newcomb", role:"Incantio", img:null, logo:"incantio.png", li:"https://www.linkedin.com/in/danny-newcomb-55531049/"},
+  kanungo:   {name:"Neil Kanungo", role:"Qdrant", img:"kanungo.jpg", logo:"qdrant.jpg", li:"https://www.linkedin.com/in/neilkanungo/"},
+  bwang:     {name:"Bryan Wang", role:"Adobe Research", img:null, logo:"adobe.png", li:"https://www.linkedin.com/in/bryan-wang-a97276119/"},
+  dorr:      {name:"Benjamin Dorr", role:"WellSaid", img:"dorr.jpg", logo:"wellsaid.jpg", li:"https://www.linkedin.com/in/benjamindorr/"},
+  gauntt:    {name:"John Gauntt", role:"Seattle AI Film Festival", img:"gauntt.jpg", li:"https://www.linkedin.com/in/johngauntt/"},
+  wma:       {name:"Wenchi Ma", role:"Staff Scientist, Walmart Global Tech", img:"wma.jpg", logo:"walmart.jpg", li:"https://www.linkedin.com/in/wenchi-ma-987546178/"},
+  tam:       {name:"Joe Tam", role:"Cofounder & CTO, Upriver", img:"tam.jpg", logo:"upriver.jpg", li:"https://www.linkedin.com/in/josephtam/"},
+  kupchanko: {name:"John Kupchanko", role:"Qdrant", img:"kupchanko.jpg", logo:"qdrant.jpg", li:"https://www.linkedin.com/in/john-kupchanko/"},
+  wajjala:   {name:"Harish Wajjala", role:"Principal ML Engineer, Roblox", img:null, logo:"roblox.png", li:"https://www.linkedin.com/in/harish-wajjala-81a47119/"},
+  vittorio:  {name:"Caroline di Vittorio", role:"LangChain", img:"vittorio.jpg", logo:"langchain.jpg", li:"https://www.linkedin.com/in/caroline-di-vittorio/"},
+  meyer:     {name:"Joe Meyer", role:"Senior AI/ML Applied Scientist, SAP", img:"meyer.jpg", logo:"sap.jpg", li:"https://www.linkedin.com/in/meyerjoe152/"},
+  lounaci:   {name:"Mouloud Lounaci", role:"Vista", img:"lounaci.jpg", logo:"vista.jpg", li:"https://www.linkedin.com/in/mlounaci/"},
+  medeiros:  {name:"José Medeiros", role:"OLX", img:"medeiros.jpg", logo:"olx.jpg", li:"https://www.linkedin.com/in/joseprsm/"},
+  szyszka:   {name:"Ewa Szyszka", role:"Qdrant", img:"szyszka.jpg", logo:"qdrant.jpg"},
+  bertelli:  {name:"Clelia Bertelli", role:"Qdrant", img:null, logo:"qdrant.jpg", li:"https://www.linkedin.com/in/clelia-astra-bertelli-583904297/"},
+  vaibhav:   {name:"Vaibhav Gupta", role:"BAML", img:"vaibhav.jpg", logo:"baml.jpg", li:"https://www.linkedin.com/in/vaigup/"},
 };
+// Local files live in img/speakers/ and img/logos/.
+const pic = f => !f ? null : /^https?:/.test(f) ? f : "img/speakers/" + f;
+const logoSrc = f => f ? "img/logos/" + f : null;
 
 // ---------- past talks, one card per talk (from each event's Luma page) ----------
 const EVENTS = {
@@ -552,7 +563,6 @@ const EVENTS = {
   mm:       {name:"Multimodal Engineering Night", city:"San Francisco", date:"2026-10-22", img:"img/past/sf-multimodal.jpg", url:"https://luma.com/a8sc4fa8"},
   bcn:      {name:"Personalization at Agent Scale", city:"Barcelona", date:"2026-10-01", img:"img/past/barcelona-personalization.jpg", url:"https://luma.com/xpfemx2v"},
   ecom:     {name:"Engineering for eCommerce Search", city:"Seattle", date:"2026-09-16", img:"img/past/seattle-ecommerce-search.jpg", url:"https://luma.com/19mw3lea"},
-  chi:      {name:"Building AI Agents You Can Trust", city:"Chicago", date:"2026-09-15", img:"img/past/chicago-trustworthy-agents.jpg", url:"https://luma.com/p6nyjn29"},
 };
 const PAST_TALKS = [
   {ev:"media", speakers:["newcomb"],  cover:["Finding the","right track"],      title:"Finding the Right Track: AI-Powered Music Discovery"},
@@ -571,8 +581,6 @@ const PAST_TALKS = [
   {ev:"bcn",   speakers:["szyszka","bertelli"], cover:["Multilingual RAG","with hyperbolic embeddings"], title:"Multilingual RAG with Hyperbolic Embeddings"},
   {ev:"ecom",  speakers:["vaibhav"],  cover:["Your users are","now developers"], title:"Your Users Are Now Developers"},
   {ev:"ecom",  speakers:["kanungo"],  cover:["From relevance","to revenue"],    title:"From Relevance to Revenue (workshop)"},
-  {ev:"chi",   speakers:["arize"],    cover:["Evals","in practice"],            title:"Evals in Practice"},
-  {ev:"chi",   speakers:["qdrant"],   cover:["The reliability","lab"],          title:"The Reliability Lab (workshop)"},
 ];
 const speakersOf = s => (s.speakers || ["adam"]).map(k => SPEAKERS[k]).filter(Boolean);
 const PAGE_URL = "https://superoptimal.github.io/ai-engineering-monthly/";
@@ -604,8 +612,10 @@ const pad = n => String(n).padStart(2,"0");
 const INI_COLORS = ["#A6192E","#16274D","#2F8F83","#6A4FB3","#C9782B","#2F6FDB"];
 const initials = n => n.split(/\s+/).filter(Boolean).slice(0,2).map(w => w[0]).join("").toUpperCase();
 const hue = n => INI_COLORS[[...n].reduce((a,c) => a + c.charCodeAt(0), 0) % INI_COLORS.length];
-const face = p => p.img ? `<img src="${p.img}" alt="">` : `<span class="cv-ini" style="--c:${hue(p.name)}" aria-hidden="true">${initials(p.name)}</span>`;
-const dot = p => p.img ? `<img src="${p.img}" alt="">` : `<span class="ini" style="--c:${hue(p.name)}" aria-hidden="true">${initials(p.name)}</span>`;
+const face = p => `<span class="cv-face">${pic(p.img) ? `<img src="${pic(p.img)}" alt="">` : `<span class="cv-ini" style="--c:${hue(p.name)}" aria-hidden="true">${initials(p.name)}</span>`}${p.logo ? `<img class="cv-logo-badge" src="${logoSrc(p.logo)}" alt="">` : ""}</span>`;
+const dot = p => pic(p.img) ? `<img src="${pic(p.img)}" alt="">` : `<span class="ini" style="--c:${hue(p.name)}" aria-hidden="true">${initials(p.name)}</span>`;
+const LI = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9.5 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.5c0-1.3-.02-3-1.83-3-1.83 0-2.12 1.43-2.12 2.9V21h-4z"/></svg>';
+const spkRow = p => `<span class="sp">${dot(p)}<span><b>${p.name}${p.li ? ` <a class="sp-li" href="${p.li}" target="_blank" rel="noopener" aria-label="${p.name} on LinkedIn">${LI}</a>` : ""}</b><small>${p.logo ? `<img class="sp-logo" src="${logoSrc(p.logo)}" alt="">` : ""}${p.role}</small></span></span>`;
 const fmtDay = (d, o) => d.toLocaleDateString("en-US", o);
 
 // One list of everything: monthly online sessions and past in-person talks.
@@ -629,7 +639,7 @@ function cover(it){
 }
 
 function card(it, nextNo){
-  const spk = `<div class="spk">${it.people.map(p => `<span class="sp">${dot(p)}<span><b>${p.name}</b><small>${p.role}</small></span></span>`).join("")}</div>`;
+  const spk = `<div class="spk">${it.people.map(spkRow).join("")}</div>`;
   if (it.kind === "online"){
     const s = it.s;
     const state = nextNo == null || s.no < nextNo ? "done" : s.no === nextNo ? "next" : "";
