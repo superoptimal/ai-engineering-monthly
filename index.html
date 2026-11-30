@@ -517,6 +517,8 @@ html{scroll-behavior:smooth}
 .fs-logo{display:grid!important;place-items:center;background:#fff;filter:none!important}
 .fs-logo img{width:70px;height:70px;border-radius:16px}
 .fs-badge{position:absolute;right:6px;bottom:6px;width:38px;height:38px;border-radius:10px;background:#fff;border:2px solid #fff;object-fit:contain;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.more-row{display:flex;justify-content:center;margin-top:14px}
+.more-btn{padding:12px 22px;font-size:15px;background:#fff}
 /* ---- past sessions: topic grid ---- */
 .tc-foot{padding:14px 16px;gap:12px;align-items:center}
 .tc-who{gap:3px}
@@ -731,6 +733,7 @@ section[id],#next{scroll-margin-top:118px}
 <div class="stats" id="past-stats"></div>
 <div class="themes" id="themes" role="tablist" aria-label="Filter by topic"></div>
 <div class="tgrid" id="past-grid"></div>
+<div class="more-row"><button class="pill ghost more-btn" type="button" id="past-more" hidden></button></div>
 </div>
 </section>
 
@@ -975,7 +978,10 @@ const MOTIFS = {
 const motif = k => MOTIFS[k] ? `<svg class="motif" viewBox="0 0 200 200" aria-hidden="true">${MOTIFS[k]}</svg>` : "";
 // Past sessions: one grid of topics, filterable by theme, with headline numbers.
 const THEME_GLOW = {"Search & retrieval":["#1F9AA6","#2F6FDB"],"Agents":["#E0604E","#6A4FB3"],"Vision & video":["#4677D9","#7E5CDB"],"Voice & audio":["#E0782F","#D9961A"],"Embeddings & RAG":["#2F8F83","#4677D9"],"Generative media":["#C04A8C","#E0782F"],"Personalization":["#A6192E","#E0604E"]};
-let theme = "All";
+let theme = "All", expanded = false;
+// Most technical first: what an AI engineer would most want to learn. The first SHORTLIST show before "View more".
+const PRIORITY = ["hyper","vevals","edge","game","hub","cube","revenue","trend","personal","sound","code","db","video","music","voice","director"];
+const SHORTLIST = 6;
 function tcard(t){
   const e = EVENTS[t.ev], at = new Date(e.date + "T12:00:00Z");
   const ppl = t.speakers.map(k => SPEAKERS[k]).filter(Boolean);
@@ -989,7 +995,8 @@ function tcard(t){
   return `<article class="tc" style="--g1:${gl[0]};--g2:${gl[1]}"><div class="tc-top">${motif(t.motif)}<div class="tc-head"><div class="tc-tags">${t.tags.map(x => `<span>${x}</span>`).join("")}</div><span class="tc-faces">${faces}</span></div><h4 class="tc-h">${t.cover[0]} <span class="grad">${t.cover[1]}</span></h4></div><div class="tc-foot"><div class="tc-who">${coHtml}<span class="tc-names">${names}</span></div><a class="tc-where" href="${e.url}" target="_blank" rel="noopener" title="${e.name} on Luma"><span class="tc-reg">${reg}</span>${e.city} · ${fmtDay(at,{timeZone:"UTC",year:"numeric"})}</a></div></article>`;
 }
 function renderPast(){
-  const all = [...PAST_TALKS].sort((a,b) => EVENTS[b.ev].date.localeCompare(EVENTS[a.ev].date));
+  const rank = t => { const i = PRIORITY.indexOf(t.motif); return i < 0 ? 99 : i; };
+  const all = [...PAST_TALKS].sort((a,b) => rank(a) - rank(b));
   const people = new Set(all.flatMap(t => t.speakers));
   const companies = new Set(all.flatMap(t => t.speakers.map(k => (SPEAKERS[k].role.split(", ").pop()))));
   const cities = new Set(all.map(t => EVENTS[t.ev].city));
@@ -999,12 +1006,18 @@ function renderPast(){
   const counts = {}; all.forEach(t => t.tags.forEach(x => counts[x] = (counts[x]||0) + 1));
   const themes = ["All", ...Object.keys(counts).sort((a,b) => counts[b] - counts[a])];
   $("themes").innerHTML = themes.map(x => `<button type="button" role="tab" aria-selected="${x===theme}" data-t="${x}">${x} <span>${x==="All" ? all.length : counts[x]}</span></button>`).join("");
-  const shown = theme === "All" ? all : all.filter(t => t.tags.includes(theme));
+  const matching = theme === "All" ? all : all.filter(t => t.tags.includes(theme));
+  const shown = expanded || matching.length <= SHORTLIST ? matching : matching.slice(0, SHORTLIST);
+  const more = $("past-more");
+  more.hidden = matching.length <= SHORTLIST;
+  more.textContent = expanded ? "Show fewer" : `View all ${matching.length} sessions`;
   const gap = (3 - shown.length % 3) % 3;
   const cta = `<div class="tc-cta" style="--span:${gap || 3}"><div><span class="label">Now online too</span><h4>The next one is on Zoom.</h4><p>Same format, same kind of speakers, once a month. Get each month's topic and link.</p></div><a class="pill dark" href="#email">Join the list</a></div>`;
-  $("past-grid").innerHTML = shown.map(tcard).join("") + cta;
+  const showCta = shown.length === matching.length;
+  $("past-grid").innerHTML = shown.map(tcard).join("") + (showCta ? cta : "");
 }
-document.addEventListener("click", e => { const b = e.target.closest("#themes button"); if (b){ theme = b.dataset.t; renderPast(); } });
+document.addEventListener("click", e => { const b = e.target.closest("#themes button"); if (b){ theme = b.dataset.t; expanded = false; renderPast(); } });
+$("past-more").addEventListener("click", () => { expanded = !expanded; renderPast(); if (!expanded) $("past").scrollIntoView({behavior:"smooth"}); });
 
 renderCards(null);
 document.addEventListener("click", e => {
