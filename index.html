@@ -472,6 +472,18 @@ html{scroll-behavior:smooth}
 .pg-grid .s-card.wc h4.wc-head{font-size:clamp(24px,2.2vw,30px)}
 
 /* ---- past sessions: topic grid ---- */
+.tc-foot{padding:14px 16px;gap:12px;align-items:center}
+.tc-who{gap:3px}
+.tc .tc-co{gap:8px;font-size:17px;color:var(--ink);white-space:normal;overflow:visible}
+.tc .tc-co b{font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.tc .tc-co img{width:26px;height:26px;border-radius:7px;box-shadow:0 0 0 1px rgba(17,17,20,.08)}
+.tc-names{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:13px;color:var(--muted);font-weight:500}
+.tc-names .tc-n{display:inline-flex;align-items:center;gap:4px}
+.tc-amp{color:var(--soft)}
+.tc-where{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.tc-reg{font-size:12.5px;color:var(--muted);font-weight:600;white-space:nowrap}
+.tc-reg b{font-size:16px;font-weight:800;color:var(--brand);letter-spacing:-.02em}
+
 .tc-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .tc-top .tc-faces img,.tc-top .tc-faces .ini{width:58px;height:58px;border:2.5px solid rgba(255,255,255,.95);margin-left:-16px;box-shadow:0 6px 16px rgba(0,0,0,.4)}
 .tc-top .tc-faces>:first-child{margin-left:0}
@@ -754,12 +766,12 @@ const SPEAKERS = {
 const pic = f => !f ? null : /^https?:/.test(f) ? f : "img/speakers/" + f;
 const logoSrc = f => f ? "img/logos/" + f : null;
 
-// ---------- past talks, one card per talk (from each event's Luma page) ----------
+// ---------- past talks, one card per talk (from each event's Luma page; registered = Luma registrations) ----------
 const EVENTS = {
-  media:    {name:"Engineering the Future of Media", city:"Seattle", date:"2026-11-18", img:"img/past/seattle-media.jpg", url:"https://luma.com/zzs80ht1"},
-  mm:       {name:"Multimodal Engineering Night", city:"San Francisco", date:"2026-10-22", img:"img/past/sf-multimodal.jpg", url:"https://luma.com/a8sc4fa8"},
-  bcn:      {name:"Personalization at Agent Scale", city:"Barcelona", date:"2026-10-01", img:"img/past/barcelona-personalization.jpg", url:"https://luma.com/xpfemx2v"},
-  ecom:     {name:"Engineering for eCommerce Search", city:"Seattle", date:"2026-09-16", img:"img/past/seattle-ecommerce-search.jpg", url:"https://luma.com/19mw3lea"},
+  media:    {name:"Engineering the Future of Media", city:"Seattle", date:"2026-11-18", img:"img/past/seattle-media.jpg", url:"https://luma.com/zzs80ht1", registered:158},
+  mm:       {name:"Multimodal Engineering Night", city:"San Francisco", date:"2026-10-22", img:"img/past/sf-multimodal.jpg", url:"https://luma.com/a8sc4fa8", registered:269},
+  bcn:      {name:"Personalization at Agent Scale", city:"Barcelona", date:"2026-10-01", img:"img/past/barcelona-personalization.jpg", url:"https://luma.com/xpfemx2v", registered:128},
+  ecom:     {name:"Engineering for eCommerce Search", city:"Seattle", date:"2026-09-16", img:"img/past/seattle-ecommerce-search.jpg", url:"https://luma.com/19mw3lea", registered:127},
 };
 const PAST_TALKS = [
   {ev:"media", speakers:["newcomb"],  tags:["Voice & audio","Search & retrieval"], cover:["How to build","music search by mood and tempo"],      title:"Finding the Right Track: AI-Powered Music Discovery", d:"Search by mood, tempo and vocals, so creators find the right track and independent artists get licensed and paid."},
@@ -871,16 +883,20 @@ function tcard(t){
   const ppl = t.speakers.map(k => SPEAKERS[k]).filter(Boolean);
   const gl = THEME_GLOW[t.tags[0]] || ["#A6192E","#6A4FB3"];
   const faces = ppl.map(p => pic(p.img) ? `<img src="${pic(p.img)}" alt="">` : `<span class="ini" style="--c:${hue(p.name)}">${initials(p.name)}</span>`).join("");
-  const names = ppl.map(p => `<span class="tc-n"><b>${p.name}</b>${p.li ? `<a class="pc-li" href="${p.li}" target="_blank" rel="noopener" aria-label="${p.name} on LinkedIn">${LI}</a>` : ""}</span>`).join("");
-  const cos = [...new Map(ppl.map(p => [p.role, p])).values()].map(p => `<span class="tc-co">${p.logo ? `<img src="${logoSrc(p.logo)}" alt="">` : ""}${p.role}</span>`).join("");
-  return `<article class="tc" style="--g1:${gl[0]};--g2:${gl[1]}"><div class="tc-top"><div class="tc-head"><div class="tc-tags">${t.tags.map(x => `<span>${x}</span>`).join("")}</div><span class="tc-faces">${faces}</span></div><h4 class="tc-h">${t.cover[0]} <span class="grad">${t.cover[1]}</span></h4></div><div class="tc-foot"><span class="tc-who">${names}${cos}</span><a class="tc-where" href="${e.url}" target="_blank" rel="noopener" title="${e.name}">${e.city}<br>${fmtDay(at,{timeZone:"UTC",month:"short",year:"numeric"})}</a></div></article>`;
+  const company = p => p.role.split(", ").pop();
+  const cos = [...new Map(ppl.map(p => [company(p), p])).values()];
+  const coHtml = cos.map(p => `<span class="tc-co">${p.logo ? `<img src="${logoSrc(p.logo)}" alt="">` : ""}<b>${company(p)}</b></span>`).join("");
+  const names = ppl.map(p => `<span class="tc-n">${p.name}${p.li ? `<a class="pc-li" href="${p.li}" target="_blank" rel="noopener" aria-label="${p.name} on LinkedIn">${LI}</a>` : ""}</span>`).join(`<span class="tc-amp">&</span>`);
+  const reg = e.registered ? `<b>${e.registered}</b> registered` : "";
+  return `<article class="tc" style="--g1:${gl[0]};--g2:${gl[1]}"><div class="tc-top"><div class="tc-head"><div class="tc-tags">${t.tags.map(x => `<span>${x}</span>`).join("")}</div><span class="tc-faces">${faces}</span></div><h4 class="tc-h">${t.cover[0]} <span class="grad">${t.cover[1]}</span></h4></div><div class="tc-foot"><div class="tc-who">${coHtml}<span class="tc-names">${names}</span></div><a class="tc-where" href="${e.url}" target="_blank" rel="noopener" title="${e.name} on Luma"><span class="tc-reg">${reg}</span>${e.city} · ${fmtDay(at,{timeZone:"UTC",month:"short",year:"numeric"})}</a></div></article>`;
 }
 function renderPast(){
   const all = [...PAST_TALKS].sort((a,b) => EVENTS[b.ev].date.localeCompare(EVENTS[a.ev].date));
   const people = new Set(all.flatMap(t => t.speakers));
   const companies = new Set(all.flatMap(t => t.speakers.map(k => (SPEAKERS[k].role.split(", ").pop()))));
   const cities = new Set(all.map(t => EVENTS[t.ev].city));
-  $("past-stats").innerHTML = [[all.length,"sessions"],[people.size,"speakers"],[companies.size,"companies"],[cities.size,"cities"]].map(([n,l]) => `<div><b>${n}</b><span>${l}</span></div>`).join("");
+  const registered = Object.values(EVENTS).reduce((n,e) => n + (e.registered || 0), 0);
+  $("past-stats").innerHTML = [[all.length,"sessions"],[people.size,"speakers"],[companies.size,"companies"],[registered,"registered"]].map(([n,l]) => `<div><b>${n}</b><span>${l}</span></div>`).join("");
   const counts = {}; all.forEach(t => t.tags.forEach(x => counts[x] = (counts[x]||0) + 1));
   const themes = ["All", ...Object.keys(counts).sort((a,b) => counts[b] - counts[a])];
   $("themes").innerHTML = themes.map(x => `<button type="button" role="tab" aria-selected="${x===theme}" data-t="${x}">${x} <span>${x==="All" ? all.length : counts[x]}</span></button>`).join("");
