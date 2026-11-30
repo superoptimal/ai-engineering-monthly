@@ -460,6 +460,7 @@ html{scroll-behavior:smooth}
 .feat .cd-n b{color:#fff}.feat .cd-n small{color:rgba(255,255,255,.6)}
 .feat .nx-foot{margin:0;gap:8px}
 .feat-join{background:var(--brand);color:#fff}.feat-join:hover{background:var(--brand-dark)}
+.feat .reviewed{font-size:12.5px;color:rgba(255,255,255,.6);margin:0}
 .feat .local{color:rgba(255,255,255,.6)}
 .feat .wc-ppl{margin-top:0;border-top:1.5px dashed rgba(255,255,255,.18)}
 .feat .wc-p small{color:rgba(255,255,255,.62)}
@@ -703,7 +704,7 @@ section[id],#next{scroll-margin-top:118px}
 <div class="hero-top"><span class="label zoom-label"><span class="zm"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6.5" width="13" height="11" rx="3"/><path d="M16 10.2l5-3v9.6l-5-3z"/></svg></span>Live on Zoom · for AI engineers</span><p class="sticker"><span class="st-k">New</span><b>Now online too!</b><small>Our in-person workshops, live on Zoom</small></p></div>
 <h1 id="h-title">AI Engineering Monthly</h1>
 <p class="q">The most useful 55 minutes of your month.</p>
-<p class="pitch">Once a month we open an editor and build one real thing with AI, live. You leave with code you can use the next morning.</p>
+<p class="pitch">Once a month, engineers who've shipped it show how they built it: real architectures, real trade-offs, code you can use the next morning.</p>
 <!-- PLACEHOLDER: schedule and price -->
 <ul class="facts" aria-label="Session details">
 <li><i></i><span id="hf-date">Thu, Dec 10</span></li>
@@ -757,6 +758,7 @@ section[id],#next{scroll-margin-top:118px}
 <div class="cd" id="cd" aria-live="off"><span class="cd-l">Starts in</span><span class="cd-n"><b id="cd-d">–</b><small>days</small></span><span class="cd-n"><b id="cd-h">–</b><small>hrs</small></span><span class="cd-n"><b id="cd-m">–</b><small>min</small></span></div>
 <div class="nx-foot"><button class="pill wc-cal" type="button" id="ics"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>Add to calendar</button><a class="pill feat-join" id="nx-reg" href="https://luma.com/supero-t7hw" target="_blank" rel="noopener">Register on Luma ↗</a></div>
 <p class="local" id="nx-local"></p>
+<p class="reviewed">Free · Registration is reviewed (LinkedIn required)</p>
 </div>
 </div>
 <div class="wc-ppl" id="nx-ppl"></div>
@@ -809,8 +811,8 @@ section[id],#next{scroll-margin-top:118px}
 <!-- PLACEHOLDER: price, time and recording policy -->
 <div class="tile t-faq">
 <details><summary>How much does it cost?</summary><p>Nothing. The sessions are free.</p></details>
-<details><summary>Who is it for?</summary><p>Engineers building with AI: software engineers adding AI features, ML engineers, and the people who keep agents running in production. We assume you can read code; you don't need a background in machine learning.</p></details>
-<details><summary>What do I need?</summary><p>A laptop with Zoom (the browser version works too). Your Zoom link comes with each month's invite. Before each session we send a starter repo and the setup steps, so you can build along. Watching without coding is fine too.</p></details>
+<details><summary>Who is it for?</summary><p>Engineers shipping AI to production: backend, ML and platform engineers, and tech leads. Sessions assume you build software for a living. Registration is reviewed, so the room stays practitioners.</p></details>
+<details><summary>What do I need?</summary><p>A laptop with Zoom (the browser version works too). Your Zoom link comes with each month's invite. Before each session we send a starter repo and the setup steps, so you can build along.</p></details>
 <details><summary>What time is it, and what if I'm in another time zone?</summary><p>Thursdays at 1:00 PM Eastern (10:00 AM Pacific). The invite has a calendar link, so it lands at the right local time wherever you are.</p></details>
 <details><summary>Is it recorded?</summary><p>Yes. Everyone on the list gets the recording and the code afterwards, whether or not they made it live.</p></details>
 <details><summary>Can I suggest a topic or present?</summary><p>Please do. Email <a href="mailto:adam@superoptimal.io">adam@superoptimal.io</a> with the problem you'd like us to work through.</p></details>
@@ -829,9 +831,9 @@ document.querySelectorAll('[data-img="adam"]').forEach(el=>{el.src=ADAM});
 // start is 1:00 PM Eastern, written with its UTC offset (EST -05:00 until Mar 14 2027, EDT -04:00 after).
 const SESSIONS = [
   {no:1, start:"2026-12-10T13:00:00-05:00", luma:"https://luma.com/supero-t7hw", motif:"vevals", cover:["How to build","voice agents, end to end"], g:["#E0782F","#7E5CDB"], title:"How to build voice agents, end to end", blurb:"One stack, three parts: the data your voice model learns from, the evals that tell you it works, and the agent itself.", speakers:["voicescto"], hidePartSpeakers:true,
-   parts:[{who:"voicescto", t:"a balanced voice dataset", d:"including hard-to-reach data, like whispering", icon:"🎙️"},
+   parts:[{who:"voicescto", t:"a balanced voice dataset", d:"one that holds up on whispers, accents and noisy rooms", icon:"🎙️"},
           {who:"tba",       t:"proper evals for your voice agents", icon:"📊"},
-          {who:"philbert",  t:"your first voice agent in 6 minutes", icon:"⚡"}]},
+          {who:"philbert",  t:"a working voice agent from an empty folder", d:"live, in 6 minutes", icon:"⚡"}]},
   {no:2, start:"2027-01-07T13:00:00-05:00", motif:"regress", cover:["How to build","evals that catch regressions"], g:["#E0604E","#6A4FB3"], title:"How to build evals that catch regressions", blurb:"Turn production traces into a test suite, score answers automatically, and gate every prompt change on it."},
   {no:3, start:"2027-02-04T13:00:00-05:00", motif:"memory", cover:["How to build","agent memory that actually helps"], g:["#4677D9","#1F9AA6"], title:"How to build agent memory that actually helps", blurb:"What goes in the context window, what gets stored, and how to measure whether recall actually helps."},
   {no:4, start:"2027-03-04T13:00:00-05:00", motif:"shield", cover:["How to build","agents that survive an attack"], g:["#A6192E","#E0782F"], title:"How to build agents that survive an attack", blurb:"Prompt injection, tool poisoning and hallucinated packages. Break a working agent, then harden it."},
