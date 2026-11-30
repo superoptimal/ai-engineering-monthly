@@ -204,21 +204,23 @@ html{scroll-behavior:smooth}
 .cv{position:relative;aspect-ratio:1;width:100%;height:100%;background:radial-gradient(120% 90% at 85% 10%,var(--g1),transparent 60%),radial-gradient(90% 80% at 0% 100%,var(--g2),transparent 65%),#0F1116;color:#fff;container-type:inline-size;overflow:hidden;isolation:isolate}
 .cv::after{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:9cqw 9cqw;-webkit-mask-image:linear-gradient(180deg,#000,transparent 75%);mask-image:linear-gradient(180deg,#000,transparent 75%)}
 .cv-no{position:absolute;right:5cqw;top:14cqw;font-size:34cqw;font-weight:800;letter-spacing:-.08em;line-height:.8;color:rgba(255,255,255,.08)}
-.cv-top{position:absolute;top:6cqw;left:6.5cqw;right:6.5cqw;display:flex;align-items:center;gap:2.4cqw}
+.cv-top{position:absolute;z-index:2;top:6cqw;left:6.5cqw;right:6.5cqw;display:flex;align-items:center;gap:2.4cqw}
 .cv-mk{flex:none;width:7.4cqw;height:7.4cqw;border-radius:1.5cqw;background:var(--brand);display:grid;place-items:center;font-family:var(--f-serif);font-size:6cqw;line-height:1;padding-bottom:.4cqw}
 .cv-logo{font-family:var(--f-serif);font-size:5cqw;letter-spacing:0;line-height:1;text-shadow:0 1px 8px rgba(0,0,0,.35)}
 .cv-zoom{margin-left:auto;display:inline-flex;align-items:center;gap:1.6cqw;font-size:3.4cqw;font-weight:700;letter-spacing:.08em;background:rgba(255,255,255,.12);border-radius:99px;padding:1.2cqw 2.6cqw 1.2cqw 1.4cqw}
 .cv-zoom .zm{width:5cqw;height:5cqw;border-radius:1.2cqw}
 .cv-zoom .zm svg{width:3.4cqw;height:3.4cqw}
-.cv-bot{position:absolute;left:6.5cqw;right:6.5cqw;bottom:6.5cqw}
+.cv-bot{position:absolute;z-index:2;left:6.5cqw;right:6.5cqw;bottom:6.5cqw}
 .cv-kick{font-size:3.3cqw;font-weight:700;letter-spacing:.16em;text-transform:uppercase;opacity:.85;margin-bottom:2.2cqw}
 .cv-title{font-weight:800;font-size:9.6cqw;line-height:.95;letter-spacing:-.045em}
 .cv-title .grad{background:linear-gradient(90deg,#FF8A3D,#FFC857 42%,#9EE0CC 74%,#8EC5FF);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.04em}
 .cv-meta{display:flex;align-items:center;gap:2.6cqw;margin-top:3.6cqw;font-size:3.6cqw;font-weight:700;letter-spacing:.12em}
 .cv-meta i{width:1.5px;height:4cqw;background:rgba(255,255,255,.6)}
-.cv-faces{position:absolute;right:6.5cqw;top:19cqw;display:flex;z-index:1}
-.cv-faces img{width:26cqw;height:26cqw;border-radius:50%;object-fit:cover;border:1.4cqw solid rgba(255,255,255,.92);box-shadow:0 2cqw 6cqw rgba(0,0,0,.45);margin-left:-8cqw;display:block}
+.cv-faces{position:absolute;right:6cqw;top:12.5cqw;display:flex;z-index:1}
+.cv-faces img{width:var(--fs,42cqw);height:var(--fs,42cqw);border-radius:50%;object-fit:cover;border:1.6cqw solid rgba(255,255,255,.95);box-shadow:0 3cqw 9cqw rgba(0,0,0,.5);margin-left:-11cqw;display:block}
 .cv-faces img:first-child{margin-left:0}
+.cv-faces.n2{--fs:34cqw}
+.cv-faces.n3{--fs:27cqw}
 .cv-no{display:none}
 .spk{display:flex;flex-direction:column;gap:8px;margin-top:12px;padding-top:12px;border-top:1.5px dashed var(--line-2)}
 .sp{display:flex;align-items:center;gap:10px;line-height:1.2}
@@ -512,7 +514,7 @@ const pad = n => String(n).padStart(2,"0");
 function cover(s){
   const d = new Date(s.start);
   const meta = "ZOOM<i></i>" + d.toLocaleDateString("en-US",{...PT,weekday:"short",month:"short",day:"numeric"}).toUpperCase() + "<i></i>12:00 PT";
-  return `<div class="cv" style="--g1:${s.g[0]};--g2:${s.g[1]}"><span class="cv-no" aria-hidden="true">${pad(s.no)}</span><div class="cv-top"><span class="cv-mk">S</span><span class="cv-logo">The Superoptimal</span><span class="cv-zoom">${CAM}ONLINE</span></div><div class="cv-faces">${speakersOf(s).map(p => `<img src="${p.img}" alt="">`).join("")}</div><div class="cv-bot"><div class="cv-kick">AI Engineering Monthly · No. ${pad(s.no)}</div><div class="cv-title">${s.cover[0]}<br><span class="grad">${s.cover[1]}</span></div><div class="cv-meta">${meta}</div></div></div>`;
+  return `<div class="cv" style="--g1:${s.g[0]};--g2:${s.g[1]}"><span class="cv-no" aria-hidden="true">${pad(s.no)}</span><div class="cv-top"><span class="cv-mk">S</span><span class="cv-logo">The Superoptimal</span><span class="cv-zoom">${CAM}ONLINE</span></div><div class="cv-faces n${Math.min(speakersOf(s).length,3)}">${speakersOf(s).map(p => `<img src="${p.img}" alt="">`).join("")}</div><div class="cv-bot"><div class="cv-kick">AI Engineering Monthly · No. ${pad(s.no)}</div><div class="cv-title">${s.cover[0]}<br><span class="grad">${s.cover[1]}</span></div><div class="cv-meta">${meta}</div></div></div>`;
 }
 function renderCards(nextNo){
   $("cards").innerHTML = SESSIONS.map(s => {
