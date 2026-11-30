@@ -173,7 +173,6 @@ html{scroll-behavior:smooth}
 .pill.cal svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .local{font-size:13px;color:var(--muted);font-weight:500}
 .local:empty{display:none}
-.topic.next .mo span{background:var(--ink);color:#fff}
 
 
 
@@ -183,16 +182,41 @@ html{scroll-behavior:smooth}
 .sec-head .label{margin-bottom:14px}
 .sec-head h2{font-size:clamp(32px,4.4vw,52px);line-height:1.02;letter-spacing:-.045em}
 .sec-head p{color:var(--muted);font-size:17px;margin-top:14px}
-.topics{grid-template-columns:repeat(3,minmax(0,1fr))}
-.topic{display:flex;flex-direction:column;gap:12px;min-height:250px}
-.topic .mo{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.topic .mo b{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--dp)}
-.topic .mo span{font-size:12.5px;font-weight:600;color:var(--muted);background:rgba(255,255,255,.7);border-radius:999px;padding:4px 10px}
-.topic h3{font-size:clamp(21px,1.9vw,25px);line-height:1.1;letter-spacing:-.035em}
-.topic p{color:var(--body);font-size:15px}
-.topic ul{list-style:none;margin:auto 0 0;padding:12px 0 0;display:flex;flex-wrap:wrap;gap:6px;border-top:1.5px dashed color-mix(in srgb,var(--dp) 35%,transparent)}
-.topic li{font-size:12.5px;font-weight:600;background:rgba(255,255,255,.7);border-radius:999px;padding:4px 10px}
-.topic.next{box-shadow:inset 0 0 0 2px var(--ink)}
+/* session cards: same structure as the tour's city cards */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.s-card{display:flex;flex-direction:column;background:var(--card);border-radius:var(--r-md);overflow:hidden;box-shadow:var(--shadow);transition:transform .2s ease,box-shadow .2s ease;min-width:0}
+.s-card:hover{transform:translateY(-4px);box-shadow:0 2px 0 rgba(17,17,20,.04),0 24px 40px -18px rgba(60,30,45,.32)}
+.s-card .pic{position:relative;aspect-ratio:1;overflow:hidden}
+.s-card .pic .cv{transition:transform .5s ease}
+.s-card:hover .pic .cv{transform:scale(1.03)}
+.s-card .body{padding:16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.s-card h4{font-size:23px;font-weight:500;letter-spacing:-.04em;line-height:1.05}
+.s-card .when{color:var(--muted);font-size:14.5px}
+.s-card .blurb{color:var(--body);font-size:14.5px;margin-top:6px}
+.s-card .acts{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:12px}
+.s-card .acts .pill{padding:8px 14px;font-size:13.5px}
+.s-card .acts .pill svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.s-card.next{box-shadow:0 0 0 2px var(--ink),var(--shadow)}
+.s-card.done{opacity:.6}
+.nextchip{align-self:flex-start;font-size:12.5px;font-weight:700;color:#11753D;background:#DDF8E8;border-radius:999px;padding:3px 10px;margin-bottom:4px}
+.nextchip.done{color:var(--muted);background:var(--page)}
+/* Luma-style covers (from the tour page), with a per-session gradient instead of a city photo */
+.cv{position:relative;aspect-ratio:1;width:100%;height:100%;background:radial-gradient(120% 90% at 85% 10%,var(--g1),transparent 60%),radial-gradient(90% 80% at 0% 100%,var(--g2),transparent 65%),#0F1116;color:#fff;container-type:inline-size;overflow:hidden;isolation:isolate}
+.cv::after{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:9cqw 9cqw;-webkit-mask-image:linear-gradient(180deg,#000,transparent 75%);mask-image:linear-gradient(180deg,#000,transparent 75%)}
+.cv-no{position:absolute;right:5cqw;top:14cqw;font-size:34cqw;font-weight:800;letter-spacing:-.08em;line-height:.8;color:rgba(255,255,255,.08)}
+.cv-top{position:absolute;top:6cqw;left:6.5cqw;right:6.5cqw;display:flex;align-items:center;gap:2.4cqw}
+.cv-mk{flex:none;width:7.4cqw;height:7.4cqw;border-radius:1.5cqw;background:var(--brand);display:grid;place-items:center;font-family:var(--f-serif);font-size:6cqw;line-height:1;padding-bottom:.4cqw}
+.cv-logo{font-family:var(--f-serif);font-size:5cqw;letter-spacing:0;line-height:1;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.cv-zoom{margin-left:auto;display:inline-flex;align-items:center;gap:1.6cqw;font-size:3.4cqw;font-weight:700;letter-spacing:.08em;background:rgba(255,255,255,.12);border-radius:99px;padding:1.2cqw 2.6cqw 1.2cqw 1.4cqw}
+.cv-zoom .zm{width:5cqw;height:5cqw;border-radius:1.2cqw}
+.cv-zoom .zm svg{width:3.4cqw;height:3.4cqw}
+.cv-bot{position:absolute;left:6.5cqw;right:6.5cqw;bottom:6.5cqw}
+.cv-kick{font-size:3.3cqw;font-weight:700;letter-spacing:.16em;text-transform:uppercase;opacity:.85;margin-bottom:2.2cqw}
+.cv-title{font-weight:800;font-size:9.6cqw;line-height:.95;letter-spacing:-.045em}
+.cv-title .grad{background:linear-gradient(90deg,#FF8A3D,#FFC857 42%,#9EE0CC 74%,#8EC5FF);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.04em}
+.cv-meta{display:flex;align-items:center;gap:2.6cqw;margin-top:3.6cqw;font-size:3.6cqw;font-weight:700;letter-spacing:.12em}
+.cv-meta i{width:1.5px;height:4cqw;background:rgba(255,255,255,.6)}
+@media (prefers-reduced-motion:reduce){.s-card,.s-card .pic .cv{transition:none}}
 .topics-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px;background:#fff;border-radius:24px;padding:16px 16px 16px 26px}
 .topics-foot p{color:var(--body);font-size:15px}
 
@@ -252,7 +276,7 @@ html{scroll-behavior:smooth}
 .t-next,.t-join{grid-column:1/-1}
 .t-faq-h,.t-faq{grid-column:1/-1}
 .t-host,.t-tour{grid-column:1/-1}
-.topics{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cards{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:640px){
 .rooms-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
@@ -265,8 +289,12 @@ html{scroll-behavior:smooth}
 .t-host{grid-template-columns:88px minmax(0,1fr);gap:14px}
 .t-host img{width:88px;height:88px}
 .blips li{white-space:normal}
-.topics{grid-template-columns:1fr}
-.topic{min-height:0}
+.cards{gap:10px}
+.s-card h4{font-size:18px}
+.s-card .when,.s-card .blurb{font-size:13px}
+.s-card .blurb{display:none}
+.s-card .body{padding:10px 12px 12px}
+.s-card .acts .pill{padding:7px 10px;font-size:12.5px}
 .sec{padding-block:36px 0}
 .frame{border-radius:24px;margin-top:14px}
 .tile{border-radius:18px}
@@ -373,15 +401,8 @@ section[id],#next{scroll-margin-top:118px}
 <p>Each session takes one thing teams struggle with in production AI and works through it live. You can follow along in your own editor.</p>
 </div>
 <div class="frame">
-<!-- PLACEHOLDER: months and topics -->
-<div class="bento topics">
-<article class="tile topic c-butter" data-no="1"><div class="mo"><b>No. 01 · Jan 7</b><span>Planned</span></div><h3>Evals that catch regressions before your users do</h3><p>Turn production traces into a test suite, score answers automatically, and gate every prompt change on it.</p><ul aria-label="Covers"><li>Tracing</li><li>LLM-as-judge</li><li>CI gates</li></ul></article>
-<article class="tile topic c-sky" data-no="2"><div class="mo"><b>No. 02 · Feb 4</b><span>Planned</span></div><h3>Agent memory and context engineering</h3><p>What goes in the context window, what gets stored, and how to measure whether recall actually helps.</p><ul aria-label="Covers"><li>Memory</li><li>Retrieval</li><li>Context budgets</li></ul></article>
-<article class="tile topic c-blush" data-no="3"><div class="mo"><b>No. 03 · Mar 4</b><span>Planned</span></div><h3>Attacking your own agents</h3><p>Prompt injection, tool poisoning and hallucinated packages. Break a working agent, then harden it.</p><ul aria-label="Covers"><li>Red-teaming</li><li>Tool safety</li><li>Guardrails</li></ul></article>
-<article class="tile topic c-lilac" data-no="4"><div class="mo"><b>No. 04 · Apr 1</b><span>Planned</span></div><h3>Agents that survive restarts</h3><p>Durable steps, approvals that wait for a human, and tool calls that run exactly once.</p><ul aria-label="Covers"><li>Durable execution</li><li>Human-in-the-loop</li><li>Retries</li></ul></article>
-<article class="tile topic c-aqua" data-no="5"><div class="mo"><b>No. 05 · May 6</b><span>Planned</span></div><h3>What your AI feature really costs</h3><p>Trace the cost of every LLM call, tie it to user behavior, and find where the money goes.</p><ul aria-label="Covers"><li>Cost tracing</li><li>Product analytics</li><li>Unit economics</li></ul></article>
-<article class="tile topic c-butter" data-no="6"><div class="mo"><b>No. 06 · Jun 3</b><span>Planned</span></div><h3>Shipping with open-weight models</h3><p>Fine-tune a small open model, serve it, and compare it honestly with the API you're paying for.</p><ul aria-label="Covers"><li>Fine-tuning</li><li>Serving</li><li>Benchmarks</li></ul></article>
-</div>
+<!-- Session cards: rendered from SESSIONS in the script at the bottom -->
+<div class="cards" id="cards"></div>
 <div class="topics-foot"><p>Topics can change as the field moves. Subscribers hear first.</p><a class="pill dark" href="#email">Get each month's invite</a></div>
 </div>
 </section>
@@ -436,12 +457,12 @@ document.querySelectorAll('[data-img="adam"]').forEach(el=>{el.src=ADAM});
 // ---------- sessions: edit dates and topics here ----------
 // start is 12:00 Pacific, written with its UTC offset (PST -08:00 until Mar 14 2027, PDT -07:00 after).
 const SESSIONS = [
-  {no:1, start:"2027-01-07T12:00:00-08:00", title:"Evals that catch regressions before your users do", blurb:"Turn production traces into a test suite, score answers automatically, and gate every prompt change on it."},
-  {no:2, start:"2027-02-04T12:00:00-08:00", title:"Agent memory and context engineering", blurb:"What goes in the context window, what gets stored, and how to measure whether recall actually helps."},
-  {no:3, start:"2027-03-04T12:00:00-08:00", title:"Attacking your own agents", blurb:"Prompt injection, tool poisoning and hallucinated packages. Break a working agent, then harden it."},
-  {no:4, start:"2027-04-01T12:00:00-07:00", title:"Agents that survive restarts", blurb:"Durable steps, approvals that wait for a human, and tool calls that run exactly once."},
-  {no:5, start:"2027-05-06T12:00:00-07:00", title:"What your AI feature really costs", blurb:"Trace the cost of every LLM call, tie it to user behavior, and find where the money goes."},
-  {no:6, start:"2027-06-03T12:00:00-07:00", title:"Shipping with open-weight models", blurb:"Fine-tune a small open model, serve it, and compare it honestly with the API you're paying for."},
+  {no:1, start:"2027-01-07T12:00:00-08:00", cover:["Evals that catch","regressions"], g:["#E0604E","#6A4FB3"], title:"Evals that catch regressions before your users do", blurb:"Turn production traces into a test suite, score answers automatically, and gate every prompt change on it."},
+  {no:2, start:"2027-02-04T12:00:00-08:00", cover:["Agent memory &","context engineering"], g:["#4677D9","#1F9AA6"], title:"Agent memory and context engineering", blurb:"What goes in the context window, what gets stored, and how to measure whether recall actually helps."},
+  {no:3, start:"2027-03-04T12:00:00-08:00", cover:["Attacking your","own agents"], g:["#A6192E","#E0782F"], title:"Attacking your own agents", blurb:"Prompt injection, tool poisoning and hallucinated packages. Break a working agent, then harden it."},
+  {no:4, start:"2027-04-01T12:00:00-07:00", cover:["Agents that","survive restarts"], g:["#7E5CDB","#2F6FDB"], title:"Agents that survive restarts", blurb:"Durable steps, approvals that wait for a human, and tool calls that run exactly once."},
+  {no:5, start:"2027-05-06T12:00:00-07:00", cover:["What your AI","feature really costs"], g:["#1F9AA6","#D9961A"], title:"What your AI feature really costs", blurb:"Trace the cost of every LLM call, tie it to user behavior, and find where the money goes."},
+  {no:6, start:"2027-06-03T12:00:00-07:00", cover:["Shipping with","open-weight models"], g:["#2F8F83","#4677D9"], title:"Shipping with open-weight models", blurb:"Fine-tune a small open model, serve it, and compare it honestly with the API you're paying for."},
 ];
 const LENGTH_MIN = 55;
 const PAGE_URL = "https://superoptimal.github.io/ai-engineering-monthly/";
@@ -463,12 +484,31 @@ function renderNext(s){
   const local = d.toLocaleString(undefined,{weekday:"short",hour:"numeric",minute:"2-digit",timeZoneName:"short"});
   const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
   $("nx-local").textContent = tz === "America/Los_Angeles" ? "" : "That's " + local + " where you are.";
-  document.querySelectorAll(".topic").forEach(el => {
-    const on = Number(el.dataset.no) === s.no;
-    el.classList.toggle("next", on);
-    el.querySelector(".mo span").textContent = on ? "Next up" : (Number(el.dataset.no) < s.no ? "Done" : "Planned");
-  });
+  renderCards(s.no);
 }
+
+// Session cards, built like the tour page's city cards.
+const CAM = '<span class="zm"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6.5" width="13" height="11" rx="3"/><path d="M16 10.2l5-3v9.6l-5-3z"/></svg></span>';
+const CAL = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>';
+const pad = n => String(n).padStart(2,"0");
+function cover(s){
+  const d = new Date(s.start);
+  const meta = "ZOOM<i></i>" + d.toLocaleDateString("en-US",{...PT,weekday:"short",month:"short",day:"numeric"}).toUpperCase() + "<i></i>12:00 PT";
+  return `<div class="cv" style="--g1:${s.g[0]};--g2:${s.g[1]}"><span class="cv-no" aria-hidden="true">${pad(s.no)}</span><div class="cv-top"><span class="cv-mk">S</span><span class="cv-logo">The Superoptimal</span><span class="cv-zoom">${CAM}ONLINE</span></div><div class="cv-bot"><div class="cv-kick">AI Engineering Monthly · No. ${pad(s.no)}</div><div class="cv-title">${s.cover[0]}<br><span class="grad">${s.cover[1]}</span></div><div class="cv-meta">${meta}</div></div></div>`;
+}
+function renderCards(nextNo){
+  $("cards").innerHTML = SESSIONS.map(s => {
+    const d = new Date(s.start);
+    const state = nextNo == null || s.no < nextNo ? "done" : s.no === nextNo ? "next" : "";
+    const chip = state === "next" ? '<span class="nextchip">Next up</span>' : state === "done" ? '<span class="nextchip done">Done</span>' : "";
+    return `<article class="s-card ${state}" aria-label="Session ${s.no}: ${s.title}"><div class="pic">${cover(s)}</div><div class="body">${chip}<h4>${s.title}</h4><div class="when">${d.toLocaleDateString("en-US",{...PT,weekday:"short",month:"short",day:"numeric"})} · 12:00 PT · 55 min on Zoom</div><p class="blurb">${s.blurb}</p><div class="acts"><button class="pill ghost" type="button" data-ics="${s.no}">${CAL}Add to calendar</button></div></div></article>`;
+  }).join("");
+}
+renderCards(null);
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-ics]");
+  if (b) downloadIcs(SESSIONS.find(s => s.no === Number(b.dataset.ics)));
+});
 
 function noSession(){
   $("next").querySelector(".nx-foot").hidden = true;
@@ -477,7 +517,7 @@ function noSession(){
   $("nx-title").textContent = "The next topic is on its way";
   $("nx-blurb").textContent = "Join the list and the invite comes to you as soon as it's set.";
   $("nx-local").textContent = "";
-  document.querySelectorAll(".topic").forEach(el => { el.classList.remove("next"); el.querySelector(".mo span").textContent = "Done"; });
+  renderCards(null);
 }
 
 let current = null;
@@ -517,8 +557,8 @@ addEventListener("scroll", spy, {passive:true}); spy();
 
 // Add to calendar: an .ics built in the browser.
 function icsStamp(d){ return d.toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,""); }
-$("ics").addEventListener("click", () => {
-  const s = current; if (!s) return;
+$("ics").addEventListener("click", () => current && downloadIcs(current));
+function downloadIcs(s){
   const start = new Date(s.start), end = new Date(start.getTime() + LENGTH_MIN*60e3);
   const esc = t => t.replace(/[\\,;]/g, m => "\\" + m);
   const ics = [
@@ -539,7 +579,7 @@ $("ics").addEventListener("click", () => {
   a.download = "ai-engineering-monthly-" + String(s.no).padStart(2,"0") + ".ics";
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-});
+}
 
 // PLACEHOLDER: set this to the mailing-list provider's endpoint. While it's empty, signups are only acknowledged on the page.
 const SIGNUP_ENDPOINT = "";
