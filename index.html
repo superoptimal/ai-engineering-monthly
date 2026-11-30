@@ -523,10 +523,11 @@ html{scroll-behavior:smooth}
 .feat-run.plain li{grid-template-columns:34px minmax(0,1fr);padding:11px 0}
 .pt-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.1);font-size:17px}
 .feat-run.plain .pt-t{font-size:16px}
-.feat-shots:not(.multi)::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.7));pointer-events:none}
+.feat-shots:not(.multi)::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.82) 78%,rgba(0,0,0,.9));pointer-events:none}
 .fs-name{position:absolute;z-index:2;left:22px;right:22px;bottom:20px;display:flex;flex-direction:column;gap:4px}
 .fs-name b{font-size:24px;font-weight:700;letter-spacing:-.025em}
 .fs-name span{display:flex;align-items:center;gap:8px;font-size:14.5px;color:rgba(255,255,255,.85)}
+.fs-name .fs-wordmark{width:auto;height:26px;border-radius:0;background:none;margin-bottom:22px;align-self:flex-start}
 .fs-name img{width:22px;height:22px;border-radius:6px;background:#fff;object-fit:contain}
 /* ---- past sessions: topic grid ---- */
 .tc-foot{padding:14px 16px;gap:12px;align-items:center}
@@ -591,6 +592,7 @@ html{scroll-behavior:smooth}
 .tc-where:hover{color:var(--ink)}
 
 @media (max-width:1020px){
+.fs-name .fs-wordmark{display:none}
 .feat-shots.multi{flex-direction:row}
 .feat-shots.multi .fs-p{width:120px;height:120px;margin:0 0 0 -18px}
 .feat-shots.multi .fs-p:first-child{margin-left:0}
@@ -856,7 +858,7 @@ const SPEAKERS = {
   meyer:     {name:"Joe Meyer", role:"Senior AI/ML Applied Scientist, SAP", img:"meyer.jpg", logo:"sap.jpg", li:"https://www.linkedin.com/in/meyerjoe152/"},
   lounaci:   {name:"Mouloud Lounaci", role:"Vista", img:"lounaci.jpg", logo:"vista.jpg", li:"https://www.linkedin.com/in/mlounaci/"},
   medeiros:  {name:"José Medeiros", role:"OLX", img:"medeiros.jpg", logo:"olx.jpg", li:"https://www.linkedin.com/in/joseprsm/"},
-  voicescto: {name:"Dheeraj Jalali", role:"CTO, Voices", img:"dheeraj.jpg", li:"https://www.linkedin.com/in/dheerajjalali/"},
+  voicescto: {name:"Dheeraj Jalali", role:"CTO, Voices", img:"dheeraj.jpg", wordmark:"voices-white.png", li:"https://www.linkedin.com/in/dheerajjalali/"},
   philbert:  {name:"Philbert Christian Sarana", role:"Superoptimal", img:"philbert.jpg", li:"https://www.linkedin.com/in/philbertchristian/"},
   tba:       {name:"Speaker to be announced", role:"", img:null, tba:true},
   szyszka:   {name:"Ewa Szyszka", role:"Qdrant", img:"szyszka.jpg", logo:"qdrant.jpg"},
@@ -914,7 +916,7 @@ function renderNext(s){
   const ppl = speakersOf(s);
   $("nx-photo").querySelectorAll(".feat-shots").forEach(i => i.remove());
   $("nx-photo").insertAdjacentHTML("afterbegin", ppl.length === 1
-    ? `<div class="feat-shots"><img src="${pic(ppl[0].img)}" alt="${ppl[0].name}"><div class="fs-name"><b>${ppl[0].name}</b><span>${ppl[0].logo ? `<img src="${logoSrc(ppl[0].logo)}" alt="">` : ""}${ppl[0].role}</span></div></div>`
+    ? `<div class="feat-shots"><img src="${pic(ppl[0].img)}" alt="${ppl[0].name}"><div class="fs-name">${ppl[0].wordmark ? `<img class="fs-wordmark" src="${logoSrc(ppl[0].wordmark)}" alt="${ppl[0].role.split(", ").pop()}">` : ""}<b>${ppl[0].name}</b><span>${ppl[0].logo ? `<img src="${logoSrc(ppl[0].logo)}" alt="">` : ""}${ppl[0].role}</span></div></div>`
     : `<div class="feat-shots multi">${ppl.map(p => `<span class="fs-p">${pic(p.img) ? `<img src="${pic(p.img)}" alt="${p.name}">` : `<span class="fs-logo">${p.logo ? `<img src="${logoSrc(p.logo)}" alt="">` : initials(p.name)}</span>`}${p.logo && pic(p.img) ? `<img class="fs-badge" src="${logoSrc(p.logo)}" alt="">` : ""}</span>`).join("")}</div>`);
   const et = d.toLocaleTimeString("en-US",{timeZone:"America/New_York",hour:"numeric",minute:"2-digit"});
   const pt = d.toLocaleTimeString("en-US",{timeZone:"America/Los_Angeles",hour:"numeric",minute:"2-digit"});
