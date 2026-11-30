@@ -637,6 +637,35 @@ html{scroll-behavior:smooth}
 .tb-nav a{font-size:13.5px;padding:7px 11px}
 section[id],#next{scroll-margin-top:118px}
 }
+
+/* ---- phones: last word on layout ---- */
+@media (max-width:640px){
+.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.stats div{flex-direction:column;align-items:flex-start;gap:2px;padding:12px 14px;border-radius:16px}
+.stats b{font-size:32px}
+.stats span{font-size:13px}
+.themes{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:2px -12px 12px;padding:0 12px;-webkit-overflow-scrolling:touch}
+.themes::-webkit-scrollbar{display:none}
+.themes button{flex:none;white-space:nowrap;padding:8px 13px;font-size:13.5px}
+.tgrid{grid-template-columns:1fr;gap:10px}
+.tc-top{min-height:0;padding:16px 16px 20px;gap:10px}
+.tc-head{align-items:flex-start}
+.tc-tags span{white-space:nowrap}
+.tc-top .tc-faces img,.tc-top .tc-faces .ini{width:72px;height:72px;margin-left:-20px}
+.tc-h{font-size:28px;margin-top:6px}
+.tc-foot{padding:12px 14px;align-items:flex-start}
+.tc .tc-co{font-size:16px}
+.tc-where{font-size:11.5px}
+.tc-reg b{font-size:15px}
+.tc-cta{grid-column:1/-1;padding:20px}
+.more-row{margin-top:12px}
+.feat-body{padding:22px 20px}
+.feat .wc-kick{letter-spacing:.08em;font-size:11px}
+.feat-run.parts li{gap:10px}
+.pt-t{font-size:14.5px}
+.sec{padding-block:30px 0}
+.sec-head h2{font-size:34px}
+}
 </style>
 </head>
 <body>
