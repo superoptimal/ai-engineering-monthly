@@ -394,6 +394,9 @@ html{scroll-behavior:smooth}
 .s-card.wc.done{opacity:.55}
 .s-card.wc:hover .pc-shots img{filter:none;transform:scale(1.03)}
 @media (max-width:640px){
+.tgrid{grid-template-columns:1fr}
+.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tc-top{min-height:0}
 .ag{grid-template-columns:52px minmax(0,1fr);gap:12px}
 .ag-date{height:52px}
 .ag-cal{grid-column:2;justify-self:start}
@@ -475,7 +478,6 @@ html{scroll-behavior:smooth}
 .ag-cal svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 
 /* ---- past sessions: grouped by evening ---- */
-#past-groups{display:flex;flex-direction:column;gap:0}
 .pg-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;padding:6px 8px 14px}
 .pg-kick{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .pg-head h3{font-size:clamp(22px,2.3vw,30px);letter-spacing:-.04em;line-height:1.05;margin-top:4px}
@@ -485,7 +487,51 @@ html{scroll-behavior:smooth}
 .pg-grid .wc-kick,.pg-grid .wc-photo .pc-tag{display:none}
 .pg-grid .s-card.wc h4.wc-head{font-size:clamp(24px,2.2vw,30px)}
 
+/* ---- past sessions: topic grid ---- */
+.tc-cta{grid-column:span var(--span);display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;background:var(--brand);color:#fff;border-radius:22px;padding:24px}
+.tc-cta .label{background:rgba(255,255,255,.16);color:#fff;box-shadow:none}
+.tc-cta h4{font-size:clamp(26px,2.6vw,36px);font-weight:700;letter-spacing:-.045em;line-height:1.02;margin-top:14px}
+.tc-cta p{color:rgba(255,255,255,.85);font-size:15px;margin-top:8px;max-width:30em}
+.tc-cta .pill{background:#fff;color:var(--ink)}
+
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.stats div{background:#fff;border-radius:20px;padding:16px 20px;display:flex;align-items:baseline;gap:10px}
+.stats b{font-size:clamp(34px,3.6vw,48px);font-weight:800;letter-spacing:-.05em;line-height:1;color:var(--brand)}
+.stats span{font-size:15px;font-weight:600;color:var(--body)}
+.themes{display:flex;flex-wrap:wrap;gap:6px;margin:4px 2px 14px}
+.themes button{border:0;cursor:pointer;background:rgba(255,255,255,.7);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;color:var(--body)}
+.themes button span{color:var(--soft);font-weight:700;margin-left:2px}
+.themes button:hover{background:#fff}
+.themes button[aria-selected="true"]{background:var(--ink);color:#fff}
+.themes button[aria-selected="true"] span{color:rgba(255,255,255,.6)}
+.tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tc{display:flex;flex-direction:column;border-radius:22px;overflow:hidden;background:#fff;box-shadow:var(--shadow);transition:transform .2s ease,box-shadow .2s ease}
+.tc:hover{transform:translateY(-3px);box-shadow:0 2px 0 rgba(17,17,20,.04),0 24px 40px -18px rgba(60,30,45,.32)}
+.tc-top{position:relative;isolation:isolate;flex:1;display:flex;flex-direction:column;gap:12px;min-height:250px;padding:20px 20px 22px;color:#fff;background:radial-gradient(100% 85% at 100% 0%,color-mix(in srgb,var(--g1) 80%,transparent),transparent 62%),radial-gradient(90% 80% at 0% 100%,color-mix(in srgb,var(--g2) 72%,transparent),transparent 66%),#0F1116}
+.tc-top::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:26px 26px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 80%);mask-image:linear-gradient(180deg,#000,transparent 80%)}
+.tc-tags{display:flex;flex-wrap:wrap;gap:5px}
+.tc-tags span{font-size:11.5px;font-weight:700;background:rgba(255,255,255,.14);border-radius:999px;padding:3px 9px}
+.tc-h{font-size:clamp(25px,2.3vw,31px);font-weight:800;letter-spacing:-.045em;line-height:1;margin-top:auto}
+.tc-h .grad{background:linear-gradient(90deg,#FF8A3D,#FFC857 42%,#9EE0CC 74%,#8EC5FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tc-top p{font-size:13.5px;line-height:1.45;color:rgba(255,255,255,.75);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tc-foot{display:flex;align-items:center;gap:10px;padding:12px 14px}
+.tc-faces{display:flex;flex:none}
+.tc-faces img,.tc-faces .ini{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid #fff;margin-left:-12px;filter:grayscale(1);transition:filter .3s ease}
+.tc-faces>:first-child{margin-left:0}
+.tc:hover .tc-faces img{filter:none}
+.tc-who{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.tc-n{display:flex;align-items:center;gap:5px}
+.tc-n b{font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tc-n .pc-li{width:16px;height:16px;border-radius:4px;background:#0A66C2;flex:none}
+.tc-n .pc-li svg{width:10px;height:10px;fill:#fff}
+.tc-co{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tc-co img{width:14px;height:14px;border-radius:3px;object-fit:contain;flex:none}
+.tc-where{flex:none;text-align:right;font-size:11.5px;font-weight:600;line-height:1.3;color:var(--soft);text-decoration:none}
+.tc-where:hover{color:var(--ink)}
+
 @media (max-width:1020px){
+.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tc-cta{grid-column:1/-1}
 .feat-card{flex-direction:column}
 .feat-photo{flex:none;aspect-ratio:16/10}
 .feat-grid{grid-template-columns:1fr}
@@ -638,10 +684,14 @@ section[id],#next{scroll-margin-top:118px}
 <section class="sec" id="past" aria-labelledby="ps-h">
 <div class="sec-head">
 <span class="label">Past sessions · in person</span>
-<h2 id="ps-h">Where we've been so far.</h2>
-<p><span id="n-past"></span> sessions from our in-person evenings, with engineers from the teams building this.</p>
+<h2 id="ps-h">The topics so far.</h2>
+<p>Engineers from the teams building this, each taking one hard problem apart in front of a room.</p>
 </div>
-<div id="past-groups"></div>
+<div class="frame">
+<div class="stats" id="past-stats"></div>
+<div class="themes" id="themes" role="tablist" aria-label="Filter by topic"></div>
+<div class="tgrid" id="past-grid"></div>
+</div>
 </section>
 
 
@@ -737,22 +787,22 @@ const EVENTS = {
   ecom:     {name:"Engineering for eCommerce Search", city:"Seattle", date:"2026-09-16", img:"img/past/seattle-ecommerce-search.jpg", url:"https://luma.com/19mw3lea"},
 };
 const PAST_TALKS = [
-  {ev:"media", speakers:["newcomb"],  cover:["Finding the","right track"],      title:"Finding the Right Track: AI-Powered Music Discovery", d:"How Incantio makes independent music searchable by mood, tempo and vocals, so creators find the right track and artists get licensed."},
-  {ev:"media", speakers:["kanungo"],  cover:["Your perfect","band"],            title:"Your Perfect Band: Auditory AI Discovery and Search", d:"Finding music by how it actually sounds: audio embeddings, similarity search with filters, and the trade-offs involved."},
-  {ev:"media", speakers:["bwang"],    cover:["Creators","in control"],          title:"Creators in Control: Generative AI Tools for Video and Sound", d:"Inside Adobe Research's generative tools for video and sound, and the design decisions that keep creators in control."},
-  {ev:"media", speakers:["dorr"],     cover:["Samples vs.","synthesizers"],     title:"Samples vs. Synthesizers: AI Voice and Commercial Rights"},
-  {ev:"media", speakers:["gauntt"],   cover:["When everyone","is a director"],  title:"When Everyone Is a Director: Cinematic Media and Its Impact"},
-  {ev:"mm",    speakers:["wma"],      cover:["From pixels","to actions"],       title:"From Pixels to Actions: Efficient VLM Development", d:"Making vision-language models fit the edge: compression, parameter-efficient fine-tuning and runtime optimization."},
-  {ev:"mm",    speakers:["tam"],      cover:["Detecting TikTok","trends at scale"], title:"Detecting TikTok Trends at Scale", d:"A trend is thousands of different-looking clips of the same idea. Deciding which of millions are really the same thing."},
-  {ev:"mm",    speakers:["kupchanko"],cover:["Beating video games","with vector search"], title:"Beating Video Games with Vector Search", d:"An agent that plays and wins by embedding frames and game state and retrieving the right memory at the right moment."},
-  {ev:"mm",    speakers:["wajjala"],  cover:["3D worlds without","rendering them"], title:"Understanding 3D Worlds Without Rendering Them", d:"Scene-level embeddings from asset and position data, skipping the render-then-image pipeline, for Roblox economy use cases."},
-  {ev:"mm",    speakers:["vittorio"], cover:["Evaluating","voice agents"],      title:"Evaluating Voice Agents", d:"Evaluating voice agents beyond sounding human: execution, outcomes and experience."},
-  {ev:"mm",    speakers:["meyer"],    cover:["Multimodal models","for databases"], title:"Multimodal Models for Databases"},
-  {ev:"bcn",   speakers:["lounaci"],  cover:["From embeddings to","personalization"], title:"From Embeddings to Personalization at Scale", d:"Vista's journey building fmX, its recommendation foundation model, and a shared, tiered personalization stack."},
-  {ev:"bcn",   speakers:["medeiros"], cover:["A unified","embeddings platform"], title:"Building a Unified Embeddings Platform at OLX", d:"Turning embeddings into reliable, reusable infrastructure across OLX's teams, models and products."},
-  {ev:"bcn",   speakers:["szyszka","bertelli"], cover:["Multilingual RAG","with hyperbolic embeddings"], title:"Multilingual RAG with Hyperbolic Embeddings", d:"Where hyperbolic embeddings beat Euclidean ones for hierarchical data, and what that means for multilingual RAG."},
-  {ev:"ecom",  speakers:["vaibhav"],  cover:["Your users are","now developers"], title:"Your Users Are Now Developers", d:"What happens when shoppers use coding agents to build their own search and workflows on top of your product."},
-  {ev:"ecom",  speakers:["kanungo"],  cover:["From relevance","to revenue"],    title:"From Relevance to Revenue (workshop)", d:"A competitive, hands-on workshop: hybrid search, ranking and business signals over a real product catalog."},
+  {ev:"media", speakers:["newcomb"],  tags:["Voice & audio","Search & retrieval"], cover:["Finding the","right track"],      title:"Finding the Right Track: AI-Powered Music Discovery", d:"How Incantio makes independent music searchable by mood, tempo and vocals, so creators find the right track and artists get licensed."},
+  {ev:"media", speakers:["kanungo"],  tags:["Voice & audio","Search & retrieval"], cover:["Your perfect","band"],            title:"Your Perfect Band: Auditory AI Discovery and Search", d:"Finding music by how it actually sounds: audio embeddings, similarity search with filters, and the trade-offs involved."},
+  {ev:"media", speakers:["bwang"],    tags:["Generative media"], cover:["Creators","in control"],          title:"Creators in Control: Generative AI Tools for Video and Sound", d:"Inside Adobe Research's generative tools for video and sound, and the design decisions that keep creators in control."},
+  {ev:"media", speakers:["dorr"],     tags:["Voice & audio","Generative media"], cover:["Samples vs.","synthesizers"],     title:"Samples vs. Synthesizers: AI Voice and Commercial Rights"},
+  {ev:"media", speakers:["gauntt"],   tags:["Generative media"], cover:["When everyone","is a director"],  title:"When Everyone Is a Director: Cinematic Media and Its Impact"},
+  {ev:"mm",    speakers:["wma"],      tags:["Vision & video"], cover:["From pixels","to actions"],       title:"From Pixels to Actions: Efficient VLM Development", d:"Making vision-language models fit the edge: compression, parameter-efficient fine-tuning and runtime optimization."},
+  {ev:"mm",    speakers:["tam"],      tags:["Vision & video"], cover:["Detecting TikTok","trends at scale"], title:"Detecting TikTok Trends at Scale", d:"A trend is thousands of different-looking clips of the same idea. Deciding which of millions are really the same thing."},
+  {ev:"mm",    speakers:["kupchanko"],tags:["Agents","Search & retrieval"], cover:["Beating video games","with vector search"], title:"Beating Video Games with Vector Search", d:"An agent that plays and wins by embedding frames and game state and retrieving the right memory at the right moment."},
+  {ev:"mm",    speakers:["wajjala"],  tags:["Vision & video","Embeddings & RAG"], cover:["3D worlds without","rendering them"], title:"Understanding 3D Worlds Without Rendering Them", d:"Scene-level embeddings from asset and position data, skipping the render-then-image pipeline, for Roblox economy use cases."},
+  {ev:"mm",    speakers:["vittorio"], tags:["Voice & audio","Agents"], cover:["Evaluating","voice agents"],      title:"Evaluating Voice Agents", d:"Evaluating voice agents beyond sounding human: execution, outcomes and experience."},
+  {ev:"mm",    speakers:["meyer"],    tags:["Vision & video"], cover:["Multimodal models","for databases"], title:"Multimodal Models for Databases"},
+  {ev:"bcn",   speakers:["lounaci"],  tags:["Personalization","Embeddings & RAG"], cover:["From embeddings to","personalization"], title:"From Embeddings to Personalization at Scale", d:"Vista's journey building fmX, its recommendation foundation model, and a shared, tiered personalization stack."},
+  {ev:"bcn",   speakers:["medeiros"], tags:["Embeddings & RAG"], cover:["A unified","embeddings platform"], title:"Building a Unified Embeddings Platform at OLX", d:"Turning embeddings into reliable, reusable infrastructure across OLX's teams, models and products."},
+  {ev:"bcn",   speakers:["szyszka","bertelli"], tags:["Embeddings & RAG"], cover:["Multilingual RAG","with hyperbolic embeddings"], title:"Multilingual RAG with Hyperbolic Embeddings", d:"Where hyperbolic embeddings beat Euclidean ones for hierarchical data, and what that means for multilingual RAG."},
+  {ev:"ecom",  speakers:["vaibhav"],  tags:["Agents","Search & retrieval"], cover:["Your users are","now developers"], title:"Your Users Are Now Developers", d:"What happens when shoppers use coding agents to build their own search and workflows on top of your product."},
+  {ev:"ecom",  speakers:["kanungo"],  tags:["Search & retrieval","Personalization"], cover:["From relevance","to revenue"],    title:"From Relevance to Revenue (workshop)", d:"A competitive, hands-on workshop: hybrid search, ranking and business signals over a real product catalog."},
 ];
 const speakersOf = s => (s.speakers || ["adam"]).map(k => SPEAKERS[k]).filter(Boolean);
 const PAGE_URL = "https://superoptimal.github.io/ai-engineering-monthly/";
@@ -841,14 +891,36 @@ function renderCards(nextNo){
     const d = new Date(s.start);
     return `<li class="ag" style="--g1:${s.g[0]};--g2:${s.g[1]}"><div class="ag-date"><small>${fmtDay(d,{...PT,month:"short"}).toUpperCase()}</small><b>${fmtDay(d,{...PT,day:"numeric"})}</b></div><div class="ag-main"><span class="ag-kick">No. ${pad(s.no)} · ${fmtDay(d,{...PT,weekday:"short"})} · 12:00 PT · Zoom</span><h4>${s.cover[0]} <span class="grad">${s.cover[1]}</span></h4><p>${s.blurb}</p></div><button class="pill ghost ag-cal" type="button" data-ics="${s.no}">${CAL}<span>Add to calendar</span></button></li>`;
   }).join("") || `<li class="ag empty">The next topics are being set. Join the list to hear first.</li>`;
-  const groups = Object.entries(EVENTS).map(([k,e]) => ({k, e, talks:PAST_TALKS.filter(t => t.ev === k)})).filter(g => g.talks.length).sort((a,b) => b.e.date.localeCompare(a.e.date));
-  $("n-past").textContent = groups.reduce((n,g) => n + g.talks.length, 0);
-  $("past-groups").innerHTML = groups.map(g => {
-    const at = new Date(g.e.date + "T12:00:00Z");
-    const items = g.talks.map(t => ({kind:"irl", t, e:g.e, at, people:t.speakers.map(k => SPEAKERS[k]).filter(Boolean)}));
-    return `<div class="frame pg"><div class="pg-head"><div><span class="pg-kick">${g.e.city} · ${fmtDay(at,{timeZone:"UTC",month:"long",day:"numeric",year:"numeric"})}</span><h3>${g.e.name}</h3></div><a class="pill ghost" href="${g.e.url}" target="_blank" rel="noopener">${g.talks.length} sessions · Luma ↗</a></div><div class="pg-grid">${items.map(i => card(i, nextNo)).join("")}</div></div>`;
-  }).join("");
+  renderPast();
 }
+
+// Past sessions: one grid of topics, filterable by theme, with headline numbers.
+const THEME_GLOW = {"Search & retrieval":["#1F9AA6","#2F6FDB"],"Agents":["#E0604E","#6A4FB3"],"Vision & video":["#4677D9","#7E5CDB"],"Voice & audio":["#E0782F","#D9961A"],"Embeddings & RAG":["#2F8F83","#4677D9"],"Generative media":["#C04A8C","#E0782F"],"Personalization":["#A6192E","#E0604E"]};
+let theme = "All";
+function tcard(t){
+  const e = EVENTS[t.ev], at = new Date(e.date + "T12:00:00Z");
+  const ppl = t.speakers.map(k => SPEAKERS[k]).filter(Boolean);
+  const gl = THEME_GLOW[t.tags[0]] || ["#A6192E","#6A4FB3"];
+  const faces = ppl.map(p => pic(p.img) ? `<img src="${pic(p.img)}" alt="">` : `<span class="ini" style="--c:${hue(p.name)}">${initials(p.name)}</span>`).join("");
+  const names = ppl.map(p => `<span class="tc-n"><b>${p.name}</b>${p.li ? `<a class="pc-li" href="${p.li}" target="_blank" rel="noopener" aria-label="${p.name} on LinkedIn">${LI}</a>` : ""}</span>`).join("");
+  const cos = [...new Map(ppl.map(p => [p.role, p])).values()].map(p => `<span class="tc-co">${p.logo ? `<img src="${logoSrc(p.logo)}" alt="">` : ""}${p.role}</span>`).join("");
+  return `<article class="tc" style="--g1:${gl[0]};--g2:${gl[1]}"><div class="tc-top"><div class="tc-tags">${t.tags.map(x => `<span>${x}</span>`).join("")}</div><h4 class="tc-h">${t.cover[0]} <span class="grad">${t.cover[1]}</span></h4>${t.d ? `<p>${t.d}</p>` : ""}</div><div class="tc-foot"><span class="tc-faces">${faces}</span><span class="tc-who">${names}${cos}</span><a class="tc-where" href="${e.url}" target="_blank" rel="noopener" title="${e.name}">${e.city}<br>${fmtDay(at,{timeZone:"UTC",month:"short",year:"numeric"})}</a></div></article>`;
+}
+function renderPast(){
+  const all = [...PAST_TALKS].sort((a,b) => EVENTS[b.ev].date.localeCompare(EVENTS[a.ev].date));
+  const people = new Set(all.flatMap(t => t.speakers));
+  const companies = new Set(all.flatMap(t => t.speakers.map(k => (SPEAKERS[k].role.split(", ").pop()))));
+  const cities = new Set(all.map(t => EVENTS[t.ev].city));
+  $("past-stats").innerHTML = [[all.length,"sessions"],[people.size,"speakers"],[companies.size,"companies"],[cities.size,"cities"]].map(([n,l]) => `<div><b>${n}</b><span>${l}</span></div>`).join("");
+  const counts = {}; all.forEach(t => t.tags.forEach(x => counts[x] = (counts[x]||0) + 1));
+  const themes = ["All", ...Object.keys(counts).sort((a,b) => counts[b] - counts[a])];
+  $("themes").innerHTML = themes.map(x => `<button type="button" role="tab" aria-selected="${x===theme}" data-t="${x}">${x} <span>${x==="All" ? all.length : counts[x]}</span></button>`).join("");
+  const shown = theme === "All" ? all : all.filter(t => t.tags.includes(theme));
+  const gap = (3 - shown.length % 3) % 3;
+  const cta = `<div class="tc-cta" style="--span:${gap || 3}"><div><span class="label">Now online too</span><h4>The next one is on Zoom.</h4><p>Same format, same kind of speakers, once a month. Get each month's topic and link.</p></div><a class="pill dark" href="#email">Join the list</a></div>`;
+  $("past-grid").innerHTML = shown.map(tcard).join("") + cta;
+}
+document.addEventListener("click", e => { const b = e.target.closest("#themes button"); if (b){ theme = b.dataset.t; renderPast(); } });
 
 renderCards(null);
 document.addEventListener("click", e => {
