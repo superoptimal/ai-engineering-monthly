@@ -216,6 +216,15 @@ html{scroll-behavior:smooth}
 .cv-title .grad{background:linear-gradient(90deg,#FF8A3D,#FFC857 42%,#9EE0CC 74%,#8EC5FF);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.04em}
 .cv-meta{display:flex;align-items:center;gap:2.6cqw;margin-top:3.6cqw;font-size:3.6cqw;font-weight:700;letter-spacing:.12em}
 .cv-meta i{width:1.5px;height:4cqw;background:rgba(255,255,255,.6)}
+.cv-faces{position:absolute;right:6.5cqw;top:19cqw;display:flex;z-index:1}
+.cv-faces img{width:26cqw;height:26cqw;border-radius:50%;object-fit:cover;border:1.4cqw solid rgba(255,255,255,.92);box-shadow:0 2cqw 6cqw rgba(0,0,0,.45);margin-left:-8cqw;display:block}
+.cv-faces img:first-child{margin-left:0}
+.cv-no{display:none}
+.spk{display:flex;flex-direction:column;gap:8px;margin-top:12px;padding-top:12px;border-top:1.5px dashed var(--line-2)}
+.sp{display:flex;align-items:center;gap:10px;line-height:1.2}
+.sp img{width:36px;height:36px;border-radius:50%;object-fit:cover;flex:none}
+.sp b{display:block;font-size:14px;font-weight:700;letter-spacing:-.01em}
+.sp small{display:block;font-size:12.5px;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){.s-card,.s-card .pic .cv{transition:none}}
 .topics-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px;background:#fff;border-radius:24px;padding:16px 16px 16px 26px}
 .topics-foot p{color:var(--body);font-size:15px}
@@ -293,6 +302,9 @@ html{scroll-behavior:smooth}
 .s-card h4{font-size:18px}
 .s-card .when,.s-card .blurb{font-size:13px}
 .s-card .blurb{display:none}
+.sp img{width:28px;height:28px}
+.sp small{display:none}
+.sp b{font-size:12.5px}
 .s-card .body{padding:10px 12px 12px}
 .s-card .acts .pill{padding:7px 10px;font-size:12.5px}
 .sec{padding-block:36px 0}
@@ -465,6 +477,12 @@ const SESSIONS = [
   {no:6, start:"2027-06-03T12:00:00-07:00", cover:["Shipping with","open-weight models"], g:["#2F8F83","#4677D9"], title:"Shipping with open-weight models", blurb:"Fine-tune a small open model, serve it, and compare it honestly with the API you're paying for."},
 ];
 const LENGTH_MIN = 55;
+
+// Speakers: add guests here, then list them on a session as speakers:["adam","guest-key"].
+const SPEAKERS = {
+  adam: {name:"Adam Boaz Becker", role:"Founder, CEO of Superoptimal", img:"https://images.lumacdn.com/uploads/am/433879a9-bb0b-47c5-adbb-208e086266fc.jpg"},
+};
+const speakersOf = s => (s.speakers || ["adam"]).map(k => SPEAKERS[k]).filter(Boolean);
 const PAGE_URL = "https://superoptimal.github.io/ai-engineering-monthly/";
 
 // The session to show: the first one that hasn't ended yet.
@@ -494,14 +512,14 @@ const pad = n => String(n).padStart(2,"0");
 function cover(s){
   const d = new Date(s.start);
   const meta = "ZOOM<i></i>" + d.toLocaleDateString("en-US",{...PT,weekday:"short",month:"short",day:"numeric"}).toUpperCase() + "<i></i>12:00 PT";
-  return `<div class="cv" style="--g1:${s.g[0]};--g2:${s.g[1]}"><span class="cv-no" aria-hidden="true">${pad(s.no)}</span><div class="cv-top"><span class="cv-mk">S</span><span class="cv-logo">The Superoptimal</span><span class="cv-zoom">${CAM}ONLINE</span></div><div class="cv-bot"><div class="cv-kick">AI Engineering Monthly · No. ${pad(s.no)}</div><div class="cv-title">${s.cover[0]}<br><span class="grad">${s.cover[1]}</span></div><div class="cv-meta">${meta}</div></div></div>`;
+  return `<div class="cv" style="--g1:${s.g[0]};--g2:${s.g[1]}"><span class="cv-no" aria-hidden="true">${pad(s.no)}</span><div class="cv-top"><span class="cv-mk">S</span><span class="cv-logo">The Superoptimal</span><span class="cv-zoom">${CAM}ONLINE</span></div><div class="cv-faces">${speakersOf(s).map(p => `<img src="${p.img}" alt="">`).join("")}</div><div class="cv-bot"><div class="cv-kick">AI Engineering Monthly · No. ${pad(s.no)}</div><div class="cv-title">${s.cover[0]}<br><span class="grad">${s.cover[1]}</span></div><div class="cv-meta">${meta}</div></div></div>`;
 }
 function renderCards(nextNo){
   $("cards").innerHTML = SESSIONS.map(s => {
     const d = new Date(s.start);
     const state = nextNo == null || s.no < nextNo ? "done" : s.no === nextNo ? "next" : "";
     const chip = state === "next" ? '<span class="nextchip">Next up</span>' : state === "done" ? '<span class="nextchip done">Done</span>' : "";
-    return `<article class="s-card ${state}" aria-label="Session ${s.no}: ${s.title}"><div class="pic">${cover(s)}</div><div class="body">${chip}<h4>${s.title}</h4><div class="when">${d.toLocaleDateString("en-US",{...PT,weekday:"short",month:"short",day:"numeric"})} · 12:00 PT · 55 min on Zoom</div><p class="blurb">${s.blurb}</p><div class="acts"><button class="pill ghost" type="button" data-ics="${s.no}">${CAL}Add to calendar</button></div></div></article>`;
+    return `<article class="s-card ${state}" aria-label="Session ${s.no}: ${s.title}"><div class="pic">${cover(s)}</div><div class="body">${chip}<h4>${s.title}</h4><div class="when">${d.toLocaleDateString("en-US",{...PT,weekday:"short",month:"short",day:"numeric"})} · 12:00 PT · 55 min on Zoom</div><p class="blurb">${s.blurb}</p><div class="spk">${speakersOf(s).map(p => `<span class="sp"><img src="${p.img}" alt=""><span><b>${p.name}</b><small>${p.role}</small></span></span>`).join("")}</div><div class="acts"><button class="pill ghost" type="button" data-ics="${s.no}">${CAL}Add to calendar</button></div></div></article>`;
   }).join("");
 }
 renderCards(null);
