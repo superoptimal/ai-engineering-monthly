@@ -1096,7 +1096,8 @@ function downloadIcs(s){
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 
-// PLACEHOLDER: set this to the mailing-list provider's endpoint. While it's empty, signups are only acknowledged on the page.
+// Signups go to the "AI Engineering Monthly: signups" Google Sheet through its Apps Script web app (see ops/signup-sheet.gs).
+// While this is empty, signups are only acknowledged on the page.
 const SIGNUP_ENDPOINT = "";
 
 const form = document.getElementById("join");
@@ -1117,8 +1118,12 @@ form.addEventListener("submit", async (e) => {
   input.removeAttribute("aria-invalid");
   if (SIGNUP_ENDPOINT) {
     try {
-      const r = await fetch(SIGNUP_ENDPOINT, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({email})});
-      if (!r.ok) throw new Error(r.status);
+      // Apps Script web apps don't answer CORS, so the post is sent "no-cors": a simple form post whose reply we can't read.
+      // The row still lands in the sheet; only a network failure is reported here.
+      const btn = form.querySelector("button[type=submit]"); btn.disabled = true;
+      try {
+        await fetch(SIGNUP_ENDPOINT, {method: "POST", mode: "no-cors", body: new URLSearchParams({email, page: location.href})});
+      } finally { btn.disabled = false; }
     } catch {
       msg.className = "join-msg err";
       msg.textContent = "Something went wrong. Please try again.";
