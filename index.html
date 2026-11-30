@@ -394,6 +394,13 @@ html{scroll-behavior:smooth}
 .s-card.wc.done{opacity:.55}
 .s-card.wc:hover .pc-shots img{filter:none;transform:scale(1.03)}
 @media (max-width:640px){
+.ag{grid-template-columns:52px minmax(0,1fr);gap:12px}
+.ag-date{height:52px}
+.ag-cal{grid-column:2;justify-self:start}
+.ag-cal span{display:none}
+.ag p{display:none}
+.feat-card{border-radius:24px}
+.feat-body .wc-head{font-size:38px}
 .cards.rail .s-card.wc{flex-basis:84vw}
 .filters{flex-wrap:nowrap;gap:5px}
 .filters button{padding:8px 11px;font-size:13.5px;white-space:nowrap}
@@ -424,7 +431,66 @@ html{scroll-behavior:smooth}
 .wc-photo{flex-basis:40%}
 .s-card.wc.next{box-shadow:0 0 0 3px var(--brand),var(--shadow)}
 
+/* ---- featured next session ---- */
+.feat{margin-top:14px}
+.feat-card{display:flex;min-height:460px;border-radius:32px;overflow:hidden;background:#0F1116;color:#fff;box-shadow:0 30px 60px -30px rgba(20,10,30,.55)}
+.feat-photo{position:relative;flex:0 0 38%;background:#111;overflow:hidden}
+.feat-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%;filter:grayscale(1) contrast(1.06);transition:filter .5s ease}
+.feat-card:hover .feat-photo img{filter:none}
+.feat-photo .pc-tag{position:absolute;z-index:2;top:18px;left:18px}
+.feat-body{position:relative;isolation:isolate;flex:1;min-width:0;display:flex;flex-direction:column;gap:16px;padding:clamp(24px,3vw,40px);background:radial-gradient(90% 90% at 100% 0%,color-mix(in srgb,var(--g1,#E0604E) 78%,transparent),transparent 60%),radial-gradient(80% 80% at 0% 100%,color-mix(in srgb,var(--g2,#6A4FB3) 72%,transparent),transparent 62%),#0F1116}
+.feat-body::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:34px 34px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 85%);mask-image:linear-gradient(180deg,#000,transparent 85%)}
+.feat-body .wc-kick{color:rgba(255,255,255,.8)}
+.feat-body .wc-head{font-size:clamp(40px,5vw,72px);font-weight:800;letter-spacing:-.05em;line-height:.95;margin:0}
+.feat-blurb{color:rgba(255,255,255,.82);font-size:17px;max-width:36em}
+.feat-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 28px;align-items:end;margin-top:auto}
+.feat-run{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.feat-run li{display:grid;grid-template-columns:58px minmax(0,1fr);gap:8px;padding:8px 0;border-top:1.5px dashed rgba(255,255,255,.18);font-size:14.5px;color:rgba(255,255,255,.82)}
+.feat-run li:first-child{border-top:0}
+.feat-run b{color:#fff;font-variant-numeric:tabular-nums}
+.feat-side{display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+.feat .cd .cd-l{color:rgba(255,255,255,.8)}
+.feat .cd-n{background:rgba(255,255,255,.12)}
+.feat .cd-n b{color:#fff}.feat .cd-n small{color:rgba(255,255,255,.6)}
+.feat .nx-foot{margin:0;gap:8px}
+.feat-join{background:var(--brand);color:#fff}.feat-join:hover{background:var(--brand-dark)}
+.feat .local{color:rgba(255,255,255,.6)}
+.feat .wc-ppl{margin-top:0;border-top:1.5px dashed rgba(255,255,255,.18)}
+.feat .wc-p small{color:rgba(255,255,255,.62)}
+
+/* ---- coming up: agenda ---- */
+.sub-h{font-size:15px;font-weight:700;letter-spacing:-.01em;margin:4px 6px 10px;color:var(--muted)}
+.sub-h span{color:var(--soft)}
+.agenda{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.ag{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:18px;align-items:center;background:#fff;border-radius:20px;padding:14px 16px 14px 14px}
+.ag.empty{display:block;color:var(--muted)}
+.ag-date{display:flex;flex-direction:column;align-items:center;justify-content:center;height:64px;border-radius:16px;color:#fff;background:radial-gradient(90% 90% at 100% 0%,var(--g1),transparent 70%),radial-gradient(90% 90% at 0% 100%,var(--g2),transparent 70%),#0F1116}
+.ag-date small{font-size:11px;font-weight:800;letter-spacing:.14em;opacity:.85}
+.ag-date b{font-size:24px;font-weight:800;line-height:1;letter-spacing:-.03em}
+.ag-kick{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.ag h4{font-size:21px;font-weight:700;letter-spacing:-.035em;line-height:1.1;margin-top:3px}
+.ag h4 .grad{background:linear-gradient(90deg,#E0602A,#D9961A 45%,#2F8F83 80%,#2F6FDB);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ag p{font-size:14px;color:var(--body);margin-top:3px}
+.ag-cal{padding:9px 14px;font-size:13.5px}
+.ag-cal svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---- past sessions: grouped by evening ---- */
+#past-groups{display:flex;flex-direction:column;gap:0}
+.pg-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;padding:6px 8px 14px}
+.pg-kick{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.pg-head h3{font-size:clamp(22px,2.3vw,30px);letter-spacing:-.04em;line-height:1.05;margin-top:4px}
+.pg-head .pill{padding:9px 15px;font-size:13.5px}
+.pg-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pg-grid .s-card.wc{min-height:300px}
+.pg-grid .wc-kick,.pg-grid .wc-photo .pc-tag{display:none}
+.pg-grid .s-card.wc h4.wc-head{font-size:clamp(24px,2.2vw,30px)}
+
 @media (max-width:1020px){
+.feat-card{flex-direction:column}
+.feat-photo{flex:none;aspect-ratio:16/10}
+.feat-grid{grid-template-columns:1fr}
+.feat-side{align-items:flex-start}
+.pg-grid{grid-template-columns:1fr}
 .tb-nav a{padding:8px 10px;font-size:14px}
 .hero-main{grid-template-columns:1fr}
 .t-next,.t-join{grid-column:1/-1}
@@ -476,7 +542,8 @@ section[id],#next{scroll-margin-top:118px}
 <nav class="tb-nav" aria-label="Sections">
 <a href="#rooms">Photos</a>
 <a href="#next">Next session</a>
-<a href="#topics">Sessions</a>
+<a href="#topics">Coming up</a>
+<a href="#past">Past sessions</a>
 <a href="#proof">Community</a>
 <a href="#faq">FAQ</a>
 </nav>
@@ -529,51 +596,52 @@ section[id],#next{scroll-margin-top:118px}
 <div class="rooms-grid"><img src="img/rooms/02.jpg" alt="" loading="lazy"><img src="img/rooms/04.jpg" alt="" loading="lazy"><img src="img/rooms/08.jpg" alt="" loading="lazy"><img src="img/rooms/03.jpg" alt="" loading="lazy"><img src="img/rooms/06.jpg" alt="" loading="lazy"><img src="img/rooms/10.jpg" alt="" loading="lazy"><img src="img/rooms/12.jpg" alt="" loading="lazy"><img src="img/rooms/24.jpg" alt="" loading="lazy"></div>
 </section>
 
-<section class="frame" aria-label="Next session">
-<div class="bento next-row">
+<section class="feat" id="next" aria-labelledby="nx-title">
 <!-- Next session: filled in from SESSIONS in the script at the bottom -->
-<div class="tile c-butter t-next" id="next">
-<div class="mo"><b><span id="nx-no">Session No. 01</span> · <span id="nx-date">Thursday, January 7</span></b><span class="zchip"><span class="zm"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6.5" width="13" height="11" rx="3"/><path d="M16 10.2l5-3v9.6l-5-3z"/></svg></span>12:00 PT on Zoom</span></div>
-<h2 id="nx-title">Evals that catch regressions before your users do</h2>
-<p id="nx-blurb">Turn production traces into a test suite, score answers automatically, and gate every prompt change on it.</p>
-<div class="nx-foot">
-<div class="cd" id="cd" aria-live="off"><span class="cd-l">Starts in</span><span class="cd-n"><b id="cd-d">–</b><small>days</small></span><span class="cd-n"><b id="cd-h">–</b><small>hrs</small></span><span class="cd-n"><b id="cd-m">–</b><small>min</small></span></div>
-<button class="pill ghost cal" type="button" id="ics"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>Add to calendar</button>
-</div>
-<p class="local" id="nx-local"></p>
-<a class="more" href="#topics">All upcoming topics →</a>
-</div>
-
-<div class="tile c-blush t-join">
-<div class="clock"><strong>55</strong><span>minutes,<br>start to finish</span></div>
-<ol class="run" aria-label="How a session runs">
+<article class="feat-card" id="feat">
+<div class="feat-photo" id="nx-photo"><span class="pc-tag"><span class="zm"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6.5" width="13" height="11" rx="3"/><path d="M16 10.2l5-3v9.6l-5-3z"/></svg></span>Live on Zoom</span></div>
+<div class="feat-body">
+<div class="wc-kick"><span class="wc-flag">Next session</span><span><span id="nx-no">No. 01</span> · <span id="nx-date">Thursday, January 7</span> · 12:00 PT</span></div>
+<h2 class="wc-head" id="nx-title">Evals that catch regressions</h2>
+<p class="feat-blurb" id="nx-blurb"></p>
+<div class="feat-grid">
+<ol class="feat-run" aria-label="How the 55 minutes run">
 <li><b>0–5</b><span>The problem, and why it's hard</span></li>
 <li><b>5–40</b><span>Build it live, hands-on, together</span></li>
 <li><b>40–55</b><span>Your questions, your codebases</span></li>
 </ol>
+<div class="feat-side">
+<div class="cd" id="cd" aria-live="off"><span class="cd-l">Starts in</span><span class="cd-n"><b id="cd-d">–</b><small>days</small></span><span class="cd-n"><b id="cd-h">–</b><small>hrs</small></span><span class="cd-n"><b id="cd-m">–</b><small>min</small></span></div>
+<div class="nx-foot"><button class="pill wc-cal" type="button" id="ics"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>Add to calendar</button><a class="pill feat-join" href="#email">Get the Zoom link</a></div>
+<p class="local" id="nx-local"></p>
 </div>
 </div>
+<div class="wc-ppl" id="nx-ppl"></div>
+</div>
+</article>
 </section>
 
 <section class="sec" id="topics" aria-labelledby="t-h">
 <div class="sec-head">
-<span class="label">Sessions</span>
+<span class="label">Coming up · on Zoom</span>
 <h2 id="t-h">One problem a month, built end to end.</h2>
-<p>Each session takes one thing teams struggle with in production AI and works through it live. Upcoming sessions are on Zoom; past sessions are from our in-person evenings in Seattle, San Francisco and Barcelona.</p>
+<p>Each session takes one thing teams struggle with in production AI and works through it live. You can follow along in your own editor.</p>
 </div>
 <div class="frame">
-<!-- Session cards: rendered from SESSIONS and PAST_TALKS in the script at the bottom -->
-<div class="rail-head">
-<div class="filters" role="tablist" aria-label="Show sessions">
-<button type="button" role="tab" data-f="all" aria-selected="true">All <span id="n-all"></span></button>
-<button type="button" role="tab" data-f="upcoming" aria-selected="false">Upcoming <span id="n-up"></span></button>
-<button type="button" role="tab" data-f="past" aria-selected="false">Past sessions <span id="n-past"></span></button>
-</div>
-<div class="arrows"><button type="button" class="arw" id="prev" aria-label="Scroll left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="arw" id="next-arw" aria-label="Scroll right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
-</div>
-<div class="cards rail" id="cards" tabindex="0" aria-label="Sessions, scroll sideways"></div>
+<!-- Rendered from SESSIONS and PAST_TALKS in the script at the bottom -->
+<h3 class="sub-h">Coming up <span id="n-up"></span></h3>
+<ol class="agenda" id="agenda"></ol>
 <div class="topics-foot"><p>Topics can change as the field moves. Subscribers hear first.</p><a class="pill dark" href="#email">Get each month's invite</a></div>
 </div>
+</section>
+
+<section class="sec" id="past" aria-labelledby="ps-h">
+<div class="sec-head">
+<span class="label">Past sessions · in person</span>
+<h2 id="ps-h">Where we've been so far.</h2>
+<p><span id="n-past"></span> sessions from our in-person evenings, with engineers from the teams building this.</p>
+</div>
+<div id="past-groups"></div>
 </section>
 
 
@@ -699,10 +767,15 @@ const $ = id => document.getElementById(id);
 
 function renderNext(s){
   const d = new Date(s.start);
-  $("nx-no").textContent = "Session No. " + String(s.no).padStart(2,"0");
+  $("nx-no").textContent = "No. " + pad(s.no);
   $("nx-date").textContent = d.toLocaleDateString("en-US",{...PT,weekday:"long",month:"long",day:"numeric"});
-  $("nx-title").textContent = s.title;
+  $("nx-title").innerHTML = `${s.cover[0]} <span class="grad">${s.cover[1]}</span>`;
   $("nx-blurb").textContent = s.blurb;
+  $("feat").style.setProperty("--g1", s.g[0]); $("feat").style.setProperty("--g2", s.g[1]);
+  const ppl = speakersOf(s);
+  $("nx-photo").querySelectorAll("img").forEach(i => i.remove());
+  ppl.forEach(p => { const i = new Image(); i.src = pic(p.img); i.alt = p.name; $("nx-photo").prepend(i); });
+  $("nx-ppl").innerHTML = people({people:ppl}).replace(/^<div class="wc-ppl">|<\/div>$/g, "");
   const local = d.toLocaleString(undefined,{weekday:"short",hour:"numeric",minute:"2-digit",timeZoneName:"short"});
   const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
   $("nx-local").textContent = tz === "America/Los_Angeles" ? "" : "That's " + local + " where you are.";
@@ -756,38 +829,27 @@ function card(it, nextNo){
   }
   const {t, e} = it;
   const gl = EV_GLOW[t.ev] || ["#A6192E","#6A4FB3"];
-  return `<article class="s-card wc past-talk" style="--g1:${gl[0]};--g2:${gl[1]}" aria-label="Past session: ${t.title}">${photo(it)}<div class="wc-body"><div class="wc-kick"><span class="wc-past">Past session</span><span>${e.city} · ${dateShort(it)}</span></div><h4 class="wc-head">${t.cover[0]} <span class="grad">${t.cover[1]}</span></h4>${t.d ? `<p class="blurb">${t.d}</p>` : ""}${people(it)}<div class="acts"><a class="wc-ev" href="${e.url}" target="_blank" rel="noopener">${e.name} <span aria-hidden="true">↗</span></a></div></div></article>`;
+  return `<article class="s-card wc past-talk" style="--g1:${gl[0]};--g2:${gl[1]}" aria-label="Past session: ${t.title}">${photo(it)}<div class="wc-body"><div class="wc-kick"><span class="wc-past">Past session</span><span>${e.city} · ${dateShort(it)}</span></div><h4 class="wc-head">${t.cover[0]} <span class="grad">${t.cover[1]}</span></h4>${t.d ? `<p class="blurb">${t.d}</p>` : ""}${people(it)}</div></article>`;
 }
 
-let filter = "all", lastNext = null;
+// Coming up: the later monthly sessions as an agenda. Past: the in-person talks, grouped by evening.
 function renderCards(nextNo){
-  lastNext = nextNo;
   const now = Date.now();
-  const items = allItems();
-  const up = items.filter(i => i.end > now).sort((a,b) => a.at - b.at);
-  const past = items.filter(i => i.end <= now).sort((a,b) => b.at - a.at);
-  $("n-all").textContent = items.length; $("n-up").textContent = up.length; $("n-past").textContent = past.length;
-  // "All": the next session first, then past talks beside it, then the later upcoming sessions.
-  const list = filter === "upcoming" ? up : filter === "past" ? past : [...up.slice(0,1), ...past, ...up.slice(1)];
-  $("cards").innerHTML = list.map(i => card(i, nextNo)).join("");
-  arrows();
+  const later = SESSIONS.filter(s => new Date(s.start).getTime() + LENGTH_MIN*60e3 > now && s.no !== nextNo);
+  $("n-up").textContent = later.length;
+  $("agenda").innerHTML = later.map(s => {
+    const d = new Date(s.start);
+    return `<li class="ag" style="--g1:${s.g[0]};--g2:${s.g[1]}"><div class="ag-date"><small>${fmtDay(d,{...PT,month:"short"}).toUpperCase()}</small><b>${fmtDay(d,{...PT,day:"numeric"})}</b></div><div class="ag-main"><span class="ag-kick">No. ${pad(s.no)} · ${fmtDay(d,{...PT,weekday:"short"})} · 12:00 PT · Zoom</span><h4>${s.cover[0]} <span class="grad">${s.cover[1]}</span></h4><p>${s.blurb}</p></div><button class="pill ghost ag-cal" type="button" data-ics="${s.no}">${CAL}<span>Add to calendar</span></button></li>`;
+  }).join("") || `<li class="ag empty">The next topics are being set. Join the list to hear first.</li>`;
+  const groups = Object.entries(EVENTS).map(([k,e]) => ({k, e, talks:PAST_TALKS.filter(t => t.ev === k)})).filter(g => g.talks.length).sort((a,b) => b.e.date.localeCompare(a.e.date));
+  $("n-past").textContent = groups.reduce((n,g) => n + g.talks.length, 0);
+  $("past-groups").innerHTML = groups.map(g => {
+    const at = new Date(g.e.date + "T12:00:00Z");
+    const items = g.talks.map(t => ({kind:"irl", t, e:g.e, at, people:t.speakers.map(k => SPEAKERS[k]).filter(Boolean)}));
+    return `<div class="frame pg"><div class="pg-head"><div><span class="pg-kick">${g.e.city} · ${fmtDay(at,{timeZone:"UTC",month:"long",day:"numeric",year:"numeric"})}</span><h3>${g.e.name}</h3></div><a class="pill ghost" href="${g.e.url}" target="_blank" rel="noopener">${g.talks.length} sessions · Luma ↗</a></div><div class="pg-grid">${items.map(i => card(i, nextNo)).join("")}</div></div>`;
+  }).join("");
 }
-// Rail arrows: scroll one card at a time; dim at either end.
-const rail = $("cards");
-function arrows(){
-  $("prev").disabled = rail.scrollLeft <= 4;
-  $("next-arw").disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 4;
-}
-const step = dir => { const c = rail.querySelector(".s-card"); rail.scrollBy({left: dir * (c ? c.offsetWidth + 16 : 300), behavior:"smooth"}); };
-$("prev").addEventListener("click", () => step(-1));
-$("next-arw").addEventListener("click", () => step(1));
-rail.addEventListener("scroll", arrows, {passive:true});
-addEventListener("resize", arrows);
-document.querySelectorAll(".filters button").forEach(b => b.addEventListener("click", () => {
-  filter = b.dataset.f; rail.scrollLeft = 0;
-  document.querySelectorAll(".filters button").forEach(x => x.setAttribute("aria-selected", x === b ? "true" : "false"));
-  renderCards(lastNext);
-}));
+
 renderCards(null);
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-ics]");
@@ -795,10 +857,11 @@ document.addEventListener("click", e => {
 });
 
 function noSession(){
-  $("next").querySelector(".nx-foot").hidden = true;
+  $("next").querySelector(".nx-foot").hidden = true; $("cd").hidden = true;
   $("nx-no").textContent = "Next session";
   $("nx-date").textContent = "Date coming soon";
   $("nx-title").textContent = "The next topic is on its way";
+  $("nx-ppl").innerHTML = "";
   $("nx-blurb").textContent = "Join the list and the invite comes to you as soon as it's set.";
   $("nx-local").textContent = "";
   renderCards(null);
