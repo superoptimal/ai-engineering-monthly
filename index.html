@@ -155,12 +155,8 @@ html{scroll-behavior:smooth}
 .rooms{padding-block:clamp(14px,1.6vw,20px);overflow:hidden}
 .rooms-head{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;padding:0 6px 12px}
 .rooms-head p{color:var(--body);font-size:14.5px;font-weight:500}
-.rooms-strip{overflow:hidden;border-radius:18px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
-.rooms-track{display:flex;width:max-content;animation:logos 120s linear infinite}
-.rooms-strip:hover .rooms-track{animation-play-state:paused}
-.rooms-set{display:flex;gap:10px;padding-right:10px}
-.rooms-set img{width:clamp(120px,13vw,168px);aspect-ratio:1;object-fit:cover;border-radius:16px;display:block}
-@media (prefers-reduced-motion:reduce){.rooms-track{animation:none}}
+.rooms-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px}
+.rooms-grid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;display:block}
 
 /* next session: countdown and calendar */
 .nx-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:6px}
@@ -259,6 +255,8 @@ html{scroll-behavior:smooth}
 .topics{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:640px){
+.rooms-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.rooms-grid img{border-radius:10px}
 .sticker{margin:6px 0 6px 6px;padding:8px 14px 9px}
 .sticker b{font-size:19px}
 .sticker small{font-size:11.5px}
@@ -339,7 +337,7 @@ section[id],#next{scroll-margin-top:118px}
 
 <section class="frame rooms" id="rooms" aria-label="Photos from our in-person workshops">
 <div class="rooms-head"><span class="label">From our in-person workshops</span><p>We usually meet in rooms like these, laptops open. <b>Now we're online too:</b> once a month, on Zoom.</p></div>
-<div class="rooms-strip"><div class="rooms-track"><div class="rooms-set"><img src="img/rooms/01.jpg" alt="" loading="lazy"><img src="img/rooms/02.jpg" alt="" loading="lazy"><img src="img/rooms/03.jpg" alt="" loading="lazy"><img src="img/rooms/04.jpg" alt="" loading="lazy"><img src="img/rooms/05.jpg" alt="" loading="lazy"><img src="img/rooms/06.jpg" alt="" loading="lazy"><img src="img/rooms/07.jpg" alt="" loading="lazy"><img src="img/rooms/08.jpg" alt="" loading="lazy"><img src="img/rooms/09.jpg" alt="" loading="lazy"><img src="img/rooms/10.jpg" alt="" loading="lazy"><img src="img/rooms/11.jpg" alt="" loading="lazy"><img src="img/rooms/12.jpg" alt="" loading="lazy"><img src="img/rooms/13.jpg" alt="" loading="lazy"><img src="img/rooms/14.jpg" alt="" loading="lazy"><img src="img/rooms/15.jpg" alt="" loading="lazy"><img src="img/rooms/16.jpg" alt="" loading="lazy"><img src="img/rooms/17.jpg" alt="" loading="lazy"><img src="img/rooms/18.jpg" alt="" loading="lazy"><img src="img/rooms/19.jpg" alt="" loading="lazy"><img src="img/rooms/20.jpg" alt="" loading="lazy"><img src="img/rooms/21.jpg" alt="" loading="lazy"><img src="img/rooms/22.jpg" alt="" loading="lazy"><img src="img/rooms/23.jpg" alt="" loading="lazy"><img src="img/rooms/24.jpg" alt="" loading="lazy"></div><div class="rooms-set" aria-hidden="true"><img src="img/rooms/01.jpg" alt="" loading="lazy"><img src="img/rooms/02.jpg" alt="" loading="lazy"><img src="img/rooms/03.jpg" alt="" loading="lazy"><img src="img/rooms/04.jpg" alt="" loading="lazy"><img src="img/rooms/05.jpg" alt="" loading="lazy"><img src="img/rooms/06.jpg" alt="" loading="lazy"><img src="img/rooms/07.jpg" alt="" loading="lazy"><img src="img/rooms/08.jpg" alt="" loading="lazy"><img src="img/rooms/09.jpg" alt="" loading="lazy"><img src="img/rooms/10.jpg" alt="" loading="lazy"><img src="img/rooms/11.jpg" alt="" loading="lazy"><img src="img/rooms/12.jpg" alt="" loading="lazy"><img src="img/rooms/13.jpg" alt="" loading="lazy"><img src="img/rooms/14.jpg" alt="" loading="lazy"><img src="img/rooms/15.jpg" alt="" loading="lazy"><img src="img/rooms/16.jpg" alt="" loading="lazy"><img src="img/rooms/17.jpg" alt="" loading="lazy"><img src="img/rooms/18.jpg" alt="" loading="lazy"><img src="img/rooms/19.jpg" alt="" loading="lazy"><img src="img/rooms/20.jpg" alt="" loading="lazy"><img src="img/rooms/21.jpg" alt="" loading="lazy"><img src="img/rooms/22.jpg" alt="" loading="lazy"><img src="img/rooms/23.jpg" alt="" loading="lazy"><img src="img/rooms/24.jpg" alt="" loading="lazy"></div></div></div>
+<div class="rooms-grid"><img src="img/rooms/02.jpg" alt="" loading="lazy"><img src="img/rooms/04.jpg" alt="" loading="lazy"><img src="img/rooms/08.jpg" alt="" loading="lazy"><img src="img/rooms/03.jpg" alt="" loading="lazy"><img src="img/rooms/06.jpg" alt="" loading="lazy"><img src="img/rooms/10.jpg" alt="" loading="lazy"><img src="img/rooms/12.jpg" alt="" loading="lazy"><img src="img/rooms/24.jpg" alt="" loading="lazy"></div>
 </section>
 
 <section class="frame" aria-label="Next session">
