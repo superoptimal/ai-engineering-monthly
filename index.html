@@ -104,15 +104,14 @@ p{margin:0}
 .done-card{display:flex;align-items:center;gap:12px;background:var(--page);border-radius:16px;padding:16px;margin-top:16px}
 .done-card i{flex:none;width:34px;height:34px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:800}
 
-.t-next{grid-column:span 7;display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;transition:transform .2s ease}
-.t-next:hover{transform:translateY(-3px)}
+.t-next{grid-column:span 7;display:flex;flex-direction:column;gap:8px}
 .t-next .mo{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .t-next .mo b{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--dp)}
 .t-next .mo>span{font-size:12.5px;font-weight:600;background:rgba(255,255,255,.75);border-radius:999px;padding:4px 10px}
 .t-next h2{font-size:clamp(24px,2.5vw,32px);line-height:1.05;letter-spacing:-.04em}
 .t-next>p{color:var(--body);font-size:15px;max-width:36em}
-.t-next .more{margin-top:auto;padding-top:6px;font-weight:700;font-size:14.5px}
-.t-next:hover .more{text-decoration:underline;text-underline-offset:3px}
+.t-next .more{margin-top:auto;padding-top:2px;font-weight:700;font-size:14.5px;text-decoration:none;align-self:flex-start}
+.t-next .more:hover{text-decoration:underline;text-underline-offset:3px}
 .t-join{grid-column:span 5;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
 .clock{display:flex;flex-direction:column;gap:4px}
 .clock strong{font-size:clamp(64px,6.4vw,92px);font-weight:600;line-height:.85;letter-spacing:-.06em;color:var(--brand)}
@@ -132,6 +131,42 @@ p{margin:0}
 .t-next .mo .zchip{display:inline-flex;align-items:center;gap:7px;padding-left:5px}
 .t-next .mo .zchip .zm{width:18px;height:18px;border-radius:5px}
 .t-next .mo .zchip .zm svg{width:12px;height:12px}
+
+/* join proof */
+.join-proof{display:flex;align-items:center;gap:12px;margin-top:14px;font-size:13.5px;line-height:1.3;color:var(--body)}
+.join-proof b{color:var(--ink)}
+.faces{display:flex;flex:none}
+.faces img{width:32px;height:32px;border-radius:50%;object-fit:cover;border:2.5px solid #fff;margin-left:-10px;display:block}
+.faces img:first-child{margin-left:0}
+.join.done .join-proof{display:none}
+
+/* rooms strip */
+.rooms{padding-block:clamp(14px,1.6vw,20px);overflow:hidden}
+.rooms-head{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;padding:0 6px 12px}
+.rooms-head p{color:var(--body);font-size:14.5px;font-weight:500}
+.rooms-strip{overflow:hidden;border-radius:18px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.rooms-track{display:flex;width:max-content;animation:logos 120s linear infinite}
+.rooms-strip:hover .rooms-track{animation-play-state:paused}
+.rooms-set{display:flex;gap:10px;padding-right:10px}
+.rooms-set img{width:clamp(120px,13vw,168px);aspect-ratio:1;object-fit:cover;border-radius:16px;display:block}
+@media (prefers-reduced-motion:reduce){.rooms-track{animation:none}}
+
+/* next session: countdown and calendar */
+.nx-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:6px}
+.cd{display:flex;align-items:center;gap:6px}
+.cd-l{font-size:13px;font-weight:700;margin-right:4px}
+.cd-n{display:flex;align-items:baseline;gap:3px;background:#fff;border-radius:12px;padding:6px 10px}
+.cd-n b{font-size:20px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.cd-n small{font-size:11.5px;font-weight:600;color:var(--muted)}
+.cd.live .cd-n{display:none}
+.cd.live .cd-l{display:inline-flex;align-items:center;gap:8px;background:var(--brand);color:#fff;border-radius:999px;padding:8px 14px;font-size:14px}
+.cd.live .cd-l::before{content:"";width:8px;height:8px;border-radius:50%;background:#fff;animation:blink 1.2s ease infinite}
+@keyframes blink{50%{opacity:.25}}
+.pill.cal{padding:10px 16px;font-size:14px}
+.pill.cal svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.local{font-size:13px;color:var(--muted);font-weight:500}
+.local:empty{display:none}
+.topic.next .mo span{background:var(--ink);color:#fff}
 
 /* upcoming topics */
 .sec{padding-block:56px 0}
@@ -234,7 +269,7 @@ p{margin:0}
 <p class="tb-l"><em>Superoptimal</em> AI Engineering Monthly <span>on Zoom</span></p>
 <div class="tb-r">
 <!-- PLACEHOLDER: next session date -->
-<div class="tb-next"><span class="tb-cal"><small>JAN</small><strong>8</strong></span><span class="t"><small>Next session</small><b>Thu, 12:00 PT</b></span></div>
+<div class="tb-next"><span class="tb-cal"><small id="tb-mon">JAN</small><strong id="tb-day">7</strong></span><span class="t"><small>Next session</small><b>Thu, 12:00 PT</b></span></div>
 <a class="pill dark" href="#email">Join the list</a>
 </div>
 </div></header>
@@ -265,6 +300,7 @@ p{margin:0}
 <input id="email" name="email" type="email" autocomplete="email" placeholder="you@company.com" aria-label="Email address" aria-describedby="join-msg" required>
 <button class="pill dark" type="submit">Join the list</button>
 <p class="join-msg" id="join-msg" role="status" aria-live="polite"></p>
+<div class="join-proof"><span class="faces" aria-hidden="true"><img src="img/rooms/02.jpg" alt="" loading="lazy"><img src="img/rooms/04.jpg" alt="" loading="lazy"><img src="img/rooms/06.jpg" alt="" loading="lazy"><img src="img/rooms/09.jpg" alt="" loading="lazy"><img src="img/rooms/15.jpg" alt="" loading="lazy"></span><span><b>Join 1,000+ engineers</b> who've registered for our workshops.</span></div>
 <small class="join-note">Free · unsubscribe any time</small>
 </form>
 </div>
@@ -274,13 +310,18 @@ p{margin:0}
 </div>
 </div>
 
-<!-- PLACEHOLDER: next session date and topic -->
-<a class="tile c-butter t-next" href="#topics">
-<div class="mo"><b>Next up · Thursday, January 8</b><span class="zchip"><span class="zm"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6.5" width="13" height="11" rx="3"/><path d="M16 10.2l5-3v9.6l-5-3z"/></svg></span>12:00 PT on Zoom</span></div>
-<h2>Evals that catch regressions before your users do</h2>
-<p>Turn production traces into a test suite, score answers automatically, and gate every prompt change on it.</p>
-<span class="more">All upcoming topics →</span>
-</a>
+<!-- Next session: filled in from SESSIONS in the script at the bottom -->
+<div class="tile c-butter t-next" id="next">
+<div class="mo"><b><span id="nx-no">Session No. 01</span> · <span id="nx-date">Thursday, January 7</span></b><span class="zchip"><span class="zm"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6.5" width="13" height="11" rx="3"/><path d="M16 10.2l5-3v9.6l-5-3z"/></svg></span>12:00 PT on Zoom</span></div>
+<h2 id="nx-title">Evals that catch regressions before your users do</h2>
+<p id="nx-blurb">Turn production traces into a test suite, score answers automatically, and gate every prompt change on it.</p>
+<div class="nx-foot">
+<div class="cd" id="cd" aria-live="off"><span class="cd-l">Starts in</span><span class="cd-n"><b id="cd-d">–</b><small>days</small></span><span class="cd-n"><b id="cd-h">–</b><small>hrs</small></span><span class="cd-n"><b id="cd-m">–</b><small>min</small></span></div>
+<button class="pill ghost cal" type="button" id="ics"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>Add to calendar</button>
+</div>
+<p class="local" id="nx-local"></p>
+<a class="more" href="#topics">All upcoming topics →</a>
+</div>
 
 <div class="tile c-blush t-join">
 <div class="clock"><strong>55</strong><span>minutes,<br>start to finish</span></div>
@@ -294,6 +335,11 @@ p{margin:0}
 </div>
 </section>
 
+<section class="frame rooms" aria-label="Photos from our in-person workshops">
+<div class="rooms-head"><span class="label">From our in-person workshops</span><p>Rooms full of engineers, laptops open. Now monthly, on Zoom.</p></div>
+<div class="rooms-strip"><div class="rooms-track"><div class="rooms-set"><img src="img/rooms/01.jpg" alt="" loading="lazy"><img src="img/rooms/02.jpg" alt="" loading="lazy"><img src="img/rooms/03.jpg" alt="" loading="lazy"><img src="img/rooms/04.jpg" alt="" loading="lazy"><img src="img/rooms/05.jpg" alt="" loading="lazy"><img src="img/rooms/06.jpg" alt="" loading="lazy"><img src="img/rooms/07.jpg" alt="" loading="lazy"><img src="img/rooms/08.jpg" alt="" loading="lazy"><img src="img/rooms/09.jpg" alt="" loading="lazy"><img src="img/rooms/10.jpg" alt="" loading="lazy"><img src="img/rooms/11.jpg" alt="" loading="lazy"><img src="img/rooms/12.jpg" alt="" loading="lazy"><img src="img/rooms/13.jpg" alt="" loading="lazy"><img src="img/rooms/14.jpg" alt="" loading="lazy"><img src="img/rooms/15.jpg" alt="" loading="lazy"><img src="img/rooms/16.jpg" alt="" loading="lazy"><img src="img/rooms/17.jpg" alt="" loading="lazy"><img src="img/rooms/18.jpg" alt="" loading="lazy"><img src="img/rooms/19.jpg" alt="" loading="lazy"><img src="img/rooms/20.jpg" alt="" loading="lazy"><img src="img/rooms/21.jpg" alt="" loading="lazy"><img src="img/rooms/22.jpg" alt="" loading="lazy"><img src="img/rooms/23.jpg" alt="" loading="lazy"><img src="img/rooms/24.jpg" alt="" loading="lazy"></div><div class="rooms-set" aria-hidden="true"><img src="img/rooms/01.jpg" alt="" loading="lazy"><img src="img/rooms/02.jpg" alt="" loading="lazy"><img src="img/rooms/03.jpg" alt="" loading="lazy"><img src="img/rooms/04.jpg" alt="" loading="lazy"><img src="img/rooms/05.jpg" alt="" loading="lazy"><img src="img/rooms/06.jpg" alt="" loading="lazy"><img src="img/rooms/07.jpg" alt="" loading="lazy"><img src="img/rooms/08.jpg" alt="" loading="lazy"><img src="img/rooms/09.jpg" alt="" loading="lazy"><img src="img/rooms/10.jpg" alt="" loading="lazy"><img src="img/rooms/11.jpg" alt="" loading="lazy"><img src="img/rooms/12.jpg" alt="" loading="lazy"><img src="img/rooms/13.jpg" alt="" loading="lazy"><img src="img/rooms/14.jpg" alt="" loading="lazy"><img src="img/rooms/15.jpg" alt="" loading="lazy"><img src="img/rooms/16.jpg" alt="" loading="lazy"><img src="img/rooms/17.jpg" alt="" loading="lazy"><img src="img/rooms/18.jpg" alt="" loading="lazy"><img src="img/rooms/19.jpg" alt="" loading="lazy"><img src="img/rooms/20.jpg" alt="" loading="lazy"><img src="img/rooms/21.jpg" alt="" loading="lazy"><img src="img/rooms/22.jpg" alt="" loading="lazy"><img src="img/rooms/23.jpg" alt="" loading="lazy"><img src="img/rooms/24.jpg" alt="" loading="lazy"></div></div></div>
+</section>
+
 <section class="sec" id="topics" aria-labelledby="t-h">
 <div class="sec-head">
 <span class="label">Upcoming topics</span>
@@ -303,12 +349,12 @@ p{margin:0}
 <div class="frame">
 <!-- PLACEHOLDER: months and topics -->
 <div class="bento topics">
-<article class="tile topic c-butter next"><div class="mo"><b>January</b><span>Next up</span></div><h3>Evals that catch regressions before your users do</h3><p>Turn production traces into a test suite, score answers automatically, and gate every prompt change on it.</p><ul aria-label="Covers"><li>Tracing</li><li>LLM-as-judge</li><li>CI gates</li></ul></article>
-<article class="tile topic c-sky"><div class="mo"><b>February</b><span>Planned</span></div><h3>Agent memory and context engineering</h3><p>What goes in the context window, what gets stored, and how to measure whether recall actually helps.</p><ul aria-label="Covers"><li>Memory</li><li>Retrieval</li><li>Context budgets</li></ul></article>
-<article class="tile topic c-blush"><div class="mo"><b>March</b><span>Planned</span></div><h3>Attacking your own agents</h3><p>Prompt injection, tool poisoning and hallucinated packages. Break a working agent, then harden it.</p><ul aria-label="Covers"><li>Red-teaming</li><li>Tool safety</li><li>Guardrails</li></ul></article>
-<article class="tile topic c-lilac"><div class="mo"><b>April</b><span>Planned</span></div><h3>Agents that survive restarts</h3><p>Durable steps, approvals that wait for a human, and tool calls that run exactly once.</p><ul aria-label="Covers"><li>Durable execution</li><li>Human-in-the-loop</li><li>Retries</li></ul></article>
-<article class="tile topic c-aqua"><div class="mo"><b>May</b><span>Planned</span></div><h3>What your AI feature really costs</h3><p>Trace the cost of every LLM call, tie it to user behavior, and find where the money goes.</p><ul aria-label="Covers"><li>Cost tracing</li><li>Product analytics</li><li>Unit economics</li></ul></article>
-<article class="tile topic c-butter"><div class="mo"><b>June</b><span>Planned</span></div><h3>Shipping with open-weight models</h3><p>Fine-tune a small open model, serve it, and compare it honestly with the API you're paying for.</p><ul aria-label="Covers"><li>Fine-tuning</li><li>Serving</li><li>Benchmarks</li></ul></article>
+<article class="tile topic c-butter" data-no="1"><div class="mo"><b>No. 01 · Jan 7</b><span>Planned</span></div><h3>Evals that catch regressions before your users do</h3><p>Turn production traces into a test suite, score answers automatically, and gate every prompt change on it.</p><ul aria-label="Covers"><li>Tracing</li><li>LLM-as-judge</li><li>CI gates</li></ul></article>
+<article class="tile topic c-sky" data-no="2"><div class="mo"><b>No. 02 · Feb 4</b><span>Planned</span></div><h3>Agent memory and context engineering</h3><p>What goes in the context window, what gets stored, and how to measure whether recall actually helps.</p><ul aria-label="Covers"><li>Memory</li><li>Retrieval</li><li>Context budgets</li></ul></article>
+<article class="tile topic c-blush" data-no="3"><div class="mo"><b>No. 03 · Mar 4</b><span>Planned</span></div><h3>Attacking your own agents</h3><p>Prompt injection, tool poisoning and hallucinated packages. Break a working agent, then harden it.</p><ul aria-label="Covers"><li>Red-teaming</li><li>Tool safety</li><li>Guardrails</li></ul></article>
+<article class="tile topic c-lilac" data-no="4"><div class="mo"><b>No. 04 · Apr 1</b><span>Planned</span></div><h3>Agents that survive restarts</h3><p>Durable steps, approvals that wait for a human, and tool calls that run exactly once.</p><ul aria-label="Covers"><li>Durable execution</li><li>Human-in-the-loop</li><li>Retries</li></ul></article>
+<article class="tile topic c-aqua" data-no="5"><div class="mo"><b>No. 05 · May 6</b><span>Planned</span></div><h3>What your AI feature really costs</h3><p>Trace the cost of every LLM call, tie it to user behavior, and find where the money goes.</p><ul aria-label="Covers"><li>Cost tracing</li><li>Product analytics</li><li>Unit economics</li></ul></article>
+<article class="tile topic c-butter" data-no="6"><div class="mo"><b>No. 06 · Jun 3</b><span>Planned</span></div><h3>Shipping with open-weight models</h3><p>Fine-tune a small open model, serve it, and compare it honestly with the API you're paying for.</p><ul aria-label="Covers"><li>Fine-tuning</li><li>Serving</li><li>Benchmarks</li></ul></article>
 </div>
 <div class="topics-foot"><p>Topics can change as the field moves. Subscribers hear first.</p><a class="pill dark" href="#email">Get each month's invite</a></div>
 </div>
@@ -360,6 +406,105 @@ p{margin:0}
 <script>
 const ADAM="https://images.lumacdn.com/uploads/am/433879a9-bb0b-47c5-adbb-208e086266fc.jpg";
 document.querySelectorAll('[data-img="adam"]').forEach(el=>{el.src=ADAM});
+
+// ---------- sessions: edit dates and topics here ----------
+// start is 12:00 Pacific, written with its UTC offset (PST -08:00 until Mar 14 2027, PDT -07:00 after).
+const SESSIONS = [
+  {no:1, start:"2027-01-07T12:00:00-08:00", title:"Evals that catch regressions before your users do", blurb:"Turn production traces into a test suite, score answers automatically, and gate every prompt change on it."},
+  {no:2, start:"2027-02-04T12:00:00-08:00", title:"Agent memory and context engineering", blurb:"What goes in the context window, what gets stored, and how to measure whether recall actually helps."},
+  {no:3, start:"2027-03-04T12:00:00-08:00", title:"Attacking your own agents", blurb:"Prompt injection, tool poisoning and hallucinated packages. Break a working agent, then harden it."},
+  {no:4, start:"2027-04-01T12:00:00-07:00", title:"Agents that survive restarts", blurb:"Durable steps, approvals that wait for a human, and tool calls that run exactly once."},
+  {no:5, start:"2027-05-06T12:00:00-07:00", title:"What your AI feature really costs", blurb:"Trace the cost of every LLM call, tie it to user behavior, and find where the money goes."},
+  {no:6, start:"2027-06-03T12:00:00-07:00", title:"Shipping with open-weight models", blurb:"Fine-tune a small open model, serve it, and compare it honestly with the API you're paying for."},
+];
+const LENGTH_MIN = 55;
+const PAGE_URL = "https://superoptimal.github.io/ai-engineering-monthly/";
+
+// The session to show: the first one that hasn't ended yet.
+function nextSession(now){
+  return SESSIONS.find(s => new Date(s.start).getTime() + LENGTH_MIN*60e3 > now) || null;
+}
+
+const PT = {timeZone:"America/Los_Angeles"};
+const $ = id => document.getElementById(id);
+
+function renderNext(s){
+  const d = new Date(s.start);
+  $("nx-no").textContent = "Session No. " + String(s.no).padStart(2,"0");
+  $("nx-date").textContent = d.toLocaleDateString("en-US",{...PT,weekday:"long",month:"long",day:"numeric"});
+  $("nx-title").textContent = s.title;
+  $("nx-blurb").textContent = s.blurb;
+  $("tb-mon").textContent = d.toLocaleDateString("en-US",{...PT,month:"short"}).toUpperCase();
+  $("tb-day").textContent = d.toLocaleDateString("en-US",{...PT,day:"numeric"});
+  const local = d.toLocaleString(undefined,{weekday:"short",hour:"numeric",minute:"2-digit",timeZoneName:"short"});
+  const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  $("nx-local").textContent = tz === "America/Los_Angeles" ? "" : "That's " + local + " where you are.";
+  document.querySelectorAll(".topic").forEach(el => {
+    const on = Number(el.dataset.no) === s.no;
+    el.classList.toggle("next", on);
+    el.querySelector(".mo span").textContent = on ? "Next up" : (Number(el.dataset.no) < s.no ? "Done" : "Planned");
+  });
+}
+
+function noSession(){
+  $("next").querySelector(".nx-foot").hidden = true;
+  $("nx-no").textContent = "Next session";
+  $("nx-date").textContent = "Date coming soon";
+  $("nx-title").textContent = "The next topic is on its way";
+  $("nx-blurb").textContent = "Join the list and the invite comes to you as soon as it's set.";
+  $("nx-local").textContent = "";
+  document.querySelector(".tb-next").hidden = true;
+  document.querySelectorAll(".topic").forEach(el => { el.classList.remove("next"); el.querySelector(".mo span").textContent = "Done"; });
+}
+
+let current = null;
+function tick(){
+  const now = Date.now();
+  const s = nextSession(now);
+  if (!s){ current = null; noSession(); return; }
+  if (s !== current){ current = s; renderNext(s); }
+  const ms = new Date(s.start).getTime() - now;
+  const cd = $("cd");
+  if (ms <= 0){
+    cd.classList.add("live");
+    cd.querySelector(".cd-l").textContent = "Live now on Zoom";
+    return;
+  }
+  cd.classList.remove("live");
+  cd.querySelector(".cd-l").textContent = "Starts in";
+  const m = Math.floor(ms/60e3);
+  $("cd-d").textContent = Math.floor(m/1440);
+  $("cd-h").textContent = Math.floor(m%1440/60);
+  $("cd-m").textContent = m%60;
+}
+tick();
+setInterval(tick, 30e3);
+
+// Add to calendar: an .ics built in the browser.
+function icsStamp(d){ return d.toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,""); }
+$("ics").addEventListener("click", () => {
+  const s = current; if (!s) return;
+  const start = new Date(s.start), end = new Date(start.getTime() + LENGTH_MIN*60e3);
+  const esc = t => t.replace(/[\\,;]/g, m => "\\" + m);
+  const ics = [
+    "BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Superoptimal//AI Engineering Monthly//EN","CALSCALE:GREGORIAN","METHOD:PUBLISH",
+    "BEGIN:VEVENT",
+    "UID:aem-" + s.no + "@superoptimal",
+    "DTSTAMP:" + icsStamp(new Date()),
+    "DTSTART:" + icsStamp(start),
+    "DTEND:" + icsStamp(end),
+    "SUMMARY:" + esc("AI Engineering Monthly No. " + String(s.no).padStart(2,"0") + ": " + s.title),
+    "DESCRIPTION:" + esc("55 minutes, live on Zoom. Your Zoom link arrives by email: join the list at " + PAGE_URL),
+    "LOCATION:Zoom",
+    "URL:" + PAGE_URL,
+    "END:VEVENT","END:VCALENDAR"
+  ].join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([ics], {type:"text/calendar"}));
+  a.download = "ai-engineering-monthly-" + String(s.no).padStart(2,"0") + ".ics";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+});
 
 // PLACEHOLDER: set this to the mailing-list provider's endpoint. While it's empty, signups are only acknowledged on the page.
 const SIGNUP_ENDPOINT = "";
