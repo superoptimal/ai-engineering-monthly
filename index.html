@@ -520,6 +520,14 @@ html{scroll-behavior:smooth}
 .fs-badge{position:absolute;right:6px;bottom:6px;width:38px;height:38px;border-radius:10px;background:#fff;border:2px solid #fff;object-fit:contain;box-shadow:0 4px 12px rgba(0,0,0,.35)}
 .more-row{display:flex;justify-content:center;margin-top:14px}
 .more-btn{padding:12px 22px;font-size:15px;background:#fff}
+.feat-run.plain li{grid-template-columns:34px minmax(0,1fr);padding:11px 0}
+.pt-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.1);font-size:17px}
+.feat-run.plain .pt-t{font-size:16px}
+.feat-shots:not(.multi)::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.7));pointer-events:none}
+.fs-name{position:absolute;z-index:2;left:22px;right:22px;bottom:20px;display:flex;flex-direction:column;gap:4px}
+.fs-name b{font-size:24px;font-weight:700;letter-spacing:-.025em}
+.fs-name span{display:flex;align-items:center;gap:8px;font-size:14.5px;color:rgba(255,255,255,.85)}
+.fs-name img{width:22px;height:22px;border-radius:6px;background:#fff;object-fit:contain}
 /* ---- past sessions: topic grid ---- */
 .tc-foot{padding:14px 16px;gap:12px;align-items:center}
 .tc-who{gap:3px}
@@ -818,10 +826,10 @@ document.querySelectorAll('[data-img="adam"]').forEach(el=>{el.src=ADAM});
 // ---------- sessions: edit dates and topics here ----------
 // start is 1:00 PM Eastern, written with its UTC offset (EST -05:00 until Mar 14 2027, EDT -04:00 after).
 const SESSIONS = [
-  {no:1, start:"2026-12-10T13:00:00-05:00", luma:"https://luma.com/supero-t7hw", motif:"vevals", cover:["How to build","voice agents, end to end"], g:["#E0782F","#7E5CDB"], title:"How to build voice agents, end to end", blurb:"One stack, three parts: the data your voice model learns from, the evals that tell you it works, and the agent itself.", speakers:["voicescto","philbert"],
-   parts:[{who:"voicescto", t:"a balanced voice dataset", d:"including hard-to-reach data, like whispering"},
-          {who:"tba",       t:"proper evals for your voice agents"},
-          {who:"philbert",  t:"your first voice agent in 6 minutes"}]},
+  {no:1, start:"2026-12-10T13:00:00-05:00", luma:"https://luma.com/supero-t7hw", motif:"vevals", cover:["How to build","voice agents, end to end"], g:["#E0782F","#7E5CDB"], title:"How to build voice agents, end to end", blurb:"One stack, three parts: the data your voice model learns from, the evals that tell you it works, and the agent itself.", speakers:["voicescto"], hidePartSpeakers:true,
+   parts:[{who:"voicescto", t:"a balanced voice dataset", d:"including hard-to-reach data, like whispering", icon:"🎙️"},
+          {who:"tba",       t:"proper evals for your voice agents", icon:"📊"},
+          {who:"philbert",  t:"your first voice agent in 6 minutes", icon:"⚡"}]},
   {no:2, start:"2027-01-07T13:00:00-05:00", motif:"regress", cover:["How to build","evals that catch regressions"], g:["#E0604E","#6A4FB3"], title:"How to build evals that catch regressions", blurb:"Turn production traces into a test suite, score answers automatically, and gate every prompt change on it."},
   {no:3, start:"2027-02-04T13:00:00-05:00", motif:"memory", cover:["How to build","agent memory that actually helps"], g:["#4677D9","#1F9AA6"], title:"How to build agent memory that actually helps", blurb:"What goes in the context window, what gets stored, and how to measure whether recall actually helps."},
   {no:4, start:"2027-03-04T13:00:00-05:00", motif:"shield", cover:["How to build","agents that survive an attack"], g:["#A6192E","#E0782F"], title:"How to build agents that survive an attack", blurb:"Prompt injection, tool poisoning and hallucinated packages. Break a working agent, then harden it."},
@@ -906,7 +914,7 @@ function renderNext(s){
   const ppl = speakersOf(s);
   $("nx-photo").querySelectorAll(".feat-shots").forEach(i => i.remove());
   $("nx-photo").insertAdjacentHTML("afterbegin", ppl.length === 1
-    ? `<div class="feat-shots"><img src="${pic(ppl[0].img)}" alt="${ppl[0].name}"></div>`
+    ? `<div class="feat-shots"><img src="${pic(ppl[0].img)}" alt="${ppl[0].name}"><div class="fs-name"><b>${ppl[0].name}</b><span>${ppl[0].logo ? `<img src="${logoSrc(ppl[0].logo)}" alt="">` : ""}${ppl[0].role}</span></div></div>`
     : `<div class="feat-shots multi">${ppl.map(p => `<span class="fs-p">${pic(p.img) ? `<img src="${pic(p.img)}" alt="${p.name}">` : `<span class="fs-logo">${p.logo ? `<img src="${logoSrc(p.logo)}" alt="">` : initials(p.name)}</span>`}${p.logo && pic(p.img) ? `<img class="fs-badge" src="${logoSrc(p.logo)}" alt="">` : ""}</span>`).join("")}</div>`);
   const et = d.toLocaleTimeString("en-US",{timeZone:"America/New_York",hour:"numeric",minute:"2-digit"});
   const pt = d.toLocaleTimeString("en-US",{timeZone:"America/Los_Angeles",hour:"numeric",minute:"2-digit"});
@@ -920,6 +928,11 @@ function renderNext(s){
   const run = document.querySelector(".feat-run");
   if (!run.dataset.default) run.dataset.default = run.innerHTML;
   run.classList.toggle("parts", !!s.parts);
+  if (s.parts && s.hidePartSpeakers) {
+    run.dataset.default = run.dataset.default || run.innerHTML;
+    run.classList.add("parts","plain");
+    run.innerHTML = s.parts.map(x => `<li><span class="pt-icon" aria-hidden="true">${x.icon || "•"}</span><span class="pt-main"><span class="pt-t">How to build <b>${x.t}</b>${x.d ? `<em>, ${x.d}</em>` : ""}</span></span></li>`).join("");
+  } else
   run.innerHTML = s.parts ? s.parts.map((x,i) => { const p = SPEAKERS[x.who]; const face = p.tba ? `<span class="ini tba" aria-hidden="true">?</span>` : pic(p.img) ? `<img src="${pic(p.img)}" alt="">` : p.logo ? `<span class="ini" style="--c:#fff"><img src="${logoSrc(p.logo)}" alt="" style="width:26px;height:26px;border-radius:6px"></span>` : `<span class="ini" style="--c:${hue(p.name)}">${initials(p.name)}</span>`; return `<li><span class="pt-face">${face}${p.logo && pic(p.img) ? `<img class="pt-logo" src="${logoSrc(p.logo)}" alt="">` : ""}</span><span class="pt-main"><span class="pt-t">How to build <b>${x.t}</b>${x.d ? `<em>, ${x.d}</em>` : ""}</span><small>${p.tba ? p.name : `${p.name} · ${p.role.split(", ").pop()}`}</small></span></li>`; }).join("") : run.dataset.default;
   $("nx-ppl").hidden = !!s.parts;
   $("nx-ppl").innerHTML = people({people:ppl}).replace(/^<div class="wc-ppl">|<\/div>$/g, "");
