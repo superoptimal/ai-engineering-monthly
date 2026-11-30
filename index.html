@@ -704,7 +704,7 @@ section[id],#next{scroll-margin-top:118px}
 <article class="feat-card" id="feat">
 <div class="feat-photo" id="nx-photo"><span class="pc-tag"><span class="zm"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6.5" width="13" height="11" rx="3"/><path d="M16 10.2l5-3v9.6l-5-3z"/></svg></span>Live on Zoom</span></div>
 <div class="feat-body">
-<div class="wc-kick"><span class="wc-flag">Next session</span><span><span id="nx-no">No. 01</span> · <span id="nx-date">Thursday, December 10</span> · <span id="nx-time">1:00 PM ET</span></span></div>
+<div class="wc-kick"><span class="wc-flag">Next session</span><span><span id="nx-date">Thursday, December 10</span> · <span id="nx-time">1:00 PM ET</span></span></div>
 <h2 class="wc-head" id="nx-title">Evals that catch regressions</h2>
 <p class="feat-blurb" id="nx-blurb"></p>
 <div class="feat-grid">
@@ -866,7 +866,6 @@ const $ = id => document.getElementById(id);
 
 function renderNext(s){
   const d = new Date(s.start);
-  $("nx-no").textContent = "No. " + pad(s.no);
   $("nx-date").textContent = d.toLocaleDateString("en-US",{...PT,weekday:"long",month:"long",day:"numeric"});
   $("nx-title").innerHTML = `${s.cover[0]} <span class="grad">${s.cover[1]}</span>`;
   $("nx-blurb").textContent = s.blurb;
@@ -1027,7 +1026,6 @@ document.addEventListener("click", e => {
 
 function noSession(){
   $("next").querySelector(".nx-foot").hidden = true; $("cd").hidden = true;
-  $("nx-no").textContent = "Next session";
   $("nx-date").textContent = "Date coming soon";
   $("nx-title").textContent = "The next topic is on its way";
   $("nx-ppl").innerHTML = "";
@@ -1085,7 +1083,7 @@ function downloadIcs(s){
     "DTSTAMP:" + icsStamp(new Date()),
     "DTSTART:" + icsStamp(start),
     "DTEND:" + icsStamp(end),
-    "SUMMARY:" + esc("AI Engineering Monthly No. " + String(s.no).padStart(2,"0") + ": " + s.title),
+    "SUMMARY:" + esc("AI Engineering Monthly: " + s.title),
     "DESCRIPTION:" + esc("55 minutes, live on Zoom. Your Zoom link arrives by email: join the list at " + PAGE_URL),
     "LOCATION:Zoom",
     "URL:" + PAGE_URL,
