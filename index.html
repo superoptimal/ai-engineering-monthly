@@ -176,17 +176,27 @@ html{scroll-behavior:smooth}
 
 
 
-/* past sessions: same card, real Luma cover */
-.s-card.past{opacity:1}
-.cv-photo{width:100%;height:100%;object-fit:cover;display:block}
-.when .ip{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--ink)}
-.when .ip i{width:7px;height:7px;border-radius:50%;background:#2FB36B}
-.pic .where{position:absolute;left:12px;bottom:12px;display:inline-flex;align-items:center;gap:6px;background:rgba(17,17,20,.82);color:#fff;font-size:12.5px;font-weight:700;border-radius:999px;padding:5px 11px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.pic .where i{width:7px;height:7px;border-radius:50%;background:#7CE3A1}
-.nextchip.past{color:var(--muted);background:var(--page)}
-.sp .ini{width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:13px;font-weight:800;color:#fff;background:var(--c,#16274D);letter-spacing:.02em}
+/* session filters + past-talk covers */
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:2px 2px 14px}
+.filters button{border:0;cursor:pointer;background:rgba(255,255,255,.7);border-radius:999px;padding:9px 16px;font-size:14.5px;font-weight:600;color:var(--body)}
+.filters button span{color:var(--soft);font-weight:700;margin-left:2px}
+.filters button:hover{background:#fff}
+.filters button[aria-selected="true"]{background:var(--ink);color:#fff}
+.filters button[aria-selected="true"] span{color:rgba(255,255,255,.6)}
+.more-row{display:flex;justify-content:center;margin-top:14px}
+.cv.photo{background:var(--img) center/cover no-repeat,#0F1116}
+.cv.photo::after{background-image:none}
+.cv.photo::before{content:"";position:absolute;inset:0;z-index:0;-webkit-backdrop-filter:blur(2.4cqw) saturate(1.15);backdrop-filter:blur(2.4cqw) saturate(1.15);background:linear-gradient(180deg,rgba(8,10,16,.72) 0%,rgba(8,10,16,.5) 38%,rgba(8,10,16,.86) 62%,rgba(8,10,16,.96) 100%)}
+.cv-ini{display:grid;place-items:center;width:var(--fs,42cqw);height:var(--fs,42cqw);border-radius:50%;background:var(--c,#16274D);color:#fff;font-size:calc(var(--fs,42cqw)*.36);font-weight:800;letter-spacing:-.02em;border:1.6cqw solid rgba(255,255,255,.95);box-shadow:0 3cqw 9cqw rgba(0,0,0,.5);margin-left:-11cqw}
+.cv-ini:first-child{margin-left:0}
+.cv-zoom.irl{padding-left:2.6cqw}
+.cv-zoom.irl i{width:2.2cqw;height:2.2cqw;border-radius:50%;background:#7CE3A1}
+.s-card.past-talk .nextchip{color:var(--muted);background:var(--page)}
+.sp .ini{width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:13px;font-weight:800;color:#fff;background:var(--c,#16274D)}
 .s-card .more-link{font-size:13.5px;font-weight:700;text-decoration:none}
 .s-card .more-link:hover{text-decoration:underline;text-underline-offset:3px}
+.when .ip{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--ink)}
+.when .ip i{width:7px;height:7px;border-radius:50%;background:#2FB36B}
 
 /* upcoming topics */
 .sec{padding-block:56px 0}
@@ -341,8 +351,7 @@ section[id],#next{scroll-margin-top:118px}
 <nav class="tb-nav" aria-label="Sections">
 <a href="#rooms">Photos</a>
 <a href="#next">Next session</a>
-<a href="#topics">Topics</a>
-<a href="#past">Past sessions</a>
+<a href="#topics">Sessions</a>
 <a href="#proof">Community</a>
 <a href="#faq">FAQ</a>
 </nav>
@@ -423,28 +432,23 @@ section[id],#next{scroll-margin-top:118px}
 
 <section class="sec" id="topics" aria-labelledby="t-h">
 <div class="sec-head">
-<span class="label">Upcoming topics</span>
+<span class="label">Sessions</span>
 <h2 id="t-h">One problem a month, built end to end.</h2>
-<p>Each session takes one thing teams struggle with in production AI and works through it live. You can follow along in your own editor.</p>
+<p>Each session takes one thing teams struggle with in production AI and works through it live. Upcoming sessions are on Zoom; past talks are from our in-person evenings in Seattle, San Francisco, Barcelona and Chicago.</p>
 </div>
 <div class="frame">
-<!-- Session cards: rendered from SESSIONS in the script at the bottom -->
+<!-- Session cards: rendered from SESSIONS and PAST_TALKS in the script at the bottom -->
+<div class="filters" role="tablist" aria-label="Show sessions">
+<button type="button" role="tab" data-f="all" aria-selected="true">All <span id="n-all"></span></button>
+<button type="button" role="tab" data-f="upcoming" aria-selected="false">Upcoming <span id="n-up"></span></button>
+<button type="button" role="tab" data-f="past" aria-selected="false">Past talks <span id="n-past"></span></button>
+</div>
 <div class="cards" id="cards"></div>
+<div class="more-row"><button class="pill ghost" type="button" id="more" hidden>Show more</button></div>
 <div class="topics-foot"><p>Topics can change as the field moves. Subscribers hear first.</p><a class="pill dark" href="#email">Get each month's invite</a></div>
 </div>
 </section>
 
-<section class="sec" id="past" aria-labelledby="ps-h">
-<div class="sec-head">
-<span class="label">Past sessions · in person</span>
-<h2 id="ps-h">Where we've been so far.</h2>
-<p>Before going online, we ran these evenings in person: real rooms, with speakers from the teams building this stuff. Details are from each event's Luma page.</p>
-</div>
-<div class="frame">
-<!-- Past sessions: rendered from PAST in the script at the bottom -->
-<div class="cards" id="past-cards"></div>
-</div>
-</section>
 
 <section class="frame" id="proof" aria-labelledby="p-h">
 <div class="bento proof">
@@ -506,9 +510,58 @@ const SESSIONS = [
 const LENGTH_MIN = 55;
 
 // Speakers: add guests here, then list them on a session as speakers:["adam","guest-key"].
+// img:null shows initials until a photo is added.
 const SPEAKERS = {
-  adam: {name:"Adam Boaz Becker", role:"Founder, CEO of Superoptimal", img:"https://images.lumacdn.com/uploads/am/433879a9-bb0b-47c5-adbb-208e086266fc.jpg"},
+  adam:      {name:"Adam Boaz Becker", role:"Founder, CEO of Superoptimal", img:"https://images.lumacdn.com/uploads/am/433879a9-bb0b-47c5-adbb-208e086266fc.jpg"},
+  newcomb:   {name:"Danny Newcomb", role:"Incantio", img:null},
+  kanungo:   {name:"Neil Kanungo", role:"Qdrant", img:null},
+  bwang:     {name:"Bryan Wang", role:"Adobe Research", img:null},
+  dorr:      {name:"Benjamin Dorr", role:"WellSaid", img:null},
+  gauntt:    {name:"John Gauntt", role:"Seattle AI Film Festival", img:null},
+  wma:       {name:"Wenchi Ma", role:"Staff Scientist, Walmart Global Tech", img:null},
+  tam:       {name:"Joe Tam", role:"Cofounder & CTO, Upriver", img:null},
+  kupchanko: {name:"John Kupchanko", role:"Qdrant", img:null},
+  wajjala:   {name:"Harish Wajjala", role:"Principal ML Engineer, Roblox", img:null},
+  vittorio:  {name:"Caroline di Vittorio", role:"LangChain", img:null},
+  meyer:     {name:"Joe Meyer", role:"Senior AI/ML Applied Scientist, SAP", img:null},
+  lounaci:   {name:"Mouloud Lounaci", role:"Vista", img:null},
+  medeiros:  {name:"Jose Medeiros", role:"OLX", img:null},
+  szyszka:   {name:"Ewa Szyszka", role:"Qdrant", img:"https://images.lumacdn.com/avatars/yp/95bd88cd-79b6-48dc-9ecb-88d0e3207468"},
+  bertelli:  {name:"Clelia Bertelli", role:"Qdrant", img:null},
+  vaibhav:   {name:"Vaibhav", role:"BAML", img:null},
+  neilq:     {name:"Neil", role:"Qdrant", img:null},
+  arize:     {name:"Arize", role:"Speakers from the Arize team", img:null},
+  qdrant:    {name:"Qdrant", role:"Engineers from Qdrant", img:null},
 };
+
+// ---------- past talks, one card per talk (from each event's Luma page) ----------
+const EVENTS = {
+  media:    {name:"Engineering the Future of Media", city:"Seattle", date:"2026-11-18", img:"img/past/seattle-media.jpg", url:"https://luma.com/zzs80ht1"},
+  mm:       {name:"Multimodal Engineering Night", city:"San Francisco", date:"2026-10-22", img:"img/past/sf-multimodal.jpg", url:"https://luma.com/a8sc4fa8"},
+  bcn:      {name:"Personalization at Agent Scale", city:"Barcelona", date:"2026-10-01", img:"img/past/barcelona-personalization.jpg", url:"https://luma.com/xpfemx2v"},
+  ecom:     {name:"Engineering for eCommerce Search", city:"Seattle", date:"2026-09-16", img:"img/past/seattle-ecommerce-search.jpg", url:"https://luma.com/19mw3lea"},
+  chi:      {name:"Building AI Agents You Can Trust", city:"Chicago", date:"2026-09-15", img:"img/past/chicago-trustworthy-agents.jpg", url:"https://luma.com/p6nyjn29"},
+};
+const PAST_TALKS = [
+  {ev:"media", speakers:["newcomb"],  cover:["Finding the","right track"],      title:"Finding the Right Track: AI-Powered Music Discovery"},
+  {ev:"media", speakers:["kanungo"],  cover:["Your perfect","band"],            title:"Your Perfect Band: Auditory AI Discovery and Search"},
+  {ev:"media", speakers:["bwang"],    cover:["Creators","in control"],          title:"Creators in Control: Generative AI Tools for Video and Sound"},
+  {ev:"media", speakers:["dorr"],     cover:["Samples vs.","synthesizers"],     title:"Samples vs. Synthesizers: AI Voice and Commercial Rights"},
+  {ev:"media", speakers:["gauntt"],   cover:["When everyone","is a director"],  title:"When Everyone Is a Director: Cinematic Media and Its Impact"},
+  {ev:"mm",    speakers:["wma"],      cover:["From pixels","to actions"],       title:"From Pixels to Actions: Efficient VLM Development"},
+  {ev:"mm",    speakers:["tam"],      cover:["Detecting TikTok","trends at scale"], title:"Detecting TikTok Trends at Scale"},
+  {ev:"mm",    speakers:["kupchanko"],cover:["Beating video games","with vector search"], title:"Beating Video Games with Vector Search"},
+  {ev:"mm",    speakers:["wajjala"],  cover:["3D worlds without","rendering them"], title:"Understanding 3D Worlds Without Rendering Them"},
+  {ev:"mm",    speakers:["vittorio"], cover:["Evaluating","voice agents"],      title:"Evaluating Voice Agents"},
+  {ev:"mm",    speakers:["meyer"],    cover:["Multimodal models","for databases"], title:"Multimodal Models for Databases"},
+  {ev:"bcn",   speakers:["lounaci"],  cover:["From embeddings to","personalization"], title:"From Embeddings to Personalization at Scale"},
+  {ev:"bcn",   speakers:["medeiros"], cover:["A unified","embeddings platform"], title:"Building a Unified Embeddings Platform at OLX"},
+  {ev:"bcn",   speakers:["szyszka","bertelli"], cover:["Multilingual RAG","with hyperbolic embeddings"], title:"Multilingual RAG with Hyperbolic Embeddings"},
+  {ev:"ecom",  speakers:["vaibhav"],  cover:["Your users are","now developers"], title:"Your Users Are Now Developers"},
+  {ev:"ecom",  speakers:["neilq"],    cover:["From relevance","to revenue"],    title:"From Relevance to Revenue (workshop)"},
+  {ev:"chi",   speakers:["arize"],    cover:["Evals","in practice"],            title:"Evals in Practice"},
+  {ev:"chi",   speakers:["qdrant"],   cover:["The reliability","lab"],          title:"The Reliability Lab (workshop)"},
+];
 const speakersOf = s => (s.speakers || ["adam"]).map(k => SPEAKERS[k]).filter(Boolean);
 const PAGE_URL = "https://superoptimal.github.io/ai-engineering-monthly/";
 
@@ -536,19 +589,66 @@ function renderNext(s){
 const CAM = '<span class="zm"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6.5" width="13" height="11" rx="3"/><path d="M16 10.2l5-3v9.6l-5-3z"/></svg></span>';
 const CAL = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>';
 const pad = n => String(n).padStart(2,"0");
-function cover(s){
-  const d = new Date(s.start);
-  const meta = "ZOOM<i></i>" + d.toLocaleDateString("en-US",{...PT,weekday:"short",month:"short",day:"numeric"}).toUpperCase() + "<i></i>12:00 PT";
-  return `<div class="cv" style="--g1:${s.g[0]};--g2:${s.g[1]}"><span class="cv-no" aria-hidden="true">${pad(s.no)}</span><div class="cv-top"><span class="cv-mk">S</span><span class="cv-logo">The Superoptimal</span><span class="cv-zoom">${CAM}ONLINE</span></div><div class="cv-faces n${Math.min(speakersOf(s).length,3)}">${speakersOf(s).map(p => `<img src="${p.img}" alt="">`).join("")}</div><div class="cv-bot"><div class="cv-kick">AI Engineering Monthly · No. ${pad(s.no)}</div><div class="cv-title">${s.cover[0]}<br><span class="grad">${s.cover[1]}</span></div><div class="cv-meta">${meta}</div></div></div>`;
+const INI_COLORS = ["#A6192E","#16274D","#2F8F83","#6A4FB3","#C9782B","#2F6FDB"];
+const initials = n => n.split(/\s+/).filter(Boolean).slice(0,2).map(w => w[0]).join("").toUpperCase();
+const hue = n => INI_COLORS[[...n].reduce((a,c) => a + c.charCodeAt(0), 0) % INI_COLORS.length];
+const face = p => p.img ? `<img src="${p.img}" alt="">` : `<span class="cv-ini" style="--c:${hue(p.name)}" aria-hidden="true">${initials(p.name)}</span>`;
+const dot = p => p.img ? `<img src="${p.img}" alt="">` : `<span class="ini" style="--c:${hue(p.name)}" aria-hidden="true">${initials(p.name)}</span>`;
+const fmtDay = (d, o) => d.toLocaleDateString("en-US", o);
+
+// One list of everything: monthly online sessions and past in-person talks.
+function allItems(){
+  const online = SESSIONS.map(s => ({kind:"online", s, at:new Date(s.start), end:new Date(s.start).getTime() + LENGTH_MIN*60e3, people:speakersOf(s)}));
+  const irl = PAST_TALKS.map(t => { const e = EVENTS[t.ev]; const at = new Date(e.date + "T12:00:00Z"); return {kind:"irl", t, e, at, end:at.getTime(), people:t.speakers.map(k => SPEAKERS[k]).filter(Boolean)}; });
+  return [...online, ...irl];
 }
-function renderCards(nextNo){
-  $("cards").innerHTML = SESSIONS.map(s => {
-    const d = new Date(s.start);
+
+function cover(it){
+  const n = Math.min(it.people.length, 3);
+  const faces = `<div class="cv-faces n${n}">${it.people.map(face).join("")}</div>`;
+  if (it.kind === "online"){
+    const s = it.s;
+    const meta = "ZOOM<i></i>" + fmtDay(it.at,{...PT,weekday:"short",month:"short",day:"numeric"}).toUpperCase() + "<i></i>12:00 PT";
+    return `<div class="cv" style="--g1:${s.g[0]};--g2:${s.g[1]}"><div class="cv-top"><span class="cv-mk">S</span><span class="cv-logo">The Superoptimal</span><span class="cv-zoom">${CAM}ONLINE</span></div>${faces}<div class="cv-bot"><div class="cv-kick">AI Engineering Monthly · No. ${pad(s.no)}</div><div class="cv-title">${s.cover[0]}<br><span class="grad">${s.cover[1]}</span></div><div class="cv-meta">${meta}</div></div></div>`;
+  }
+  const {t, e} = it;
+  const meta = e.city.toUpperCase() + "<i></i>" + fmtDay(it.at,{timeZone:"UTC",month:"short",day:"numeric",year:"numeric"}).toUpperCase();
+  return `<div class="cv photo" style="--img:url('${e.img}')"><div class="cv-top"><span class="cv-mk">S</span><span class="cv-logo">The Superoptimal</span><span class="cv-zoom irl"><i></i>IN PERSON</span></div>${faces}<div class="cv-bot"><div class="cv-kick">${it.people.map(p => p.name).join(" & ")}</div><div class="cv-title">${t.cover[0]}<br><span class="grad">${t.cover[1]}</span></div><div class="cv-meta">${meta}</div></div></div>`;
+}
+
+function card(it, nextNo){
+  const spk = `<div class="spk">${it.people.map(p => `<span class="sp">${dot(p)}<span><b>${p.name}</b><small>${p.role}</small></span></span>`).join("")}</div>`;
+  if (it.kind === "online"){
+    const s = it.s;
     const state = nextNo == null || s.no < nextNo ? "done" : s.no === nextNo ? "next" : "";
-    const chip = state === "next" ? '<span class="nextchip">Next up</span>' : state === "done" ? '<span class="nextchip done">Done</span>' : "";
-    return `<article class="s-card ${state}" aria-label="Session ${s.no}: ${s.title}"><div class="pic">${cover(s)}</div><div class="body">${chip}<h4>${s.title}</h4><div class="when">${d.toLocaleDateString("en-US",{...PT,weekday:"short",month:"short",day:"numeric"})} · 12:00 PT · 55 min on Zoom</div><p class="blurb">${s.blurb}</p><div class="spk">${speakersOf(s).map(p => `<span class="sp"><img src="${p.img}" alt=""><span><b>${p.name}</b><small>${p.role}</small></span></span>`).join("")}</div><div class="acts"><button class="pill ghost" type="button" data-ics="${s.no}">${CAL}Add to calendar</button></div></div></article>`;
-  }).join("");
+    const chip = state === "next" ? '<span class="nextchip">Next up</span>' : state === "done" ? '<span class="nextchip done">Done</span>' : '<span class="nextchip">Upcoming</span>';
+    return `<article class="s-card ${state}" aria-label="Session ${s.no}: ${s.title}"><div class="pic">${cover(it)}</div><div class="body">${chip}<h4>${s.title}</h4><div class="when">${fmtDay(it.at,{...PT,weekday:"short",month:"short",day:"numeric"})} · 12:00 PT · 55 min on Zoom</div><p class="blurb">${s.blurb}</p>${spk}<div class="acts"><button class="pill ghost" type="button" data-ics="${s.no}">${CAL}Add to calendar</button></div></div></article>`;
+  }
+  const {t, e} = it;
+  return `<article class="s-card past-talk" aria-label="Past talk: ${t.title}"><div class="pic">${cover(it)}</div><div class="body"><span class="nextchip">Past talk · ${fmtDay(it.at,{timeZone:"UTC",month:"short",day:"numeric",year:"numeric"})}</span><h4>${t.title}</h4><div class="when"><span class="ip"><i></i>In person</span> · ${e.city} · at ${e.name}</div>${spk}<div class="acts"><a class="more-link" href="${e.url}" target="_blank" rel="noopener">See the event on Luma →</a></div></div></article>`;
 }
+
+let filter = "all", limit = 9, lastNext = null;
+function renderCards(nextNo){
+  lastNext = nextNo;
+  const now = Date.now();
+  const items = allItems();
+  const up = items.filter(i => i.end > now).sort((a,b) => a.at - b.at);
+  const past = items.filter(i => i.end <= now).sort((a,b) => b.at - a.at);
+  $("n-all").textContent = items.length; $("n-up").textContent = up.length; $("n-past").textContent = past.length;
+  // "All": the next session first, then past talks beside it, then the later upcoming sessions.
+  const list = filter === "upcoming" ? up : filter === "past" ? past : [...up.slice(0,1), ...past, ...up.slice(1)];
+  $("cards").innerHTML = list.slice(0, limit).map(i => card(i, nextNo)).join("");
+  const more = $("more");
+  more.hidden = list.length <= limit;
+  more.textContent = `Show all ${list.length}`;
+}
+document.querySelectorAll(".filters button").forEach(b => b.addEventListener("click", () => {
+  filter = b.dataset.f; limit = 9;
+  document.querySelectorAll(".filters button").forEach(x => x.setAttribute("aria-selected", x === b ? "true" : "false"));
+  renderCards(lastNext);
+}));
+$("more").addEventListener("click", () => { limit = Infinity; renderCards(lastNext); });
 renderCards(null);
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-ics]");
@@ -588,30 +688,6 @@ function tick(){
 tick();
 setInterval(tick, 30e3);
 
-// ---------- past in-person sessions (from each event's Luma page) ----------
-const PAST = [
-  {title:"Engineering the Future of Media", city:"Seattle", date:"2026-11-18", tz:"America/Los_Angeles", img:"img/past/seattle-media.jpg", url:"https://luma.com/zzs80ht1",
-   speakers:[["Danny Newcomb","Incantio"],["Neil Kanungo","Qdrant"],["Bryan Wang","Adobe"],["Benjamin Dorr","WellSaid"],["John Gauntt","Seattle AI Film Festival"]]},
-  {title:"Multimodal Engineering Night", city:"San Francisco", date:"2026-10-22", img:"img/past/sf-multimodal.jpg", url:"https://luma.com/a8sc4fa8",
-   speakers:[["Wenchi Ma","Walmart Global Tech"],["Joe Tam","Upriver"],["Harish Wajjala","Roblox"],["Joe Meyer","SAP"],["Caroline di Vittorio","LangChain"],["John Kupchanko","Qdrant"]]},
-  {title:"Personalization at Agent Scale", city:"Barcelona", date:"2026-10-01", img:"img/past/barcelona-personalization.jpg", url:"https://luma.com/xpfemx2v",
-   speakers:[["Mouloud Lounaci","Vista"],["Jose Medeiros","OLX"],["Ewa Szyszka","Qdrant"],["Clelia Bertelli","Qdrant"]]},
-  {title:"Engineering for eCommerce Search", city:"Seattle", date:"2026-09-16", img:"img/past/seattle-ecommerce-search.jpg", url:"https://luma.com/19mw3lea",
-   speakers:[["Vaibhav","BAML"],["Neil","Qdrant"]]},
-  {title:"Building AI Agents You Can Trust", city:"Chicago", date:"2026-09-15", img:"img/past/chicago-trustworthy-agents.jpg", url:"https://luma.com/p6nyjn29",
-   speakers:[["Arize","Evals talk"],["Qdrant","Reliability lab"]]},
-];
-const INI_COLORS = ["#A6192E","#16274D","#2F8F83","#6A4FB3","#C9782B","#2F6FDB"];
-const initials = n => n.split(/\s+/).filter(Boolean).slice(0,2).map(w => w[0]).join("").toUpperCase();
-function pastCard(e, i){
-  const d = new Date(e.date + "T12:00:00Z");
-  const when = d.toLocaleDateString("en-US",{timeZone:"UTC",weekday:"short",month:"short",day:"numeric",year:"numeric"});
-  const shown = e.speakers.slice(0,3), extra = e.speakers.length - shown.length;
-  const spk = shown.map(([n,co],k) => `<span class="sp"><span class="ini" style="--c:${INI_COLORS[(i+k)%INI_COLORS.length]}" aria-hidden="true">${initials(n)}</span><span><b>${n}</b><small>${co}</small></span></span>`).join("")
-    + (extra > 0 ? `<span class="sp"><small style="display:block">+ ${extra} more speaker${extra>1?"s":""}</small></span>` : "");
-  return `<article class="s-card past"><div class="pic"><img class="cv-photo" src="${e.img}" alt="${e.title}, ${e.city}" loading="lazy"></div><div class="body"><span class="nextchip past">Past · ${when}</span><h4>${e.title}</h4><div class="when"><span class="ip"><i></i>In person</span> · ${e.city} · ${e.speakers.length} ${e.speakers.length===1?"speaker":"speakers"}</div><div class="spk">${spk}</div><div class="acts"><a class="more-link" href="${e.url}" target="_blank" rel="noopener">See the event on Luma →</a></div></div></article>`;
-}
-$("past-cards").innerHTML = PAST.map(pastCard).join("");
 
 // Toolbar: highlight the section in view.
 const navLinks = [...document.querySelectorAll(".tb-nav a")];
