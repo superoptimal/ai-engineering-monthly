@@ -176,6 +176,18 @@ html{scroll-behavior:smooth}
 
 
 
+/* past sessions: same card, real Luma cover */
+.s-card.past{opacity:1}
+.cv-photo{width:100%;height:100%;object-fit:cover;display:block}
+.when .ip{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--ink)}
+.when .ip i{width:7px;height:7px;border-radius:50%;background:#2FB36B}
+.pic .where{position:absolute;left:12px;bottom:12px;display:inline-flex;align-items:center;gap:6px;background:rgba(17,17,20,.82);color:#fff;font-size:12.5px;font-weight:700;border-radius:999px;padding:5px 11px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.pic .where i{width:7px;height:7px;border-radius:50%;background:#7CE3A1}
+.nextchip.past{color:var(--muted);background:var(--page)}
+.sp .ini{width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:13px;font-weight:800;color:#fff;background:var(--c,#16274D);letter-spacing:.02em}
+.s-card .more-link{font-size:13.5px;font-weight:700;text-decoration:none}
+.s-card .more-link:hover{text-decoration:underline;text-underline-offset:3px}
+
 /* upcoming topics */
 .sec{padding-block:56px 0}
 .sec-head{max-width:760px;margin:0 0 26px}
@@ -304,7 +316,7 @@ html{scroll-behavior:smooth}
 .s-card h4{font-size:18px}
 .s-card .when,.s-card .blurb{font-size:13px}
 .s-card .blurb{display:none}
-.sp img{width:28px;height:28px}
+.sp img,.sp .ini{width:28px;height:28px;font-size:11px}
 .sp small{display:none}
 .sp b{font-size:12.5px}
 .s-card .body{padding:10px 12px 12px}
@@ -330,6 +342,7 @@ section[id],#next{scroll-margin-top:118px}
 <a href="#rooms">Photos</a>
 <a href="#next">Next session</a>
 <a href="#topics">Topics</a>
+<a href="#past">Past sessions</a>
 <a href="#proof">Community</a>
 <a href="#faq">FAQ</a>
 </nav>
@@ -418,6 +431,18 @@ section[id],#next{scroll-margin-top:118px}
 <!-- Session cards: rendered from SESSIONS in the script at the bottom -->
 <div class="cards" id="cards"></div>
 <div class="topics-foot"><p>Topics can change as the field moves. Subscribers hear first.</p><a class="pill dark" href="#email">Get each month's invite</a></div>
+</div>
+</section>
+
+<section class="sec" id="past" aria-labelledby="ps-h">
+<div class="sec-head">
+<span class="label">Past sessions · in person</span>
+<h2 id="ps-h">Where we've been so far.</h2>
+<p>Before going online, we ran these evenings in person: real rooms, with speakers from the teams building this stuff. Details are from each event's Luma page.</p>
+</div>
+<div class="frame">
+<!-- Past sessions: rendered from PAST in the script at the bottom -->
+<div class="cards" id="past-cards"></div>
 </div>
 </section>
 
@@ -562,6 +587,31 @@ function tick(){
 }
 tick();
 setInterval(tick, 30e3);
+
+// ---------- past in-person sessions (from each event's Luma page) ----------
+const PAST = [
+  {title:"Engineering the Future of Media", city:"Seattle", date:"2026-11-18", tz:"America/Los_Angeles", img:"img/past/seattle-media.jpg", url:"https://luma.com/zzs80ht1",
+   speakers:[["Danny Newcomb","Incantio"],["Neil Kanungo","Qdrant"],["Bryan Wang","Adobe"],["Benjamin Dorr","WellSaid"],["John Gauntt","Seattle AI Film Festival"]]},
+  {title:"Multimodal Engineering Night", city:"San Francisco", date:"2026-10-22", img:"img/past/sf-multimodal.jpg", url:"https://luma.com/a8sc4fa8",
+   speakers:[["Wenchi Ma","Walmart Global Tech"],["Joe Tam","Upriver"],["Harish Wajjala","Roblox"],["Joe Meyer","SAP"],["Caroline di Vittorio","LangChain"],["John Kupchanko","Qdrant"]]},
+  {title:"Personalization at Agent Scale", city:"Barcelona", date:"2026-10-01", img:"img/past/barcelona-personalization.jpg", url:"https://luma.com/xpfemx2v",
+   speakers:[["Mouloud Lounaci","Vista"],["Jose Medeiros","OLX"],["Ewa Szyszka","Qdrant"],["Clelia Bertelli","Qdrant"]]},
+  {title:"Engineering for eCommerce Search", city:"Seattle", date:"2026-09-16", img:"img/past/seattle-ecommerce-search.jpg", url:"https://luma.com/19mw3lea",
+   speakers:[["Vaibhav","BAML"],["Neil","Qdrant"]]},
+  {title:"Building AI Agents You Can Trust", city:"Chicago", date:"2026-09-15", img:"img/past/chicago-trustworthy-agents.jpg", url:"https://luma.com/p6nyjn29",
+   speakers:[["Arize","Evals talk"],["Qdrant","Reliability lab"]]},
+];
+const INI_COLORS = ["#A6192E","#16274D","#2F8F83","#6A4FB3","#C9782B","#2F6FDB"];
+const initials = n => n.split(/\s+/).filter(Boolean).slice(0,2).map(w => w[0]).join("").toUpperCase();
+function pastCard(e, i){
+  const d = new Date(e.date + "T12:00:00Z");
+  const when = d.toLocaleDateString("en-US",{timeZone:"UTC",weekday:"short",month:"short",day:"numeric",year:"numeric"});
+  const shown = e.speakers.slice(0,3), extra = e.speakers.length - shown.length;
+  const spk = shown.map(([n,co],k) => `<span class="sp"><span class="ini" style="--c:${INI_COLORS[(i+k)%INI_COLORS.length]}" aria-hidden="true">${initials(n)}</span><span><b>${n}</b><small>${co}</small></span></span>`).join("")
+    + (extra > 0 ? `<span class="sp"><small style="display:block">+ ${extra} more speaker${extra>1?"s":""}</small></span>` : "");
+  return `<article class="s-card past"><div class="pic"><img class="cv-photo" src="${e.img}" alt="${e.title}, ${e.city}" loading="lazy"></div><div class="body"><span class="nextchip past">Past · ${when}</span><h4>${e.title}</h4><div class="when"><span class="ip"><i></i>In person</span> · ${e.city} · ${e.speakers.length} ${e.speakers.length===1?"speaker":"speakers"}</div><div class="spk">${spk}</div><div class="acts"><a class="more-link" href="${e.url}" target="_blank" rel="noopener">See the event on Luma →</a></div></div></article>`;
+}
+$("past-cards").innerHTML = PAST.map(pastCard).join("");
 
 // Toolbar: highlight the section in view.
 const navLinks = [...document.querySelectorAll(".tb-nav a")];
