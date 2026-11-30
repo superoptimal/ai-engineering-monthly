@@ -394,6 +394,9 @@ html{scroll-behavior:smooth}
 .s-card.wc.done{opacity:.55}
 .s-card.wc:hover .pc-shots img{filter:none;transform:scale(1.03)}
 @media (max-width:640px){
+.feat-shots.multi .fs-p{width:96px;height:96px}
+.feat-shots.multi .fs-p>img:first-child,.fs-logo{width:96px!important;height:96px!important}
+.fs-logo img{width:46px;height:46px}
 .tgrid{grid-template-columns:1fr}
 .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
 .tc-top{min-height:0}
@@ -438,8 +441,8 @@ html{scroll-behavior:smooth}
 .feat{margin-top:14px}
 .feat-card{display:flex;min-height:460px;border-radius:32px;overflow:hidden;background:#0F1116;color:#fff;box-shadow:0 30px 60px -30px rgba(20,10,30,.55)}
 .feat-photo{position:relative;flex:0 0 38%;background:#111;overflow:hidden}
-.feat-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%;filter:grayscale(1) contrast(1.06);transition:filter .5s ease}
-.feat-card:hover .feat-photo img{filter:none}
+.feat-photo .feat-shots:not(.multi)>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%;filter:grayscale(1) contrast(1.06);transition:filter .5s ease}
+.feat-card:hover .feat-shots:not(.multi)>img{filter:none}
 .feat-photo .pc-tag{position:absolute;z-index:2;top:18px;left:18px}
 .feat-body{position:relative;isolation:isolate;flex:1;min-width:0;display:flex;flex-direction:column;gap:16px;padding:clamp(24px,3vw,40px);background:radial-gradient(90% 90% at 100% 0%,color-mix(in srgb,var(--g1,#E0604E) 78%,transparent),transparent 60%),radial-gradient(80% 80% at 0% 100%,color-mix(in srgb,var(--g2,#6A4FB3) 72%,transparent),transparent 62%),#0F1116}
 .feat-body::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:34px 34px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 85%);mask-image:linear-gradient(180deg,#000,transparent 85%)}
@@ -486,6 +489,34 @@ html{scroll-behavior:smooth}
 .tc-top{overflow:hidden}
 .feat-body .motif{width:46%;right:-4%;top:42%;opacity:.8}
 
+/* featured: several speakers, and a session made of parts */
+.feat-shots{position:absolute;inset:0;display:flex;flex-direction:row;gap:2px}
+.feat-shots>img,.feat-shots>.pc-ini{flex:1;min-width:0;height:100%;object-fit:cover;object-position:50% 22%;filter:grayscale(1) contrast(1.06);transition:filter .5s ease}
+.feat-card:hover .feat-shots>img{filter:none}
+.feat-shots>.pc-ini{display:grid;place-items:center;filter:none;background:#1b1e26}
+.feat-shots .ini-logo{width:64px;height:64px;border-radius:14px}
+.feat-photo>img{display:none}
+.feat-grid:has(.feat-run.parts){grid-template-columns:1fr}
+.feat-grid:has(.feat-run.parts) .feat-side{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.feat-run.parts li{grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;padding:10px 0}
+.pt-face{position:relative;flex:none}
+.pt-face>img:first-child,.pt-face>.ini{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.9);display:grid;place-items:center;font-size:14px;font-weight:800;color:#fff;background:var(--c)}
+.pt-logo{position:absolute;right:-4px;bottom:-4px;width:20px;height:20px;border-radius:5px;background:#fff;object-fit:contain;border:1.5px solid #fff}
+.pt-main{display:flex;flex-direction:column;gap:2px}
+.pt-t{font-size:15.5px;color:rgba(255,255,255,.82);line-height:1.3}
+.pt-t b{color:#fff;font-weight:700}
+.pt-t em{font-style:normal;color:rgba(255,255,255,.7)}
+.feat-run.parts small{font-size:12.5px;color:rgba(255,255,255,.6)}
+
+.feat-shots.multi{flex-direction:column;align-items:center;justify-content:center;gap:0;background:radial-gradient(80% 60% at 50% 30%,color-mix(in srgb,var(--g1,#E0782F) 55%,transparent),transparent 70%),radial-gradient(80% 60% at 50% 90%,color-mix(in srgb,var(--g2,#7E5CDB) 55%,transparent),transparent 70%),#0F1116}
+.feat-shots.multi .fs-p{position:relative;width:150px;height:150px;margin-top:-22px;flex:none}
+.feat-shots.multi .fs-p:first-child{margin-top:0}
+.feat-shots.multi .fs-p:nth-child(2){transform:translateX(46px)}
+.feat-shots.multi .fs-p>img:first-child,.fs-logo{position:static;display:block;width:150px;height:150px;border-radius:50%;object-fit:cover;object-position:50% 30%;border:4px solid rgba(255,255,255,.95);box-shadow:0 14px 30px rgba(0,0,0,.45);filter:grayscale(1)}
+.feat-card:hover .feat-shots.multi .fs-p>img:first-child{filter:none}
+.fs-logo{display:grid!important;place-items:center;background:#fff;filter:none!important}
+.fs-logo img{width:70px;height:70px;border-radius:16px}
+.fs-badge{position:absolute;right:6px;bottom:6px;width:38px;height:38px;border-radius:10px;background:#fff;border:2px solid #fff;object-fit:contain;box-shadow:0 4px 12px rgba(0,0,0,.35)}
 /* ---- past sessions: topic grid ---- */
 .tc-foot{padding:14px 16px;gap:12px;align-items:center}
 .tc-who{gap:3px}
@@ -549,6 +580,12 @@ html{scroll-behavior:smooth}
 .tc-where:hover{color:var(--ink)}
 
 @media (max-width:1020px){
+.feat-shots.multi{flex-direction:row}
+.feat-shots.multi .fs-p{width:120px;height:120px;margin:0 0 0 -18px}
+.feat-shots.multi .fs-p:first-child{margin-left:0}
+.feat-shots.multi .fs-p:nth-child(2){transform:none}
+.feat-shots.multi .fs-p>img:first-child,.fs-logo{width:120px!important;height:120px!important}
+.fs-badge{width:30px;height:30px}
 .tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .tc-cta{grid-column:1/-1}
 .feat-card{flex-direction:column}
@@ -627,8 +664,8 @@ section[id],#next{scroll-margin-top:118px}
 <p class="pitch">Once a month we open an editor and build one real thing with AI, live. You leave with code you can use the next morning.</p>
 <!-- PLACEHOLDER: schedule and price -->
 <ul class="facts" aria-label="Session details">
-<li><i></i>First Thursday</li>
-<li>12:00 PT</li>
+<li><i></i><span id="hf-date">Thu, Dec 10</span></li>
+<li id="hf-time">1 PM ET</li>
 <li>55 minutes</li>
 <li class="zoom"><span class="zm"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6.5" width="13" height="11" rx="3"/><path d="M16 10.2l5-3v9.6l-5-3z"/></svg></span>Zoom</li>
 <li>Free</li>
@@ -665,7 +702,7 @@ section[id],#next{scroll-margin-top:118px}
 <article class="feat-card" id="feat">
 <div class="feat-photo" id="nx-photo"><span class="pc-tag"><span class="zm"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6.5" width="13" height="11" rx="3"/><path d="M16 10.2l5-3v9.6l-5-3z"/></svg></span>Live on Zoom</span></div>
 <div class="feat-body">
-<div class="wc-kick"><span class="wc-flag">Next session</span><span><span id="nx-no">No. 01</span> · <span id="nx-date">Thursday, January 7</span> · 12:00 PT</span></div>
+<div class="wc-kick"><span class="wc-flag">Next session</span><span><span id="nx-no">No. 01</span> · <span id="nx-date">Thursday, December 10</span> · <span id="nx-time">1:00 PM ET</span></span></div>
 <h2 class="wc-head" id="nx-title">Evals that catch regressions</h2>
 <p class="feat-blurb" id="nx-blurb"></p>
 <div class="feat-grid">
@@ -731,7 +768,7 @@ section[id],#next{scroll-margin-top:118px}
 <details><summary>How much does it cost?</summary><p>Nothing. The sessions are free.</p></details>
 <details><summary>Who is it for?</summary><p>Engineers building with AI: software engineers adding AI features, ML engineers, and the people who keep agents running in production. We assume you can read code; you don't need a background in machine learning.</p></details>
 <details><summary>What do I need?</summary><p>A laptop with Zoom (the browser version works too). Your Zoom link comes with each month's invite. Before each session we send a starter repo and the setup steps, so you can build along. Watching without coding is fine too.</p></details>
-<details><summary>What time is it, and what if I'm in another time zone?</summary><p>The first Thursday of each month at 12:00 PT. The invite has a calendar link, so it lands at the right local time wherever you are.</p></details>
+<details><summary>What time is it, and what if I'm in another time zone?</summary><p>Thursdays at 1:00 PM Eastern (10:00 AM Pacific). The invite has a calendar link, so it lands at the right local time wherever you are.</p></details>
 <details><summary>Is it recorded?</summary><p>Yes. Everyone on the list gets the recording and the code afterwards, whether or not they made it live.</p></details>
 <details><summary>Can I suggest a topic or present?</summary><p>Please do. Email <a href="mailto:adam@superoptimal.io">adam@superoptimal.io</a> with the problem you'd like us to work through.</p></details>
 </div>
@@ -746,14 +783,18 @@ const ADAM="https://images.lumacdn.com/uploads/am/433879a9-bb0b-47c5-adbb-208e08
 document.querySelectorAll('[data-img="adam"]').forEach(el=>{el.src=ADAM});
 
 // ---------- sessions: edit dates and topics here ----------
-// start is 12:00 Pacific, written with its UTC offset (PST -08:00 until Mar 14 2027, PDT -07:00 after).
+// start is 1:00 PM Eastern, written with its UTC offset (EST -05:00 until Mar 14 2027, EDT -04:00 after).
 const SESSIONS = [
-  {no:1, start:"2027-01-07T12:00:00-08:00", motif:"regress", cover:["How to build","evals that catch regressions"], g:["#E0604E","#6A4FB3"], title:"How to build evals that catch regressions", blurb:"Turn production traces into a test suite, score answers automatically, and gate every prompt change on it."},
-  {no:2, start:"2027-02-04T12:00:00-08:00", motif:"memory", cover:["How to build","agent memory that actually helps"], g:["#4677D9","#1F9AA6"], title:"How to build agent memory that actually helps", blurb:"What goes in the context window, what gets stored, and how to measure whether recall actually helps."},
-  {no:3, start:"2027-03-04T12:00:00-08:00", motif:"shield", cover:["How to build","agents that survive an attack"], g:["#A6192E","#E0782F"], title:"How to build agents that survive an attack", blurb:"Prompt injection, tool poisoning and hallucinated packages. Break a working agent, then harden it."},
-  {no:4, start:"2027-04-01T12:00:00-07:00", motif:"restart", cover:["How to build","agents that survive a restart"], g:["#7E5CDB","#2F6FDB"], title:"How to build agents that survive a restart", blurb:"Durable steps, approvals that wait for a human, and tool calls that run exactly once."},
-  {no:5, start:"2027-05-06T12:00:00-07:00", motif:"cost", cover:["How to build","cost tracking for AI features"], g:["#1F9AA6","#D9961A"], title:"How to build cost tracking for AI features", blurb:"Trace the cost of every LLM call, tie it to user behavior, and find where the money goes."},
-  {no:6, start:"2027-06-03T12:00:00-07:00", motif:"weights", cover:["How to build","on open-weight models"], g:["#2F8F83","#4677D9"], title:"How to build on open-weight models", blurb:"Fine-tune a small open model, serve it, and compare it honestly with the API you're paying for."},
+  {no:1, start:"2026-12-10T13:00:00-05:00", motif:"vevals", cover:["How to build","voice agents, end to end"], g:["#E0782F","#7E5CDB"], title:"How to build voice agents, end to end", blurb:"Three builders, one stack: the data your voice model learns from, the evals that tell you it works, and the agent itself.", speakers:["voicescto","vittorio","philbert"],
+   parts:[{who:"voicescto", t:"a balanced voice dataset", d:"including hard-to-reach data, like whispering"},
+          {who:"vittorio",  t:"proper evals for your voice agents"},
+          {who:"philbert",  t:"your first voice agent in 6 minutes"}]},
+  {no:2, start:"2027-01-07T13:00:00-05:00", motif:"regress", cover:["How to build","evals that catch regressions"], g:["#E0604E","#6A4FB3"], title:"How to build evals that catch regressions", blurb:"Turn production traces into a test suite, score answers automatically, and gate every prompt change on it."},
+  {no:3, start:"2027-02-04T13:00:00-05:00", motif:"memory", cover:["How to build","agent memory that actually helps"], g:["#4677D9","#1F9AA6"], title:"How to build agent memory that actually helps", blurb:"What goes in the context window, what gets stored, and how to measure whether recall actually helps."},
+  {no:4, start:"2027-03-04T13:00:00-05:00", motif:"shield", cover:["How to build","agents that survive an attack"], g:["#A6192E","#E0782F"], title:"How to build agents that survive an attack", blurb:"Prompt injection, tool poisoning and hallucinated packages. Break a working agent, then harden it."},
+  {no:5, start:"2027-04-01T13:00:00-04:00", motif:"restart", cover:["How to build","agents that survive a restart"], g:["#7E5CDB","#2F6FDB"], title:"How to build agents that survive a restart", blurb:"Durable steps, approvals that wait for a human, and tool calls that run exactly once."},
+  {no:6, start:"2027-05-06T13:00:00-04:00", motif:"cost", cover:["How to build","cost tracking for AI features"], g:["#1F9AA6","#D9961A"], title:"How to build cost tracking for AI features", blurb:"Trace the cost of every LLM call, tie it to user behavior, and find where the money goes."},
+  {no:7, start:"2027-06-03T13:00:00-04:00", motif:"weights", cover:["How to build","on open-weight models"], g:["#2F8F83","#4677D9"], title:"How to build on open-weight models", blurb:"Fine-tune a small open model, serve it, and compare it honestly with the API you're paying for."},
 ];
 const LENGTH_MIN = 55;
 
@@ -774,6 +815,8 @@ const SPEAKERS = {
   meyer:     {name:"Joe Meyer", role:"Senior AI/ML Applied Scientist, SAP", img:"meyer.jpg", logo:"sap.jpg", li:"https://www.linkedin.com/in/meyerjoe152/"},
   lounaci:   {name:"Mouloud Lounaci", role:"Vista", img:"lounaci.jpg", logo:"vista.jpg", li:"https://www.linkedin.com/in/mlounaci/"},
   medeiros:  {name:"José Medeiros", role:"OLX", img:"medeiros.jpg", logo:"olx.jpg", li:"https://www.linkedin.com/in/joseprsm/"},
+  voicescto: {name:"Voices.com CTO", role:"CTO, Voices.com", img:null, logo:"voices.svg"},
+  philbert:  {name:"Philbert Christian Sarana", role:"Superoptimal", img:"philbert.jpg"},
   szyszka:   {name:"Ewa Szyszka", role:"Qdrant", img:"szyszka.jpg", logo:"qdrant.jpg"},
   bertelli:  {name:"Clelia Bertelli", role:"Qdrant", img:"bertelli.jpg", logo:"qdrant.jpg", li:"https://www.linkedin.com/in/clelia-astra-bertelli-583904297/"},
   vaibhav:   {name:"Vaibhav Gupta", role:"BAML", img:"vaibhav.jpg", logo:"baml.jpg", li:"https://www.linkedin.com/in/vaigup/"},
@@ -828,12 +871,24 @@ function renderNext(s){
   $("feat").querySelector(".feat-body").insertAdjacentHTML("afterbegin", motif(s.motif));
   $("feat").style.setProperty("--g1", s.g[0]); $("feat").style.setProperty("--g2", s.g[1]);
   const ppl = speakersOf(s);
-  $("nx-photo").querySelectorAll("img").forEach(i => i.remove());
-  ppl.forEach(p => { const i = new Image(); i.src = pic(p.img); i.alt = p.name; $("nx-photo").prepend(i); });
+  $("nx-photo").querySelectorAll(".feat-shots").forEach(i => i.remove());
+  $("nx-photo").insertAdjacentHTML("afterbegin", ppl.length === 1
+    ? `<div class="feat-shots"><img src="${pic(ppl[0].img)}" alt="${ppl[0].name}"></div>`
+    : `<div class="feat-shots multi">${ppl.map(p => `<span class="fs-p">${pic(p.img) ? `<img src="${pic(p.img)}" alt="${p.name}">` : `<span class="fs-logo">${p.logo ? `<img src="${logoSrc(p.logo)}" alt="">` : initials(p.name)}</span>`}${p.logo && pic(p.img) ? `<img class="fs-badge" src="${logoSrc(p.logo)}" alt="">` : ""}</span>`).join("")}</div>`);
+  const et = d.toLocaleTimeString("en-US",{timeZone:"America/New_York",hour:"numeric",minute:"2-digit"});
+  const pt = d.toLocaleTimeString("en-US",{timeZone:"America/Los_Angeles",hour:"numeric",minute:"2-digit"});
+  $("nx-time").textContent = `${et} ET · ${pt} PT`;
+  $("hf-date").textContent = d.toLocaleDateString("en-US",{timeZone:"America/New_York",weekday:"short",month:"short",day:"numeric"});
+  $("hf-time").textContent = d.toLocaleTimeString("en-US",{timeZone:"America/New_York",hour:"numeric"}) + " ET";
+  const run = document.querySelector(".feat-run");
+  if (!run.dataset.default) run.dataset.default = run.innerHTML;
+  run.classList.toggle("parts", !!s.parts);
+  run.innerHTML = s.parts ? s.parts.map((x,i) => { const p = SPEAKERS[x.who]; const face = pic(p.img) ? `<img src="${pic(p.img)}" alt="">` : p.logo ? `<span class="ini" style="--c:#fff"><img src="${logoSrc(p.logo)}" alt="" style="width:26px;height:26px;border-radius:6px"></span>` : `<span class="ini" style="--c:${hue(p.name)}">${initials(p.name)}</span>`; return `<li><span class="pt-face">${face}${p.logo && pic(p.img) ? `<img class="pt-logo" src="${logoSrc(p.logo)}" alt="">` : ""}</span><span class="pt-main"><span class="pt-t">How to build <b>${x.t}</b>${x.d ? `<em>, ${x.d}</em>` : ""}</span><small>${p.name} · ${p.role.split(", ").pop()}</small></span></li>`; }).join("") : run.dataset.default;
+  $("nx-ppl").hidden = !!s.parts;
   $("nx-ppl").innerHTML = people({people:ppl}).replace(/^<div class="wc-ppl">|<\/div>$/g, "");
   const local = d.toLocaleString(undefined,{weekday:"short",hour:"numeric",minute:"2-digit",timeZoneName:"short"});
   const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
-  $("nx-local").textContent = tz === "America/Los_Angeles" ? "" : "That's " + local + " where you are.";
+  $("nx-local").textContent = ["America/Los_Angeles","America/New_York"].includes(tz) ? "" : "That's " + local + " where you are.";
   renderCards(s.no);
 }
 
