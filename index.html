@@ -472,6 +472,13 @@ html{scroll-behavior:smooth}
 .pg-grid .s-card.wc h4.wc-head{font-size:clamp(24px,2.2vw,30px)}
 
 /* ---- past sessions: topic grid ---- */
+.tc-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.tc-top .tc-faces img,.tc-top .tc-faces .ini{width:58px;height:58px;border:2.5px solid rgba(255,255,255,.95);margin-left:-16px;box-shadow:0 6px 16px rgba(0,0,0,.4)}
+.tc-top .tc-faces>:first-child{margin-left:0}
+.tc-top{min-height:220px}
+.tc-h{font-size:clamp(27px,2.5vw,34px)}
+.tc-h .grad,.feat-body .wc-head .grad{display:block}
+
 .tc-cta{grid-column:span var(--span);display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;background:var(--brand);color:#fff;border-radius:22px;padding:24px}
 .tc-cta .label{background:rgba(255,255,255,.16);color:#fff;box-shadow:none}
 .tc-cta h4{font-size:clamp(26px,2.6vw,36px);font-weight:700;letter-spacing:-.045em;line-height:1.02;margin-top:14px}
@@ -713,12 +720,12 @@ document.querySelectorAll('[data-img="adam"]').forEach(el=>{el.src=ADAM});
 // ---------- sessions: edit dates and topics here ----------
 // start is 12:00 Pacific, written with its UTC offset (PST -08:00 until Mar 14 2027, PDT -07:00 after).
 const SESSIONS = [
-  {no:1, start:"2027-01-07T12:00:00-08:00", cover:["How to catch regressions","before your users do"], g:["#E0604E","#6A4FB3"], title:"How to catch regressions before your users do", blurb:"Turn production traces into a test suite, score answers automatically, and gate every prompt change on it."},
-  {no:2, start:"2027-02-04T12:00:00-08:00", cover:["How to give agents","memory that actually helps"], g:["#4677D9","#1F9AA6"], title:"How to give agents memory that actually helps", blurb:"What goes in the context window, what gets stored, and how to measure whether recall actually helps."},
-  {no:3, start:"2027-03-04T12:00:00-08:00", cover:["How to break","your own agents"], g:["#A6192E","#E0782F"], title:"How to break your own agents", blurb:"Prompt injection, tool poisoning and hallucinated packages. Break a working agent, then harden it."},
-  {no:4, start:"2027-04-01T12:00:00-07:00", cover:["How to make agents","survive a restart"], g:["#7E5CDB","#2F6FDB"], title:"How to make agents survive a restart", blurb:"Durable steps, approvals that wait for a human, and tool calls that run exactly once."},
-  {no:5, start:"2027-05-06T12:00:00-07:00", cover:["How to find out what","your AI feature costs"], g:["#1F9AA6","#D9961A"], title:"How to find out what your AI feature costs", blurb:"Trace the cost of every LLM call, tie it to user behavior, and find where the money goes."},
-  {no:6, start:"2027-06-03T12:00:00-07:00", cover:["How to ship with","open-weight models"], g:["#2F8F83","#4677D9"], title:"How to ship with open-weight models", blurb:"Fine-tune a small open model, serve it, and compare it honestly with the API you're paying for."},
+  {no:1, start:"2027-01-07T12:00:00-08:00", cover:["How to build","evals that catch regressions"], g:["#E0604E","#6A4FB3"], title:"How to build evals that catch regressions", blurb:"Turn production traces into a test suite, score answers automatically, and gate every prompt change on it."},
+  {no:2, start:"2027-02-04T12:00:00-08:00", cover:["How to build","agent memory that actually helps"], g:["#4677D9","#1F9AA6"], title:"How to build agent memory that actually helps", blurb:"What goes in the context window, what gets stored, and how to measure whether recall actually helps."},
+  {no:3, start:"2027-03-04T12:00:00-08:00", cover:["How to build","agents that survive an attack"], g:["#A6192E","#E0782F"], title:"How to build agents that survive an attack", blurb:"Prompt injection, tool poisoning and hallucinated packages. Break a working agent, then harden it."},
+  {no:4, start:"2027-04-01T12:00:00-07:00", cover:["How to build","agents that survive a restart"], g:["#7E5CDB","#2F6FDB"], title:"How to build agents that survive a restart", blurb:"Durable steps, approvals that wait for a human, and tool calls that run exactly once."},
+  {no:5, start:"2027-05-06T12:00:00-07:00", cover:["How to build","cost tracking for AI features"], g:["#1F9AA6","#D9961A"], title:"How to build cost tracking for AI features", blurb:"Trace the cost of every LLM call, tie it to user behavior, and find where the money goes."},
+  {no:6, start:"2027-06-03T12:00:00-07:00", cover:["How to build","on open-weight models"], g:["#2F8F83","#4677D9"], title:"How to build on open-weight models", blurb:"Fine-tune a small open model, serve it, and compare it honestly with the API you're paying for."},
 ];
 const LENGTH_MIN = 55;
 
@@ -755,22 +762,22 @@ const EVENTS = {
   ecom:     {name:"Engineering for eCommerce Search", city:"Seattle", date:"2026-09-16", img:"img/past/seattle-ecommerce-search.jpg", url:"https://luma.com/19mw3lea"},
 };
 const PAST_TALKS = [
-  {ev:"media", speakers:["newcomb"],  tags:["Voice & audio","Search & retrieval"], cover:["How Incantio makes","indie music searchable"],      title:"Finding the Right Track: AI-Powered Music Discovery", d:"Search by mood, tempo and vocals, so creators find the right track and independent artists get licensed and paid."},
-  {ev:"media", speakers:["kanungo"],  tags:["Voice & audio","Search & retrieval"], cover:["How to find a band","by how it sounds"],            title:"Your Perfect Band: Auditory AI Discovery and Search", d:"Finding music by how it actually sounds: audio embeddings, similarity search with filters, and the trade-offs involved."},
-  {ev:"media", speakers:["bwang"],    tags:["Generative media"], cover:["How Adobe keeps creators","in control of generative AI"],          title:"Creators in Control: Generative AI Tools for Video and Sound", d:"Inside Adobe Research's generative tools for video and sound, and the design decisions that keep creators in control."},
-  {ev:"media", speakers:["dorr"],     tags:["Voice & audio","Generative media"], cover:["How to license","an AI voice"],     title:"Samples vs. Synthesizers: AI Voice and Commercial Rights"},
-  {ev:"media", speakers:["gauntt"],   tags:["Generative media"], cover:["How film changes when","everyone's a director"],  title:"When Everyone Is a Director: Cinematic Media and Its Impact"},
-  {ev:"mm",    speakers:["wma"],      tags:["Vision & video"], cover:["How to shrink a VLM","to fit on the edge"],       title:"From Pixels to Actions: Efficient VLM Development", d:"Making vision-language models fit the edge: compression, parameter-efficient fine-tuning and runtime optimization."},
-  {ev:"mm",    speakers:["tam"],      tags:["Vision & video"], cover:["How to spot a TikTok trend","in millions of clips"], title:"Detecting TikTok Trends at Scale", d:"A trend is thousands of different-looking clips of the same idea. Deciding which of millions are really the same thing."},
-  {ev:"mm",    speakers:["kupchanko"],tags:["Agents","Search & retrieval"], cover:["How to beat a video game","with vector search"], title:"Beating Video Games with Vector Search", d:"An agent that plays and wins by embedding frames and game state and retrieving the right memory at the right moment."},
-  {ev:"mm",    speakers:["wajjala"],  tags:["Vision & video","Embeddings & RAG"], cover:["How Roblox understands 3D","without rendering it"], title:"Understanding 3D Worlds Without Rendering Them", d:"Scene-level embeddings from asset and position data, skipping the render-then-image pipeline, for Roblox economy use cases."},
-  {ev:"mm",    speakers:["vittorio"], tags:["Voice & audio","Agents"], cover:["How to tell if your","voice agent is any good"],      title:"Evaluating Voice Agents", d:"Evaluating voice agents beyond sounding human: execution, outcomes and experience."},
-  {ev:"mm",    speakers:["meyer"],    tags:["Vision & video"], cover:["How SAP brings","multimodal models to databases"], title:"Multimodal Models for Databases"},
-  {ev:"bcn",   speakers:["lounaci"],  tags:["Personalization","Embeddings & RAG"], cover:["How Vista personalizes","at scale"], title:"From Embeddings to Personalization at Scale", d:"Vista's journey building fmX, its recommendation foundation model, and a shared, tiered personalization stack."},
-  {ev:"bcn",   speakers:["medeiros"], tags:["Embeddings & RAG"], cover:["How OLX shares embeddings","across every team"], title:"Building a Unified Embeddings Platform at OLX", d:"Turning embeddings into reliable, reusable infrastructure across OLX's teams, models and products."},
-  {ev:"bcn",   speakers:["szyszka","bertelli"], tags:["Embeddings & RAG"], cover:["How to do multilingual RAG","with hyperbolic embeddings"], title:"Multilingual RAG with Hyperbolic Embeddings", d:"Where hyperbolic embeddings beat Euclidean ones for hierarchical data, and what that means for multilingual RAG."},
-  {ev:"ecom",  speakers:["vaibhav"],  tags:["Agents","Search & retrieval"], cover:["How to build for users","who now write code"], title:"Your Users Are Now Developers", d:"What happens when shoppers use coding agents to build their own search and workflows on top of your product."},
-  {ev:"ecom",  speakers:["kanungo"],  tags:["Search & retrieval","Personalization"], cover:["How to turn search relevance","into revenue"],    title:"From Relevance to Revenue (workshop)", d:"A competitive, hands-on workshop: hybrid search, ranking and business signals over a real product catalog."},
+  {ev:"media", speakers:["newcomb"],  tags:["Voice & audio","Search & retrieval"], cover:["How to build","music search by mood and tempo"],      title:"Finding the Right Track: AI-Powered Music Discovery", d:"Search by mood, tempo and vocals, so creators find the right track and independent artists get licensed and paid."},
+  {ev:"media", speakers:["kanungo"],  tags:["Voice & audio","Search & retrieval"], cover:["How to build","search by how music sounds"],            title:"Your Perfect Band: Auditory AI Discovery and Search", d:"Finding music by how it actually sounds: audio embeddings, similarity search with filters, and the trade-offs involved."},
+  {ev:"media", speakers:["bwang"],    tags:["Generative media"], cover:["How to build","generative video tools creators control"],          title:"Creators in Control: Generative AI Tools for Video and Sound", d:"Inside Adobe Research's generative tools for video and sound, and the design decisions that keep creators in control."},
+  {ev:"media", speakers:["dorr"],     tags:["Voice & audio","Generative media"], cover:["How to build","AI voices you can license"],     title:"Samples vs. Synthesizers: AI Voice and Commercial Rights"},
+  {ev:"media", speakers:["gauntt"],   tags:["Generative media"], cover:["How to build","films when everyone's a director"],  title:"When Everyone Is a Director: Cinematic Media and Its Impact"},
+  {ev:"mm",    speakers:["wma"],      tags:["Vision & video"], cover:["How to build","vision models that fit on the edge"],       title:"From Pixels to Actions: Efficient VLM Development", d:"Making vision-language models fit the edge: compression, parameter-efficient fine-tuning and runtime optimization."},
+  {ev:"mm",    speakers:["tam"],      tags:["Vision & video"], cover:["How to build","a trend detector for millions of clips"], title:"Detecting TikTok Trends at Scale", d:"A trend is thousands of different-looking clips of the same idea. Deciding which of millions are really the same thing."},
+  {ev:"mm",    speakers:["kupchanko"],tags:["Agents","Search & retrieval"], cover:["How to build","an agent that beats video games"], title:"Beating Video Games with Vector Search", d:"An agent that plays and wins by embedding frames and game state and retrieving the right memory at the right moment."},
+  {ev:"mm",    speakers:["wajjala"],  tags:["Vision & video","Embeddings & RAG"], cover:["How to build","3D scene embeddings without rendering"], title:"Understanding 3D Worlds Without Rendering Them", d:"Scene-level embeddings from asset and position data, skipping the render-then-image pipeline, for Roblox economy use cases."},
+  {ev:"mm",    speakers:["vittorio"], tags:["Voice & audio","Agents"], cover:["How to build","evals for voice agents"],      title:"Evaluating Voice Agents", d:"Evaluating voice agents beyond sounding human: execution, outcomes and experience."},
+  {ev:"mm",    speakers:["meyer"],    tags:["Vision & video"], cover:["How to build","multimodal models for databases"], title:"Multimodal Models for Databases"},
+  {ev:"bcn",   speakers:["lounaci"],  tags:["Personalization","Embeddings & RAG"], cover:["How to build","personalization on shared embeddings"], title:"From Embeddings to Personalization at Scale", d:"Vista's journey building fmX, its recommendation foundation model, and a shared, tiered personalization stack."},
+  {ev:"bcn",   speakers:["medeiros"], tags:["Embeddings & RAG"], cover:["How to build","one embeddings platform for every team"], title:"Building a Unified Embeddings Platform at OLX", d:"Turning embeddings into reliable, reusable infrastructure across OLX's teams, models and products."},
+  {ev:"bcn",   speakers:["szyszka","bertelli"], tags:["Embeddings & RAG"], cover:["How to build","multilingual RAG with hyperbolic embeddings"], title:"Multilingual RAG with Hyperbolic Embeddings", d:"Where hyperbolic embeddings beat Euclidean ones for hierarchical data, and what that means for multilingual RAG."},
+  {ev:"ecom",  speakers:["vaibhav"],  tags:["Agents","Search & retrieval"], cover:["How to build","products for users who now write code"], title:"Your Users Are Now Developers", d:"What happens when shoppers use coding agents to build their own search and workflows on top of your product."},
+  {ev:"ecom",  speakers:["kanungo"],  tags:["Search & retrieval","Personalization"], cover:["How to build","search that drives revenue"],    title:"From Relevance to Revenue (workshop)", d:"A competitive, hands-on workshop: hybrid search, ranking and business signals over a real product catalog."},
 ];
 const speakersOf = s => (s.speakers || ["adam"]).map(k => SPEAKERS[k]).filter(Boolean);
 const PAGE_URL = "https://superoptimal.github.io/ai-engineering-monthly/";
@@ -866,7 +873,7 @@ function tcard(t){
   const faces = ppl.map(p => pic(p.img) ? `<img src="${pic(p.img)}" alt="">` : `<span class="ini" style="--c:${hue(p.name)}">${initials(p.name)}</span>`).join("");
   const names = ppl.map(p => `<span class="tc-n"><b>${p.name}</b>${p.li ? `<a class="pc-li" href="${p.li}" target="_blank" rel="noopener" aria-label="${p.name} on LinkedIn">${LI}</a>` : ""}</span>`).join("");
   const cos = [...new Map(ppl.map(p => [p.role, p])).values()].map(p => `<span class="tc-co">${p.logo ? `<img src="${logoSrc(p.logo)}" alt="">` : ""}${p.role}</span>`).join("");
-  return `<article class="tc" style="--g1:${gl[0]};--g2:${gl[1]}"><div class="tc-top"><div class="tc-tags">${t.tags.map(x => `<span>${x}</span>`).join("")}</div><h4 class="tc-h">${t.cover[0]} <span class="grad">${t.cover[1]}</span></h4>${t.d ? `<p>${t.d}</p>` : ""}</div><div class="tc-foot"><span class="tc-faces">${faces}</span><span class="tc-who">${names}${cos}</span><a class="tc-where" href="${e.url}" target="_blank" rel="noopener" title="${e.name}">${e.city}<br>${fmtDay(at,{timeZone:"UTC",month:"short",year:"numeric"})}</a></div></article>`;
+  return `<article class="tc" style="--g1:${gl[0]};--g2:${gl[1]}"><div class="tc-top"><div class="tc-head"><div class="tc-tags">${t.tags.map(x => `<span>${x}</span>`).join("")}</div><span class="tc-faces">${faces}</span></div><h4 class="tc-h">${t.cover[0]} <span class="grad">${t.cover[1]}</span></h4></div><div class="tc-foot"><span class="tc-who">${names}${cos}</span><a class="tc-where" href="${e.url}" target="_blank" rel="noopener" title="${e.name}">${e.city}<br>${fmtDay(at,{timeZone:"UTC",month:"short",year:"numeric"})}</a></div></article>`;
 }
 function renderPast(){
   const all = [...PAST_TALKS].sort((a,b) => EVENTS[b.ev].date.localeCompare(EVENTS[a.ev].date));
